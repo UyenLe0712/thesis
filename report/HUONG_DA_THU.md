@@ -190,7 +190,7 @@ Số dưới đây là **log train**, không phải số test. Có số test th�
 | DPO trực tuyến (best-vs-worst trong nhóm 8, β 0,1) | **xong, có số test** (Colab T4 23/11) | 0,486 → 0,510 · margin 0,006 → 0,116 | **exec 59,44; − ck500 −1,21 [−1,73; −0,71] p=4e−6 (thua); − S1 +0,34 (ns); − A/A −0,29 (ns); − Dr.GRPO −0,56 p=0,02**; kiểm bộ chấm Colab 9/10 (phải khai); độ đo văn bản thua ck500 4/6 cột, thua A/A 5/6, hơn S1 3/6; report/320 §31 |
 | GRPO + chrF / BLEU-4 / SPIDEr / BERTScore từ S1 | **xong, có số test 28/11**: exec 60,68 · 60,41 · 59,74 · 60,27 (report/320 §33) | chrF 0,591 → 0,708 (**KL max 0,923**) · BLEU-4 0,474 → 0,578 (KL max 0,311) · SPIDEr 0,464 → 0,547 (0,353) · BERTScore 0,646 → 0,716 (**0,496**) | độ đo văn bản xong 29/11 (report/320 §33) |
 | CISPO · SAPO (μ=2, 1.000 bước; thêm 28/11 theo yêu cầu thầy so thuật toán mới) | ck575/1.000 sau phiên 2 (`trangphngngc/luoi-b5cs-t-2`, 10,8 h cho 275 bước); cần phiên 3 (+ phiên 4) | thưởng 0,53 → 0,50 / 0,53 → 0,51 · KL max 0,126 · `cispo_clip_ratio` = 0 ở mọi bước | so khớp: GRPO μ=2; kiểm CPU 4/4 đạt |
-| GRPO / REINFORCE++ lô 128 (`grpo_lon`, `rpp`) | **chết RAM** (-9) ở cả 5 kernel sau 6–8 phút | — | TRL tiền xử lý 128 ảnh = 9,83 GB; đừng chạy lại nguyên trạng |
+| GRPO / REINFORCE++ lô 128 (`grpo_lon`, `rpp`) | **chết RAM** (-9) ở cả 5 kernel sau 6–8 phút; **mã đã sửa 29/11**, chưa chạy lại | — | TRL tiền xử lý 128 ảnh hai lần mỗi lô (16 ảnh khác nhau × 8). Sửa: xử lý ảnh trùng một lần + ép pixel_values fp16, kiểm cùng số tới chữ số cuối, RAM 11,8 → 5,4 GB (report/337 §17); notebook `k_luoi-b5l-pb-u` / `k_luoi-b5l-u-1` chờ đẩy |
 
 ### 2f. Câu ghép / chọn câu lúc suy luận và phép đo phụ (có số test, không thay phương pháp chính)
 

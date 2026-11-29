@@ -112,7 +112,7 @@ bảng log train ở `HUONG_DA_THU.md` §2e):
 - **DPO trực tuyến có số test (Colab T4, 23/11):** exec 59,44, − ck500 **−1,21 [−1,73; −0,71]** (thua), − S1 +0,34 ns, ngang
   A/A (`report/320` §31). Kiểm bộ chấm trên Colab 9/10 (Kaggle 10/10) ⇒ phải khai. Độ đo văn bản: kernel CPU `trangphngngc/chu-dpo-23-11-cpu`.
 - **DAPO có số test (Colab T4, 24/11):** exec 60,03, − ck500 **−0,63 [−1,14; −0,12]** (thua), − S1 +0,92 [+0,09; +1,75], ngang A/A và Dr.GRPO; độ đo văn bản ngang ck500 cả 6 cột (`report/320` §32). Kiểm bộ chấm Colab 9/10.
-- GRPO/REINFORCE++ lô 128 chết RAM, chưa sửa mã (user chưa đồng ý hướng sửa). Runbook `_bundles/luoi/CHAY_B5.md`.
+- GRPO/REINFORCE++ lô 128 chết RAM: **mã đã sửa 29/11** (`grpo_moi_b5.py` xử lý ảnh trùng một lần + ép fp16, cùng số tới chữ số cuối; `report/337` §17); kit đã đẩy, notebook probe/train dựng sẵn, chờ đẩy Kaggle. Runbook `_bundles/luoi/CHAY_B5.md`.
 - Có số test thì ghi vào `HUONG_DA_THU.md`, `report/320`, `report/334` cùng lúc.
 
 ---

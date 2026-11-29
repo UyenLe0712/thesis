@@ -30,7 +30,7 @@ Mọi lượt: seed 101, xuất phát S1 hoà + LoRA mới, 1.000 câu nhắc ck
 
 Dừng do trần giờ, không lỗi. Chưa lượt nào tới 500 bước ⇒ phải nối tiếp. SPIDEr chậm nhất (~125 bước / 5,8 h).
 
-## 3. Lỗi RAM của lô lớn (B5: grpo_lon, rpp) — chưa sửa
+## 3. Lỗi RAM của lô lớn (B5: grpo_lon, rpp) — đã sửa mã 29/11 (§17), chưa chạy lại
 
 TRL tiền xử lý cả lô sinh 128 ảnh một lần. Đo máy nhà (Qwen2VLImageProcessorPil, ảnh 1080×2400):
 16 ảnh 1,52 GB · 64 ảnh 4,83 GB / 108 s · 128 ảnh 9,83 GB / 342 s.
@@ -205,3 +205,29 @@ exec **60,00** · − ck500 **−0,65 [−1,11; −0,18]** p = 0,009 · − A/A 
 - `luoi-b5cs-t-2` COMPLETE: cả hai lượt dừng ở **ck575/1.000** (mã thoát −15 do chạm trần 10,8 h, ~25 bước/h). Bản tải về: `runs/luoi/28_11/luoi-b5cs-t-2/` (giữ ck525/550/575 mỗi lượt, 721 MB/lượt).
 - 20:38 đẩy `trangphngngc/luoi-b5cs-t-3` (PREV `trangphngngc/luoi-b5cs-t-2`, **CAT_H 7,7** vì trang chỉ còn 8,37 h, GIU_CK 3). Notebook chỉ khác phiên 2 ở trần giờ. Dự kiến tới khoảng ck750–770.
 - Phiên 4 (phần còn lại tới ck1000, ~9–10 h): tải output t-3 → tạo dataset điểm lưu trên trang2 (12,48 h) → dựng notebook với `CAN_CK=1 DS_THEM=<dataset>` (PREV bỏ trống). uyenle (12,46 h) để dành cho test CISPO/SAPO ck1000.
+
+## 17. 29/11 tối — sửa lỗi RAM lô 128 (grpo_lon, rpp), sẵn sàng chạy
+
+User duyệt: sửa mã trước, chạy Kaggle sau.
+
+**Chẩn đoán (đọc mã TRL 0.29.1):** mỗi lô sinh, TRL tiền xử lý cả 128 ảnh **hai lần**: `_tokenize_prompts` (apply_chat_template, ra numpy) và `_generate_and_score_completions` (processor, ra tensor). Nhưng 128 câu chỉ có 16 ảnh khác nhau, mỗi ảnh lặp G = 8 lần. `pixel_values` fp32 của 128 ảnh chiếm 3,06 GB và nằm trên GPU suốt 32 micro-lô.
+
+**Sửa trong `harness/grpo_moi_b5.py`** (md5 `f13ea810…`; không đụng tệp nào khác):
+- Vá `preprocess` của bộ xử lý ảnh qua lớp con cùng tên. Ảnh trùng nội dung (khoá md5 của byte ảnh) chỉ xử lý một lần rồi chép khối patch; chạy được cả đường numpy lẫn tensor. Gán vào instance thì làm hỏng `save_pretrained`, bài kiểm VL bắt được lỗi này.
+- Ép `pixel_values` sang dtype của tháp thị giác (fp16 trên T4) ngay lúc tiền xử lý. Mô hình vốn gọi `pixel_values.type(visual.dtype)` trước mọi phép tính, nên ép sớm cho ra đúng cùng số.
+- Tắt bản vá bằng `B5_KHONG_VA=1` (chỉ để kiểm).
+
+**Kiểm trên máy nhà** (transformers 5.14.1, TRL 0.29.1 cài tạm):
+- Đầu ra processor trên ảnh màn hình thật: có vá và không vá **trùng từng phần tử** ở cả hai đường, cả bộ xử lý PIL lẫn bộ xử lý nhanh, fp32 và fp16.
+- 128 ảnh (16 × 8), bộ PIL, đủ hai lần gọi như TRL: đỉnh RSS **11,78 → 5,38 GB**, thời gian **103 → 16 s**. `pixel_values` **3,06 → 1,53 GB**, bằng lô 64 đang chạy được (đỉnh VRAM 12,98 GiB).
+- `--selftest-vl` (mới): Qwen2.5-VL tí hon, rpp 2 bước, mỗi câu nhắc một ảnh. Loss, thưởng, lợi thế, std lô và |lora_B| **trùng tới chữ số cuối** giữa có vá và không vá, ở fp32 và ở bf16 (bf16 để kiểm đường ép dtype; fp16 trên CPU ra NaN ngay cả khi không vá). Điểm lưu ghi đúng `image_processor_type` = `Qwen2VLImageProcessor`.
+- `--selftest-algo` và `--selftest-cpu` cũ vẫn đạt.
+
+**Chưa kiểm được trên máy nhà:** đỉnh VRAM T4 của lô 128 và tốc độ. [suy] Mỗi bước bớt ~2 × 3–5 phút tiền xử lý, nên lô 128 có thể ~13–15 phút/bước, tức 62 bước ≈ 14–16 h, cần 2 phiên.
+
+**Sẵn sàng:**
+- Kit `luoi-kit` của cả ba tài khoản đã lên bản mới, trạng thái `ready`.
+- Notebook dựng sẵn, **chưa đẩy**:
+  - `_bundles/luoi/k_luoi-b5l-pb-u` (probe 2 bước, PROBE_H 2): kiểm dòng `[b5 ảnh] 128 ảnh → xử lý 16 ảnh duy nhất … float16` và đỉnh VRAM;
+  - `_bundles/luoi/k_luoi-b5l-u-1` (train, CAT_H 10,8, GIU_CK 3): `grpo_lon:spice:101` + `rpp:spice:101`, P 16 × G 8.
+- Đẩy: `kg uyenle kernels push -p k_luoi-b5l-pb-u`. Probe đạt thì đẩy `k_luoi-b5l-u-1`. Sang tài khoản khác thì dựng lại notebook bằng `make_nb.py` với tên tài khoản đó.

@@ -49,6 +49,7 @@ chỉ để đối chiếu) · luoi/adv_abs_mean · luoi/frac_adv_zero · luoi/n
 
   python grpo_moi_b5.py --selftest-algo                       # CPU, không mạng: công thức lợi thế
   python grpo_moi_b5.py --selftest-cpu [--out D]              # CPU, cần mạng tải trl-internal-testing/tiny-Qwen2...
+  python grpo_moi_b5.py --selftest-vl [--out D]               # CPU, Qwen2.5-VL tí hon: vá ảnh trùng cho cùng số (29/11)
   python grpo_moi_b5.py --train --no-q4 --bs 4 --accum 4 --gen-chunk 8 --algo rpp --reward spice --seed 101 \
       --bundle B --merged M --out O --resume auto --keys-ck500 K [--b5-prompts 16] [--b5-max-steps N]
 """
@@ -93,6 +94,99 @@ def so_buoc(n_prompt, P):
     return n_prompt // P
 
 
+# ============================ 29/11: sửa lỗi RAM lô 128 ============================
+def _phang(x):
+    if isinstance(x, (list, tuple)):
+        return [z for y in x for z in _phang(y)]
+    return [x]
+
+
+def _khoa_anh(img):
+    import hashlib
+    import numpy as np
+    b = img.tobytes() if hasattr(img, "tobytes") and not isinstance(img, np.ndarray) else np.ascontiguousarray(img).tobytes()
+    return (getattr(img, "size", None), getattr(img, "mode", None), hashlib.md5(b).digest())
+
+
+def va_anh_trung(ip, dtype=None, log=print):
+    """Vá `ip.preprocess` (bộ xử lý ảnh Qwen2-VL; __call__ gọi self.preprocess) ở mức instance:
+      · ảnh trùng nội dung chỉ xử lý MỘT lần rồi chép khối patch (lô 128 câu = 16 ảnh × G 8 bản giống nhau);
+      · `dtype` khác None thì ép pixel_values sang dtype đó ngay (= dtype của tháp thị giác: get_image_features gọi
+        pixel_values.type(visual.dtype) trước mọi phép tính ⇒ ép sớm cho đúng cùng số, chỉ bớt một nửa bộ nhớ fp32).
+    Lý do (report/337 §3): TRL tiền xử lý cả 128 ảnh hai lần mỗi lô sinh (_tokenize_prompts và
+    _generate_and_score_completions), đo 9,83 GB / 342 s cho 128 ảnh ⇒ chết RAM (-9). 16 ảnh: 1,52 GB.
+    Trả về bộ đếm {"goi", "anh", "duy_nhat"}."""
+    import torch
+    import numpy as np
+    goc = ip.preprocess
+    dem = {"goi": 0, "anh": 0, "duy_nhat": 0}
+
+    def preprocess(images, *args, **kw):
+        ds = _phang(images)
+        if len(ds) <= 1 or args:
+            return goc(images, *args, **kw)
+        khoa, chi_so, uniq = {}, [], []
+        for im in ds:
+            k = _khoa_anh(im)
+            if k not in khoa:
+                khoa[k] = len(uniq)
+                uniq.append(im)
+            chi_so.append(khoa[k])
+        out = goc(uniq, **kw)
+        pv, thw = out.get("pixel_values"), out.get("image_grid_thw")
+        la_t = torch.is_tensor(pv) and torch.is_tensor(thw)
+        la_np = isinstance(pv, np.ndarray) and isinstance(thw, np.ndarray)   # apply_chat_template không return_tensors
+        if not (la_t or la_np):                                            # dạng lạ: trả đường gốc
+            return goc(images, **kw)
+        assert set(out.keys()) <= {"pixel_values", "image_grid_thw"}, f"⛔ bộ xử lý ảnh trả trường lạ: {list(out.keys())}"
+        n = [int(x) for x in thw.prod(-1).tolist()]
+        assert sum(n) == pv.shape[0] and len(n) == len(uniq), (sum(n), pv.shape, len(n), len(uniq))
+        if dtype is not None:
+            if la_np:                                     # np không có bf16 ⇒ chỉ ép khi numpy biểu diễn được (fp16)
+                try:
+                    dnp = torch.empty(0, dtype=dtype).numpy().dtype
+                except TypeError:
+                    dnp = pv.dtype
+                if pv.dtype != dnp:
+                    pv = pv.astype(dnp)
+            elif pv.dtype != dtype:
+                pv = pv.to(dtype)
+        dau = [0]
+        for x in n:
+            dau.append(dau[-1] + x)
+        khoi = [pv[dau[j]:dau[j + 1]] for j in chi_so]
+        out["pixel_values"] = np.concatenate(khoi, 0) if la_np else torch.cat(khoi, 0)
+        out["image_grid_thw"] = thw[chi_so]
+        dem["goi"] += 1
+        dem["anh"] += len(ds)
+        dem["duy_nhat"] += len(uniq)
+        if dem["goi"] <= 2:
+            log(f"[b5 ảnh] {len(ds)} ảnh → xử lý {len(uniq)} ảnh duy nhất · pixel_values {tuple(out['pixel_values'].shape)} "
+                f"{out['pixel_values'].dtype}", flush=True)
+        return out
+
+    # gán lên LỚP CON cùng tên, không gán vào instance: to_dict/save_pretrained của bộ xử lý tuần tự hoá __dict__
+    # (hàm trong __dict__ làm hỏng lưu điểm lưu, bắt được ở --selftest-vl) và ghi tên lớp vào preprocessor_config.json
+    goc_lop = type(ip)
+    ip.__class__ = type(goc_lop.__name__, (goc_lop,), {"preprocess": lambda self, images, *a, **k: preprocess(images, *a, **k),
+                                                      "__module__": goc_lop.__module__, "__qualname__": goc_lop.__qualname__})
+    return dem
+
+
+def dtype_thi_giac(model):
+    """dtype của tháp thị giác nếu visual.dtype trùng dtype trọng số patch_embed.proj (đường ép trong mô hình),
+    không thì None (không ép)."""
+    vis = None
+    for n, m in model.named_modules():
+        if n.endswith("visual") and hasattr(m, "patch_embed"):
+            vis = m
+            break
+    if vis is None:
+        return None
+    w = vis.patch_embed.proj.weight
+    return w.dtype if getattr(vis, "dtype", None) == w.dtype and w.dtype != __import__("torch").float32 else None
+
+
 # ============================ lớp trainer ============================
 def lop_trainer():
     import torch
@@ -111,6 +205,12 @@ def lop_trainer():
                     return _f(*aa, **kk)
                 boc.__name__ = getattr(f, "__name__", "thuong")
                 self.reward_funcs[i] = boc
+            ip = getattr(self.processing_class, "image_processor", None)
+            if ip is not None and os.environ.get("B5_KHONG_VA") != "1":   # 29/11: chống chết RAM lô 128 (report/337 §3)
+                dt = dtype_thi_giac(self.model)
+                self._b5_anh = va_anh_trung(ip, dt)
+                print(f"[b5 ảnh] vá preprocess: ảnh trùng xử lý một lần · ép pixel_values → {dt} "
+                      f"({'= dtype tháp thị giác' if dt is not None else 'giữ nguyên'})", flush=True)
 
         def _generate_and_score_completions(self, inputs):
             self._b5_goi = []
@@ -259,6 +359,91 @@ def selftest_cpu(a):
     print(f"✅ selftest CPU b5 ĐẠT: {' · '.join(kq)}", flush=True)
 
 
+def selftest_vl(a):
+    """29/11, kiểm bản vá ảnh trùng trên Qwen2.5-VL tí hon (CPU): 4 câu nhắc × G 4, mỗi câu nhắc một ảnh, 2 bước rpp.
+    Chạy bốn lượt cùng hạt: {không vá, vá} × {fp32, bf16} (bf16 kiểm đường ép pixel_values sang dtype tháp thị giác). Vá thì loss, thưởng, lợi thế, |lora_B| phải TRÙNG
+    lượt không vá cùng dtype, và bộ đếm phải thấy ảnh trùng (16 ảnh → 4 duy nhất mỗi lần gọi)."""
+    import re, json, time, shutil, torch, transformers, trl, peft
+    from PIL import Image
+    from transformers import AutoProcessor, AutoModelForImageTextToText
+    from peft import LoraConfig, get_peft_model
+    from trl import GRPOConfig
+    from datasets import Dataset
+    print(f"trl {trl.__version__} · transformers {transformers.__version__} · peft {peft.__version__} · torch {torch.__version__}",
+          flush=True)
+    Mten = "trl-internal-testing/tiny-Qwen2_5_VLForConditionalGeneration"
+    golds = ["Click on the search bar", "Open the Clock app", "Swipe up to see more", "Type hello in the box"]
+    NP, P, G, bs = 8, 4, 4, 4
+    kich = [(56, 112), (84, 56), (112, 84), (56, 56)]
+    rows = [dict(key=f"k{i}", image=Image.new("RGB", kich[i % 4], (i * 25, 80 + i, 160 - i)),
+                 prompt=[{"role": "user", "content": f"Describe step {i}"}], gold=golds[i % 4], action_type="")
+            for i in range(NP)]
+    W = re.compile(r"[a-z0-9]+")
+
+    def r_gia(completions, gold, key, **kw):
+        out = []
+        for c, g in zip(completions, gold):
+            a_, b_ = set(W.findall(GL.GS._text(c).lower())), set(W.findall(g.lower()))
+            k = len(a_ & b_)
+            out.append((0.0 if not k else 2 * k / (len(a_) + len(b_))) + 0.01 * (len(GL.GS._text(c)) % 5))
+        GL.LAST["r"] = list(out)
+        return out
+
+    CD._va_cau_hinh()
+    kq = {}
+    for dt in (torch.float32, torch.bfloat16):          # fp16 trên CPU: mô hình tí hon ra NaN cả khi không vá
+        for va in (False, True):
+            ten = f"{str(dt).split('.')[-1]}_{'va' if va else 'goc'}"
+            t0 = time.time()
+            os.environ["B5_KHONG_VA"] = "0" if va else "1"
+            out = os.path.join(a.out or "/tmp/b5_vl", ten)
+            shutil.rmtree(out, ignore_errors=True)
+            accum, steps = P * G // bs, so_buoc(NP, P)
+            CD.OVERRIDE.clear()
+            CD.OVERRIDE.update(gradient_accumulation_steps=accum, num_iterations=1, max_steps=steps, warmup_steps=1,
+                               save_steps=10 ** 6)
+            transformers.set_seed(101)
+            tk = AutoProcessor.from_pretrained(Mten)
+            tk.tokenizer.padding_side = "left"
+            m = AutoModelForImageTextToText.from_pretrained(Mten, dtype=dt)
+            m = get_peft_model(m, LoraConfig(r=8, lora_alpha=16, lora_dropout=0.0, target_modules=["q_proj", "v_proj"],
+                                             task_type="CAUSAL_LM"))
+            args = GRPOConfig(output_dir=out, seed=101, num_generations=G, per_device_train_batch_size=bs,
+                              gradient_accumulation_steps=1, max_completion_length=8, temperature=1.0, top_p=1.0, top_k=0,
+                              beta=0.04, learning_rate=1e-3, lr_scheduler_type="constant_with_warmup", warmup_steps=10,
+                              max_steps=500, num_train_epochs=1, logging_steps=1, save_steps=25, report_to="none",
+                              remove_unused_columns=False, use_cpu=True, bf16=False, fp16=False, disable_tqdm=True,
+                              mask_truncated_completions=False, scale_rewards="group", loss_type="dapo", num_iterations=1)
+            T = lop_trainer()
+            tr = T(model=m, reward_funcs=[r_gia], args=args, train_dataset=Dataset.from_list(rows), processing_class=tk)
+            tr.algo, tr.thuong = "rpp", r_gia
+            tr.train()
+            H = tr.state.log_history
+            lay = lambda k: [h[k] for h in H if k in h]
+            dem = getattr(tr, "_b5_anh", None)
+            kq[ten] = dict(loss=lay("loss"), reward=lay("reward"), adv=lay("luoi/adv_abs_mean"), std=lay("luoi/rpp_std"),
+                           lora_B=sum(p.float().norm().item() for n_, p in tr.model.named_parameters() if "lora_B" in n_),
+                           dem=dict(dem) if dem else None, giay=round(time.time() - t0, 1))
+            print(f"[{ten}] {json.dumps(kq[ten], ensure_ascii=False, default=lambda o: f'<{type(o).__name__}>')}", flush=True)
+    os.environ.pop("B5_KHONG_VA", None)
+    CD.OVERRIDE.clear()
+    bang = lambda x, y: all((u == v) or (u != u and v != v) for u, v in zip(x, y)) and len(x) == len(y)
+    kiem = {}
+    for d in ("float32", "bfloat16"):
+        g, v = kq[f"{d}_goc"], kq[f"{d}_va"]
+        kiem[f"{d}: trùng"] = all(bang(g[k], v[k]) for k in ("loss", "reward", "adv", "std")) and g["lora_B"] == v["lora_B"]
+        kiem[f"{d}: đủ bước"] = len(v["loss"]) == so_buoc(NP, P)
+        kiem[f"{d}: gốc không vá"] = g["dem"] is None
+        kiem[f"{d}: có dedup"] = bool(v["dem"]) and v["dem"]["goi"] >= 2 and v["dem"]["anh"] == 4 * v["dem"]["duy_nhat"]
+    kiem["fp32 hữu hạn"] = all(math.isfinite(x) for x in kq["float32_va"]["loss"])
+    print(json.dumps(kiem, ensure_ascii=False), flush=True)
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        json.dump(dict(kq=kq, kiem=kiem), open(os.path.join(a.out, "selftest_vl_b5.json"), "w"), ensure_ascii=False, indent=1)
+    assert all(kiem.values()), f"⛔ không đạt: {[k for k, x in kiem.items() if not x]}"
+    print("✅ selftest VL b5 ĐẠT: vá ảnh trùng cho cùng số với đường gốc (fp32, bf16 có ép dtype)", flush=True)
+
+
 # ============================ chạy ============================
 GL.ALGOS = GL.ALGOS + MOI
 GL.loi_the = loi_the
@@ -282,9 +467,13 @@ def main():
     ap.add_argument("--b5-prompts", type=int, default=16, help="số câu nhắc mỗi lô sinh (lùi 8 nếu tràn VRAM)")
     ap.add_argument("--b5-max-steps", type=int, default=0, help="0 = trọn 1 epoch (⌊n_prompt/P⌋); >0 chỉ để probe")
     ap.add_argument("--selftest-cpu", action="store_true")
+    ap.add_argument("--selftest-vl", action="store_true")
     a, rest = ap.parse_known_args()
     if "--selftest-algo" in rest:
         return selftest_b5(a)
+    if a.selftest_vl:
+        a.out = _lay(rest, "--out", "", str)
+        return selftest_vl(a)
     if a.selftest_cpu:
         a.out = _lay(rest, "--out", "", str)
         return selftest_cpu(a)
