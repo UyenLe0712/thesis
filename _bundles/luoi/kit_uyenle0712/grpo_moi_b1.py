@@ -45,6 +45,11 @@ ALIAS = {
     "drgrpo_full": ("drgrpo", dict(loss_type="dr_grpo")),
     "grpo_seq": ("grpo", dict(loss_type="grpo")),
     "gspo": ("grpo", dict(importance_sampling_level="sequence", epsilon=3e-4, epsilon_high=4e-4, num_iterations=2)),
+    # 28/11: CISPO (MiniMax-M1, arXiv 2506.13585; ε_max 5,0 theo ScaleRL 2510.13786) và SAPO (Qwen, arXiv 2511.20347;
+    # nhiệt độ mặc định TRL 1,0 / 1,05). Cả hai chỉ đổi tỉ số quan trọng ⇒ phải μ = 2 (μ = 1 thì trùng GRPO).
+    # Lưu ý TRL: "sapo" gộp mất mát theo câu (như "grpo"), "cispo" gộp theo token (như "dapo" của ck500).
+    "cispo": ("grpo", dict(loss_type="cispo", epsilon_high=5.0, num_iterations=2)),
+    "sapo": ("grpo", dict(loss_type="sapo", sapo_temperature_pos=1.0, sapo_temperature_neg=1.05, num_iterations=2)),
 }
 OFF = ("dpo_off", "rft_off")                              # sinh từ S1 đóng băng
 CAN_LOGP = ("dpo_on", "dpo_off", "mrt")                   # cần log π(y) của chính sách lúc sinh
@@ -317,13 +322,18 @@ def selftest_cpu(a):
             ok = ok and any(h.get("luoi/n_cap", 0) > 0 for h in H)
         if ten == "gspo":
             ok = ok and abs(tr.args.epsilon - 3e-4) < 1e-12 and tr.args.importance_sampling_level == "sequence"
+        if ten == "cispo":    # TRL chỉ ghi cispo_clip_ratio khi loss_type cispo thật sự chạy
+            ok = ok and tr.args.loss_type == "cispo" and tr.epsilon_high == 5.0 and any("cispo_clip_ratio" in h for h in H)
+        if ten == "sapo":
+            ok = ok and tr.args.loss_type == "sapo" and tr.loss_type == "sapo"
         kq[ten] = dict(dat=bool(ok), loss=[round(x, 5) for x in loss], adv=[round(x, 4) for x in adv or []],
                        lora_B=[round(truoc, 4), round(sau, 4)], lora_luc_sinh=dem["lora"],
                        cau_hinh={k: getattr(tr.args, k) for k in ("loss_type", "scale_rewards", "num_iterations",
                                                                    "importance_sampling_level", "epsilon", "epsilon_high", "beta")},
                        giay=round(time.time() - t0, 1),
                        them={k: [round(h[k], 4) for h in H if k in h] for k in
-                             ("luoi/n_cap", "luoi/dpo_margin", "luoi/mrt_q_max", "luoi/sinh_tu_s1", "kl") if any(k in h for h in H)})
+                             ("luoi/n_cap", "luoi/dpo_margin", "luoi/mrt_q_max", "luoi/sinh_tu_s1", "kl", "cispo_clip_ratio",
+                              "clip_ratio/region_mean") if any(k in h for h in H)})
         print(f"[{ten}] {'ĐẠT' if ok else '⛔ KHÔNG ĐẠT'} · {json.dumps(kq[ten], ensure_ascii=False)}", flush=True)
     if a.out:
         os.makedirs(a.out, exist_ok=True)

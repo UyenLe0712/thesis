@@ -1,0 +1,1281 @@
+[b5] --algo rpp · P 8 câu nhắc × G 8 = 64 câu sinh/lô, bs 4 ⇒ ép gradient_accumulation_steps 16 (cờ notebook 4; ⇒ steps_per_generation 16, generation_batch_size 64: một bước tối ưu mỗi lô sinh) · num_iterations 1 (on-policy) · max_steps 125 (cờ notebook 500; ⌊1000/8⌋ = 1 epoch, 1000/1000 câu nhắc vì RepeatSampler bỏ khúc lẻ) · warmup_steps 1 (thay 10: chỉ 125 bước) · save_steps 2 (~20 phút/bước trên T4, trần 11 h) · lợi thế (r − mean_nhóm)/std cả lô (n − 1) · gen-chunk 4 · dataloader_num_workers 0 · β, lr, thưởng giữ cờ notebook
+[đè cấu hình] {'gradient_accumulation_steps': 16, 'num_iterations': 1, 'max_steps': 125, 'warmup_steps': 1, 'save_steps': 2, 'dataloader_num_workers': 0}
+[cấu hình] seed 101 · thuật toán rpp · thưởng spice
+trl 0.29.1 · transformers 5.20.2 · peft 0.21.2 · torch 2.11.0+cu130
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[nạp] /kaggle/working/s1_merged · dtype torch.float16 · 4-bit False · Tesla T4
+[LoRA mới] tham số học 14,966,784 · S1 có 14,966,784
+[câu nhắc] 1000 · bỏ {'trung_val': 0, 'trung_episode_val': 0, 'thieu_anh': 0, 'thieu_ocr': 0, 'rong': 9} · n_char max 1974
+[câu nhắc] trùng thứ tự với ck500 ✓
+GRPOConfig: {'num_generations': 8, 'per_device_train_batch_size': 4, 'gradient_accumulation_steps': 16, 'generation_batch_size': 64, 'steps_per_generation': 16, 'num_iterations': 1, 'max_completion_length': 96, 'temperature': 1.0, 'top_p': 1.0, 'top_k': 0, 'beta': 0.04, 'learning_rate': 1e-05, 'loss_type': 'dapo', 'scale_rewards': 'group', 'max_steps': 125, 'bf16': False, 'fp16': True}
+[sinh theo khúc] bật, mỗi khúc ≤ 4 chuỗi
+[tiếp từ] /kaggle/working/rpp_spice_101_p8/checkpoint-70
+[nạp default] 504 tensor · |lora_B| 0.0000 → 4.1375 · khoá lạ 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[sinh theo khúc] 64 chuỗi → 16 khúc ≤ 4
+PTBTokenizer tokenized 551 tokens at 6029.21 tokens per second.
+PTBTokenizer tokenized 541 tokens at 10215.05 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.807 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.431 seconds]
+SPICE evaluation took: 12.36 s
+[spice] lần 1 · 64 câu · 13.3s · thưởng TB 0.650 · số từ TB 7.1 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 615 tokens at 10900.93 tokens per second.
+PTBTokenizer tokenized 575 tokens at 11384.52 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.8 sec].
+Threads( StanfordCoreNLP ) [3.870 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.180 seconds]
+SPICE evaluation took: 11.97 s
+{'loss': '-0.01227', 'grad_norm': '0.6392', 'learning_rate': '1e-05', 'num_tokens': '6.75e+06', 'completions/mean_length': '9.016', 'completions/min_length': '3', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.016', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '24', 'rewards/r_spice/mean': '0.6502', 'rewards/r_spice/std': '0.424', 'reward': '0.6502', 'reward_std': '0.424', 'frac_reward_zero_std': '0.5', 'luoi/adv_abs_mean': '0.5903', 'luoi/frac_adv_zero': '0.5', 'luoi/rpp_std': '0.2533', 'luoi/n_cau_lo': '64', 'kl': '0.003612', 'entropy': '0.4482', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '537.5', 'epoch': '0.568'}
+[spice] lần 2 · 64 câu · 12.5s · thưởng TB 0.372 · số từ TB 7.6 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 439 tokens at 9377.78 tokens per second.
+PTBTokenizer tokenized 476 tokens at 10172.29 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.672 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.851 seconds]
+SPICE evaluation took: 10.24 s
+{'loss': '-0.09214', 'grad_norm': '0.5574', 'learning_rate': '1e-05', 'num_tokens': '6.846e+06', 'completions/mean_length': '9.922', 'completions/min_length': '5', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.922', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '24', 'rewards/r_spice/mean': '0.3718', 'rewards/r_spice/std': '0.3933', 'reward': '0.3718', 'reward_std': '0.3933', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.8043', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.3273', 'luoi/n_cau_lo': '64', 'kl': '0.00282', 'entropy': '0.8166', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '550.5', 'epoch': '0.576'}
+[spice] lần 3 · 64 câu · 10.7s · thưởng TB 0.418 · số từ TB 6.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 503 tokens at 9091.42 tokens per second.
+PTBTokenizer tokenized 486 tokens at 10351.69 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.87 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.666 seconds]
+SPICE evaluation took: 10.29 s
+{'loss': '-0.0413', 'grad_norm': '0.5206', 'learning_rate': '1e-05', 'num_tokens': '6.942e+06', 'completions/mean_length': '8.859', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.859', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.4185', 'rewards/r_spice/std': '0.467', 'reward': '0.4185', 'reward_std': '0.467', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6228', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2607', 'luoi/n_cau_lo': '64', 'kl': '0.003181', 'entropy': '0.5178', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '538', 'epoch': '0.584'}
+[spice] lần 4 · 64 câu · 10.8s · thưởng TB 0.674 · số từ TB 6.1 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 535 tokens at 11099.67 tokens per second.
+PTBTokenizer tokenized 517 tokens at 10665.78 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.577 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.197 seconds]
+SPICE evaluation took: 11.21 s
+{'loss': '-0.0471', 'grad_norm': '0.5391', 'learning_rate': '1e-05', 'num_tokens': '7.039e+06', 'completions/mean_length': '8', 'completions/min_length': '4', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.6736', 'rewards/r_spice/std': '0.4461', 'reward': '0.6736', 'reward_std': '0.4461', 'frac_reward_zero_std': '0.5', 'luoi/adv_abs_mean': '0.6049', 'luoi/frac_adv_zero': '0.5', 'luoi/rpp_std': '0.2785', 'luoi/n_cau_lo': '64', 'kl': '0.003048', 'entropy': '0.4096', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '556.2', 'epoch': '0.592'}
+[spice] lần 5 · 64 câu · 11.7s · thưởng TB 0.284 · số từ TB 6.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 671 tokens at 12223.19 tokens per second.
+PTBTokenizer tokenized 681 tokens at 13686.22 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.198 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.929 seconds]
+SPICE evaluation took: 12.82 s
+{'loss': '0.1172', 'grad_norm': '0.6836', 'learning_rate': '1e-05', 'num_tokens': '7.134e+06', 'completions/mean_length': '8.672', 'completions/min_length': '3', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.672', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.2837', 'rewards/r_spice/std': '0.3944', 'reward': '0.2837', 'reward_std': '0.3944', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.523', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.1854', 'luoi/n_cau_lo': '64', 'kl': '0.004124', 'entropy': '0.765', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '534.7', 'epoch': '0.6'}
+[spice] lần 6 · 64 câu · 13.3s · thưởng TB 0.409 · số từ TB 9.4 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 753 tokens at 14082.39 tokens per second.
+PTBTokenizer tokenized 700 tokens at 13014.15 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.151 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.15 seconds]
+SPICE evaluation took: 11.63 s
+{'loss': '-0.003423', 'grad_norm': '0.4449', 'learning_rate': '1e-05', 'num_tokens': '7.23e+06', 'completions/mean_length': '11.06', 'completions/min_length': '4', 'completions/max_length': '23', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.06', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '23', 'rewards/r_spice/mean': '0.4086', 'rewards/r_spice/std': '0.4291', 'reward': '0.4086', 'reward_std': '0.4291', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.8323', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.3713', 'luoi/n_cau_lo': '64', 'kl': '0.002456', 'entropy': '0.4852', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '546', 'epoch': '0.608'}
+[spice] lần 7 · 64 câu · 12.1s · thưởng TB 0.583 · số từ TB 9.9 · rỗng 1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 391 tokens at 6304.05 tokens per second.
+PTBTokenizer tokenized 421 tokens at 8374.66 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.751 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.224 seconds]
+SPICE evaluation took: 10.87 s
+{'loss': '-0.04151', 'grad_norm': '0.3891', 'learning_rate': '1e-05', 'num_tokens': '7.324e+06', 'completions/mean_length': '11.2', 'completions/min_length': '1', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.2', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '19', 'rewards/r_spice/mean': '0.5835', 'rewards/r_spice/std': '0.4447', 'reward': '0.5835', 'reward_std': '0.4447', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.5808', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.2319', 'luoi/n_cau_lo': '64', 'kl': '0.004089', 'entropy': '0.3922', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '534.6', 'epoch': '0.616'}
+[spice] lần 8 · 64 câu · 11.4s · thưởng TB 0.499 · số từ TB 5.3 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 583 tokens at 8575.86 tokens per second.
+PTBTokenizer tokenized 517 tokens at 10275.78 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.559 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.860 seconds]
+SPICE evaluation took: 11.01 s
+{'loss': '0.02473', 'grad_norm': '0.496', 'learning_rate': '1e-05', 'num_tokens': '7.42e+06', 'completions/mean_length': '7.156', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.156', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.4992', 'rewards/r_spice/std': '0.5002', 'reward': '0.4992', 'reward_std': '0.5002', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6813', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.329', 'luoi/n_cau_lo': '64', 'kl': '0.004026', 'entropy': '0.5449', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '529.1', 'epoch': '0.624'}
+[spice] lần 9 · 64 câu · 11.6s · thưởng TB 0.482 · số từ TB 6.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 487 tokens at 10249.69 tokens per second.
+PTBTokenizer tokenized 483 tokens at 9870.72 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.520 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.17 seconds]
+SPICE evaluation took: 11.24 s
+{'loss': '-0.009351', 'grad_norm': '0.4879', 'learning_rate': '1e-05', 'num_tokens': '7.513e+06', 'completions/mean_length': '9.25', 'completions/min_length': '5', 'completions/max_length': '21', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.25', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '21', 'rewards/r_spice/mean': '0.4825', 'rewards/r_spice/std': '0.4385', 'reward': '0.4825', 'reward_std': '0.4385', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.6646', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.2489', 'luoi/n_cau_lo': '64', 'kl': '0.00355', 'entropy': '0.452', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '528.4', 'epoch': '0.632'}
+[spice] lần 10 · 64 câu · 11.8s · thưởng TB 0.578 · số từ TB 6.3 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 439 tokens at 8666.47 tokens per second.
+PTBTokenizer tokenized 487 tokens at 9871.63 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.515 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.695 seconds]
+SPICE evaluation took: 9.617 s
+{'loss': '0.02653', 'grad_norm': '0.5415', 'learning_rate': '1e-05', 'num_tokens': '7.609e+06', 'completions/mean_length': '7.844', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.844', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_spice/mean': '0.5776', 'rewards/r_spice/std': '0.4023', 'reward': '0.5776', 'reward_std': '0.4023', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7962', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.3205', 'luoi/n_cau_lo': '64', 'kl': '0.003904', 'entropy': '0.5538', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '554.7', 'epoch': '0.64'}
+[spice] lần 11 · 64 câu · 10.2s · thưởng TB 0.426 · số từ TB 6.5 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 487 tokens at 9908.25 tokens per second.
+PTBTokenizer tokenized 488 tokens at 10000.72 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.23 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.72 seconds]
+SPICE evaluation took: 10.60 s
+{'loss': '0.001469', 'grad_norm': '0.466', 'learning_rate': '1e-05', 'num_tokens': '7.705e+06', 'completions/mean_length': '7.797', 'completions/min_length': '2', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.797', 'completions/min_terminated_length': '2', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.4264', 'rewards/r_spice/std': '0.4606', 'reward': '0.4264', 'reward_std': '0.4606', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6588', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2915', 'luoi/n_cau_lo': '64', 'kl': '0.004785', 'entropy': '0.4249', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '553.6', 'epoch': '0.648'}
+[spice] lần 12 · 64 câu · 11.1s · thưởng TB 0.486 · số từ TB 6.4 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 663 tokens at 13370.36 tokens per second.
+PTBTokenizer tokenized 617 tokens at 11165.66 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.8 sec].
+Threads( StanfordCoreNLP ) [3.281 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.118 seconds]
+SPICE evaluation took: 10.86 s
+{'loss': '0.01034', 'grad_norm': 'nan', 'learning_rate': '1e-05', 'num_tokens': '7.8e+06', 'completions/mean_length': '8.156', 'completions/min_length': '4', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.156', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.4863', 'rewards/r_spice/std': '0.4479', 'reward': '0.4863', 'reward_std': '0.4479', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6756', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2311', 'luoi/n_cau_lo': '64', 'kl': '0.004426', 'entropy': '0.5168', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '535.1', 'epoch': '0.656'}
+[spice] lần 13 · 64 câu · 11.4s · thưởng TB 0.617 · số từ TB 8.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 510 tokens at 10640.83 tokens per second.
+PTBTokenizer tokenized 510 tokens at 10170.70 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [2.987 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.914 seconds]
+SPICE evaluation took: 10.34 s
+{'loss': '0.1115', 'grad_norm': '0.7995', 'learning_rate': '1e-05', 'num_tokens': '7.896e+06', 'completions/mean_length': '10.41', 'completions/min_length': '5', 'completions/max_length': '39', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.41', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '39', 'rewards/r_spice/mean': '0.617', 'rewards/r_spice/std': '0.391', 'reward': '0.617', 'reward_std': '0.391', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.708', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2518', 'luoi/n_cau_lo': '64', 'kl': '0.003339', 'entropy': '0.469', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '547.3', 'epoch': '0.664'}
+[spice] lần 14 · 64 câu · 10.9s · thưởng TB 0.579 · số từ TB 6.7 · rỗng 1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 671 tokens at 14123.12 tokens per second.
+PTBTokenizer tokenized 573 tokens at 11930.35 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.9 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.154 seconds]
+SPICE evaluation took: 11.70 s
+{'loss': '0.02363', 'grad_norm': '0.7038', 'learning_rate': '1e-05', 'num_tokens': '7.99e+06', 'completions/mean_length': '8.406', 'completions/min_length': '1', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.406', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5793', 'rewards/r_spice/std': '0.4743', 'reward': '0.5793', 'reward_std': '0.4743', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6005', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2778', 'luoi/n_cau_lo': '64', 'kl': '0.007039', 'entropy': '0.4696', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '541.4', 'epoch': '0.672'}
+[spice] lần 15 · 64 câu · 12.2s · thưởng TB 0.509 · số từ TB 7.6 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 519 tokens at 9463.84 tokens per second.
+PTBTokenizer tokenized 478 tokens at 9298.98 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.834 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.526 seconds]
+SPICE evaluation took: 11.15 s
+{'loss': '-0.1033', 'grad_norm': '0.4398', 'learning_rate': '1e-05', 'num_tokens': '8.087e+06', 'completions/mean_length': '9.219', 'completions/min_length': '3', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.219', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '20', 'rewards/r_spice/mean': '0.5088', 'rewards/r_spice/std': '0.4183', 'reward': '0.5088', 'reward_std': '0.4183', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7413', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2782', 'luoi/n_cau_lo': '64', 'kl': '0.009667', 'entropy': '0.5323', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '548.2', 'epoch': '0.68'}
+[spice] lần 16 · 64 câu · 11.7s · thưởng TB 0.520 · số từ TB 6.3 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 567 tokens at 10674.91 tokens per second.
+PTBTokenizer tokenized 534 tokens at 9373.27 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.742 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.80 seconds]
+SPICE evaluation took: 11.49 s
+{'loss': '-0.01696', 'grad_norm': '0.5791', 'learning_rate': '1e-05', 'num_tokens': '8.183e+06', 'completions/mean_length': '8.094', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.094', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5203', 'rewards/r_spice/std': '0.421', 'reward': '0.5203', 'reward_std': '0.421', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.7204', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.1736', 'luoi/n_cau_lo': '64', 'kl': '0.00498', 'entropy': '0.5422', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '544.2', 'epoch': '0.688'}
+[spice] lần 17 · 64 câu · 12.0s · thưởng TB 0.453 · số từ TB 7.1 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 703 tokens at 12196.19 tokens per second.
+PTBTokenizer tokenized 593 tokens at 12188.33 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.568 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.30 seconds]
+SPICE evaluation took: 11.18 s
+{'loss': '-0.02509', 'grad_norm': '0.4994', 'learning_rate': '1e-05', 'num_tokens': '8.278e+06', 'completions/mean_length': '9.281', 'completions/min_length': '3', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.281', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '19', 'rewards/r_spice/mean': '0.4529', 'rewards/r_spice/std': '0.428', 'reward': '0.4529', 'reward_std': '0.428', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.74', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.3225', 'luoi/n_cau_lo': '64', 'kl': '0.005382', 'entropy': '0.5213', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '540.4', 'epoch': '0.696'}
+[spice] lần 18 · 64 câu · 11.7s · thưởng TB 0.413 · số từ TB 7.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 551 tokens at 10465.99 tokens per second.
+PTBTokenizer tokenized 580 tokens at 11871.00 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.152 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.430 seconds]
+SPICE evaluation took: 11.03 s
+{'loss': '-0.03711', 'grad_norm': '0.5462', 'learning_rate': '1e-05', 'num_tokens': '8.373e+06', 'completions/mean_length': '9.469', 'completions/min_length': '3', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.469', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.4135', 'rewards/r_spice/std': '0.4372', 'reward': '0.4135', 'reward_std': '0.4372', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6638', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2229', 'luoi/n_cau_lo': '64', 'kl': '0.009359', 'entropy': '0.4058', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '539.3', 'epoch': '0.704'}
+[spice] lần 19 · 64 câu · 11.5s · thưởng TB 0.510 · số từ TB 7.8 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 415 tokens at 8571.25 tokens per second.
+PTBTokenizer tokenized 418 tokens at 9032.22 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.692 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.773 seconds]
+SPICE evaluation took: 10.23 s
+{'loss': '0.09141', 'grad_norm': '0.6585', 'learning_rate': '1e-05', 'num_tokens': '8.467e+06', 'completions/mean_length': '9.125', 'completions/min_length': '5', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.125', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '20', 'rewards/r_spice/mean': '0.5103', 'rewards/r_spice/std': '0.4332', 'reward': '0.5103', 'reward_std': '0.4332', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6501', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2521', 'luoi/n_cau_lo': '64', 'kl': '0.004951', 'entropy': '0.4059', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '543.9', 'epoch': '0.712'}
+[spice] lần 20 · 64 câu · 10.7s · thưởng TB 0.448 · số từ TB 5.8 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 487 tokens at 8700.34 tokens per second.
+PTBTokenizer tokenized 462 tokens at 8520.28 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.430 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.999 seconds]
+SPICE evaluation took: 9.843 s
+{'loss': '-0.02893', 'grad_norm': '0.5474', 'learning_rate': '1e-05', 'num_tokens': '8.563e+06', 'completions/mean_length': '7.625', 'completions/min_length': '3', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.625', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.4482', 'rewards/r_spice/std': '0.4512', 'reward': '0.4482', 'reward_std': '0.4512', 'frac_reward_zero_std': '0.5', 'luoi/adv_abs_mean': '0.5898', 'luoi/frac_adv_zero': '0.5', 'luoi/rpp_std': '0.2548', 'luoi/n_cau_lo': '64', 'kl': '0.003434', 'entropy': '0.3868', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '526.3', 'epoch': '0.72'}
+[spice] lần 21 · 64 câu · 10.4s · thưởng TB 0.348 · số từ TB 6.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 639 tokens at 12336.07 tokens per second.
+PTBTokenizer tokenized 574 tokens at 11583.36 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.97 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.368 seconds]
+SPICE evaluation took: 11.82 s
+{'loss': '0.1001', 'grad_norm': '0.6972', 'learning_rate': '1e-05', 'num_tokens': '8.657e+06', 'completions/mean_length': '7.797', 'completions/min_length': '3', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.797', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.3485', 'rewards/r_spice/std': '0.4414', 'reward': '0.3485', 'reward_std': '0.4414', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.8359', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.3856', 'luoi/n_cau_lo': '64', 'kl': '0.007722', 'entropy': '0.6498', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '526', 'epoch': '0.728'}
+[spice] lần 22 · 64 câu · 12.3s · thưởng TB 0.140 · số từ TB 7.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 585 tokens at 11552.38 tokens per second.
+PTBTokenizer tokenized 619 tokens at 11566.57 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.805 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.735 seconds]
+SPICE evaluation took: 10.25 s
+{'loss': '-0.04215', 'grad_norm': '0.4819', 'learning_rate': '1e-05', 'num_tokens': '8.753e+06', 'completions/mean_length': '10.05', 'completions/min_length': '3', 'completions/max_length': '23', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.05', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '23', 'rewards/r_spice/mean': '0.14', 'rewards/r_spice/std': '0.2803', 'reward': '0.14', 'reward_std': '0.2803', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6562', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.1938', 'luoi/n_cau_lo': '64', 'kl': '0.01151', 'entropy': '0.6089', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '542.7', 'epoch': '0.736'}
+[spice] lần 23 · 64 câu · 10.7s · thưởng TB 0.854 · số từ TB 8.2 · rỗng 1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 655 tokens at 12168.42 tokens per second.
+PTBTokenizer tokenized 634 tokens at 11626.56 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [3.468 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.200 seconds]
+SPICE evaluation took: 11.12 s
+{'loss': '-0.04501', 'grad_norm': '0.5776', 'learning_rate': '1e-05', 'num_tokens': '8.848e+06', 'completions/mean_length': '9.828', 'completions/min_length': '1', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.828', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '20', 'rewards/r_spice/mean': '0.8544', 'rewards/r_spice/std': '0.3093', 'reward': '0.8544', 'reward_std': '0.3093', 'frac_reward_zero_std': '0.5', 'luoi/adv_abs_mean': '0.5179', 'luoi/frac_adv_zero': '0.5', 'luoi/rpp_std': '0.1545', 'luoi/n_cau_lo': '64', 'kl': '0.003681', 'entropy': '0.1954', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '539.3', 'epoch': '0.744'}
+[spice] lần 24 · 64 câu · 11.6s · thưởng TB 0.457 · số từ TB 8.4 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 407 tokens at 7455.30 tokens per second.
+PTBTokenizer tokenized 493 tokens at 9416.95 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.545 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.215 seconds]
+SPICE evaluation took: 10.20 s
+{'loss': '-0.0592', 'grad_norm': '0.5377', 'learning_rate': '1e-05', 'num_tokens': '8.944e+06', 'completions/mean_length': '10.16', 'completions/min_length': '5', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.16', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.457', 'rewards/r_spice/std': '0.4187', 'reward': '0.457', 'reward_std': '0.4187', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.7652', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.3114', 'luoi/n_cau_lo': '64', 'kl': '0.01359', 'entropy': '0.4419', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '536.1', 'epoch': '0.752'}
+[spice] lần 25 · 64 câu · 10.7s · thưởng TB 0.350 · số từ TB 6.4 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 759 tokens at 14968.31 tokens per second.
+PTBTokenizer tokenized 597 tokens at 11282.35 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.524 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.539 seconds]
+SPICE evaluation took: 11.49 s
+{'loss': '0.1787', 'grad_norm': '0.6294', 'learning_rate': '1e-05', 'num_tokens': '9.039e+06', 'completions/mean_length': '7.75', 'completions/min_length': '3', 'completions/max_length': '21', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.75', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '21', 'rewards/r_spice/mean': '0.35', 'rewards/r_spice/std': '0.4535', 'reward': '0.35', 'reward_std': '0.4535', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7026', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.3079', 'luoi/n_cau_lo': '64', 'kl': '0.01341', 'entropy': '0.6593', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '526.7', 'epoch': '0.76'}
+[spice] lần 26 · 64 câu · 12.0s · thưởng TB 0.568 · số từ TB 7.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 535 tokens at 10082.37 tokens per second.
+PTBTokenizer tokenized 531 tokens at 11365.88 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.640 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.974 seconds]
+SPICE evaluation took: 11.40 s
+{'loss': '-0.0901', 'grad_norm': '0.5611', 'learning_rate': '1e-05', 'num_tokens': '9.134e+06', 'completions/mean_length': '9.438', 'completions/min_length': '5', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.438', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.5677', 'rewards/r_spice/std': '0.4069', 'reward': '0.5677', 'reward_std': '0.4069', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.7804', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.3021', 'luoi/n_cau_lo': '64', 'kl': '0.00607', 'entropy': '0.3939', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '552.5', 'epoch': '0.768'}
+[spice] lần 27 · 64 câu · 11.9s · thưởng TB 0.487 · số từ TB 7.0 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 423 tokens at 8049.77 tokens per second.
+PTBTokenizer tokenized 457 tokens at 9866.96 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.7 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.120 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.866 seconds]
+SPICE evaluation took: 10.57 s
+{'loss': '-0.05317', 'grad_norm': '0.5598', 'learning_rate': '1e-05', 'num_tokens': '9.23e+06', 'completions/mean_length': '9.578', 'completions/min_length': '3', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.578', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.4873', 'rewards/r_spice/std': '0.4172', 'reward': '0.4873', 'reward_std': '0.4172', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7003', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2977', 'luoi/n_cau_lo': '64', 'kl': '0.008039', 'entropy': '0.4928', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '538.1', 'epoch': '0.776'}
+[spice] lần 28 · 64 câu · 11.0s · thưởng TB 0.342 · số từ TB 5.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 447 tokens at 8811.58 tokens per second.
+PTBTokenizer tokenized 450 tokens at 8364.27 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.833 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.859 seconds]
+SPICE evaluation took: 10.27 s
+{'loss': '-0.1158', 'grad_norm': '0.7547', 'learning_rate': '1e-05', 'num_tokens': '9.326e+06', 'completions/mean_length': '7.469', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.469', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.3417', 'rewards/r_spice/std': '0.4027', 'reward': '0.3417', 'reward_std': '0.4027', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7719', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2915', 'luoi/n_cau_lo': '64', 'kl': '0.008742', 'entropy': '0.5338', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '547.3', 'epoch': '0.784'}
+[spice] lần 29 · 64 câu · 10.8s · thưởng TB 0.354 · số từ TB 5.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 519 tokens at 9952.43 tokens per second.
+PTBTokenizer tokenized 507 tokens at 10891.48 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.116 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.931 seconds]
+SPICE evaluation took: 10.38 s
+{'loss': '-0.04563', 'grad_norm': '0.6031', 'learning_rate': '1e-05', 'num_tokens': '9.421e+06', 'completions/mean_length': '7.484', 'completions/min_length': '3', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.484', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '19', 'rewards/r_spice/mean': '0.3544', 'rewards/r_spice/std': '0.4371', 'reward': '0.3544', 'reward_std': '0.4371', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6417', 'luoi/frac_adv_zero': '0.2031', 'luoi/rpp_std': '0.3076', 'luoi/n_cau_lo': '64', 'kl': '0.009387', 'entropy': '0.6345', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '533.1', 'epoch': '0.792'}
+[spice] lần 30 · 64 câu · 10.9s · thưởng TB 0.550 · số từ TB 6.8 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 583 tokens at 11834.07 tokens per second.
+PTBTokenizer tokenized 598 tokens at 12733.79 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [3.528 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.698 seconds]
+SPICE evaluation took: 10.95 s
+{'loss': '-0.07031', 'grad_norm': '0.5481', 'learning_rate': '1e-05', 'num_tokens': '9.516e+06', 'completions/mean_length': '8.344', 'completions/min_length': '4', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.344', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5497', 'rewards/r_spice/std': '0.4185', 'reward': '0.5497', 'reward_std': '0.4185', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6723', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2742', 'luoi/n_cau_lo': '64', 'kl': '0.01066', 'entropy': '0.4845', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '536.3', 'epoch': '0.8'}
+[spice] lần 31 · 64 câu · 11.4s · thưởng TB 0.509 · số từ TB 7.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 423 tokens at 8081.95 tokens per second.
+PTBTokenizer tokenized 390 tokens at 8417.03 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.907 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.374 seconds]
+SPICE evaluation took: 9.964 s
+{'loss': '0.01362', 'grad_norm': '0.4837', 'learning_rate': '1e-05', 'num_tokens': '9.611e+06', 'completions/mean_length': '9.812', 'completions/min_length': '5', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.812', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5093', 'rewards/r_spice/std': '0.3898', 'reward': '0.5093', 'reward_std': '0.3898', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6895', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2461', 'luoi/n_cau_lo': '64', 'kl': '0.006706', 'entropy': '0.3778', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '528.7', 'epoch': '0.808'}
+[spice] lần 32 · 64 câu · 10.4s · thưởng TB 0.388 · số từ TB 5.3 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 687 tokens at 12616.51 tokens per second.
+PTBTokenizer tokenized 542 tokens at 10842.03 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.118 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.244 seconds]
+SPICE evaluation took: 11.71 s
+{'loss': '0.02141', 'grad_norm': '0.8039', 'learning_rate': '1e-05', 'num_tokens': '9.703e+06', 'completions/mean_length': '7.125', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.125', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.3878', 'rewards/r_spice/std': '0.4246', 'reward': '0.3878', 'reward_std': '0.4246', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6731', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2114', 'luoi/n_cau_lo': '64', 'kl': '0.007142', 'entropy': '0.6591', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '521.7', 'epoch': '0.816'}
+[spice] lần 33 · 64 câu · 12.2s · thưởng TB 0.333 · số từ TB 6.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 503 tokens at 10760.12 tokens per second.
+PTBTokenizer tokenized 485 tokens at 9559.23 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.164 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.609 seconds]
+SPICE evaluation took: 10.16 s
+{'loss': '0.02367', 'grad_norm': '0.4953', 'learning_rate': '1e-05', 'num_tokens': '9.797e+06', 'completions/mean_length': '8.609', 'completions/min_length': '5', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.609', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '17', 'rewards/r_spice/mean': '0.3334', 'rewards/r_spice/std': '0.3537', 'reward': '0.3334', 'reward_std': '0.3537', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6888', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2233', 'luoi/n_cau_lo': '64', 'kl': '0.008523', 'entropy': '0.4582', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '531', 'epoch': '0.824'}
+[spice] lần 34 · 64 câu · 10.7s · thưởng TB 0.604 · số từ TB 6.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 703 tokens at 14406.75 tokens per second.
+PTBTokenizer tokenized 592 tokens at 12423.55 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [4.95 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.62 seconds]
+SPICE evaluation took: 11.68 s
+{'loss': '-0.1088', 'grad_norm': '0.669', 'learning_rate': '1e-05', 'num_tokens': '9.891e+06', 'completions/mean_length': '7.906', 'completions/min_length': '3', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.906', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.6042', 'rewards/r_spice/std': '0.3932', 'reward': '0.6042', 'reward_std': '0.3932', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7076', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2057', 'luoi/n_cau_lo': '64', 'kl': '0.01147', 'entropy': '0.4558', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '523.4', 'epoch': '0.832'}
+[spice] lần 35 · 64 câu · 12.2s · thưởng TB 0.506 · số từ TB 7.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 455 tokens at 8458.12 tokens per second.
+PTBTokenizer tokenized 472 tokens at 9519.26 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.950 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.911 seconds]
+SPICE evaluation took: 10.23 s
+{'loss': '-0.0926', 'grad_norm': '0.7478', 'learning_rate': '1e-05', 'num_tokens': '9.985e+06', 'completions/mean_length': '9.359', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.359', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5056', 'rewards/r_spice/std': '0.4346', 'reward': '0.5056', 'reward_std': '0.4346', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.7283', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.3149', 'luoi/n_cau_lo': '64', 'kl': '0.01759', 'entropy': '0.3619', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '528.6', 'epoch': '0.84'}
+[spice] lần 36 · 64 câu · 10.7s · thưởng TB 0.494 · số từ TB 5.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 463 tokens at 10048.98 tokens per second.
+PTBTokenizer tokenized 517 tokens at 10432.26 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.731 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.922 seconds]
+SPICE evaluation took: 10.11 s
+{'loss': '-0.05376', 'grad_norm': '0.6081', 'learning_rate': '1e-05', 'num_tokens': '1.008e+07', 'completions/mean_length': '8.234', 'completions/min_length': '4', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.234', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '20', 'rewards/r_spice/mean': '0.4937', 'rewards/r_spice/std': '0.4518', 'reward': '0.4937', 'reward_std': '0.4518', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6525', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2694', 'luoi/n_cau_lo': '64', 'kl': '0.007457', 'entropy': '0.4492', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '523.7', 'epoch': '0.848'}
+[spice] lần 37 · 64 câu · 10.6s · thưởng TB 0.432 · số từ TB 6.6 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 506 tokens at 9278.93 tokens per second.
+PTBTokenizer tokenized 506 tokens at 9162.10 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.152 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.739 seconds]
+SPICE evaluation took: 10.45 s
+{'loss': '-0.002624', 'grad_norm': '0.5992', 'learning_rate': '1e-05', 'num_tokens': '1.018e+07', 'completions/mean_length': '9.375', 'completions/min_length': '3', 'completions/max_length': '23', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.375', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '23', 'rewards/r_spice/mean': '0.4322', 'rewards/r_spice/std': '0.4393', 'reward': '0.4322', 'reward_std': '0.4393', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.616', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.221', 'luoi/n_cau_lo': '64', 'kl': '0.00601', 'entropy': '0.7668', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '540.6', 'epoch': '0.856'}
+[spice] lần 38 · 64 câu · 10.9s · thưởng TB 0.665 · số từ TB 6.8 · rỗng 1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 599 tokens at 12048.87 tokens per second.
+PTBTokenizer tokenized 613 tokens at 12730.94 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.420 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.282 seconds]
+SPICE evaluation took: 11.43 s
+{'loss': '0.02223', 'grad_norm': '0.5889', 'learning_rate': '1e-05', 'num_tokens': '1.027e+07', 'completions/mean_length': '8.312', 'completions/min_length': '1', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.312', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.6646', 'rewards/r_spice/std': '0.4372', 'reward': '0.6646', 'reward_std': '0.4372', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6675', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.3029', 'luoi/n_cau_lo': '64', 'kl': '0.01245', 'entropy': '0.3245', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '522.6', 'epoch': '0.864'}
+[spice] lần 39 · 64 câu · 11.9s · thưởng TB 0.308 · số từ TB 8.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 407 tokens at 8670.48 tokens per second.
+PTBTokenizer tokenized 481 tokens at 9164.20 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.7 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [2.722 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.826 seconds]
+SPICE evaluation took: 10.28 s
+{'loss': '-0.05466', 'grad_norm': '0.6453', 'learning_rate': '1e-05', 'num_tokens': '1.037e+07', 'completions/mean_length': '9.828', 'completions/min_length': '6', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.828', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '17', 'rewards/r_spice/mean': '0.3082', 'rewards/r_spice/std': '0.3826', 'reward': '0.3082', 'reward_std': '0.3826', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6873', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2177', 'luoi/n_cau_lo': '64', 'kl': '0.007443', 'entropy': '0.4723', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '551.3', 'epoch': '0.872'}
+[spice] lần 40 · 64 câu · 10.8s · thưởng TB 0.604 · số từ TB 6.5 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 511 tokens at 10876.36 tokens per second.
+PTBTokenizer tokenized 561 tokens at 11183.44 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.338 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.320 seconds]
+SPICE evaluation took: 10.91 s
+{'loss': '0.06459', 'grad_norm': '0.7498', 'learning_rate': '1e-05', 'num_tokens': '1.046e+07', 'completions/mean_length': '8.656', 'completions/min_length': '5', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.656', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.6036', 'rewards/r_spice/std': '0.4558', 'reward': '0.6036', 'reward_std': '0.4558', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6346', 'luoi/frac_adv_zero': '0.2969', 'luoi/rpp_std': '0.2522', 'luoi/n_cau_lo': '64', 'kl': '0.01402', 'entropy': '0.4879', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '534.1', 'epoch': '0.88'}
+[spice] lần 41 · 64 câu · 11.4s · thưởng TB 0.332 · số từ TB 7.5 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 391 tokens at 8408.05 tokens per second.
+PTBTokenizer tokenized 388 tokens at 7853.47 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.572 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.899 seconds]
+SPICE evaluation took: 9.966 s
+{'loss': '0.02383', 'grad_norm': '0.8467', 'learning_rate': '1e-05', 'num_tokens': '1.056e+07', 'completions/mean_length': '8.906', 'completions/min_length': '3', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.906', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '20', 'rewards/r_spice/mean': '0.3321', 'rewards/r_spice/std': '0.436', 'reward': '0.3321', 'reward_std': '0.436', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.6096', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2306', 'luoi/n_cau_lo': '64', 'kl': '0.01721', 'entropy': '0.4549', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '559', 'epoch': '0.888'}
+[spice] lần 42 · 64 câu · 10.5s · thưởng TB 0.493 · số từ TB 5.0 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 519 tokens at 11021.33 tokens per second.
+PTBTokenizer tokenized 531 tokens at 11130.45 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.345 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.88 seconds]
+SPICE evaluation took: 10.74 s
+{'loss': '-0.00487', 'grad_norm': '0.5675', 'learning_rate': '1e-05', 'num_tokens': '1.065e+07', 'completions/mean_length': '7.016', 'completions/min_length': '4', 'completions/max_length': '11', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.016', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '11', 'rewards/r_spice/mean': '0.4927', 'rewards/r_spice/std': '0.4444', 'reward': '0.4927', 'reward_std': '0.4444', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.7019', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.2627', 'luoi/n_cau_lo': '64', 'kl': '0.01237', 'entropy': '0.5496', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '522.6', 'epoch': '0.896'}
+[spice] lần 43 · 64 câu · 11.2s · thưởng TB 0.268 · số từ TB 6.8 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 559 tokens at 10841.09 tokens per second.
+PTBTokenizer tokenized 584 tokens at 12026.55 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.7 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [3.185 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.543 seconds]
+SPICE evaluation took: 10.11 s
+{'loss': '0.005527', 'grad_norm': '0.5392', 'learning_rate': '1e-05', 'num_tokens': '1.075e+07', 'completions/mean_length': '8.531', 'completions/min_length': '3', 'completions/max_length': '22', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.531', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '22', 'rewards/r_spice/mean': '0.2682', 'rewards/r_spice/std': '0.3504', 'reward': '0.2682', 'reward_std': '0.3504', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.723', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.2741', 'luoi/n_cau_lo': '64', 'kl': '0.01236', 'entropy': '0.5505', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '527.9', 'epoch': '0.904'}
+[spice] lần 44 · 64 câu · 10.6s · thưởng TB 0.633 · số từ TB 7.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 503 tokens at 10525.89 tokens per second.
+PTBTokenizer tokenized 521 tokens at 11177.13 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.65 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.20 seconds]
+SPICE evaluation took: 10.56 s
+{'loss': '-0.01203', 'grad_norm': '0.6594', 'learning_rate': '1e-05', 'num_tokens': '1.084e+07', 'completions/mean_length': '9.469', 'completions/min_length': '5', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.469', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '19', 'rewards/r_spice/mean': '0.6332', 'rewards/r_spice/std': '0.4461', 'reward': '0.6332', 'reward_std': '0.4461', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.5298', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.1957', 'luoi/n_cau_lo': '64', 'kl': '0.02366', 'entropy': '0.3205', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '533.7', 'epoch': '0.912'}
+[spice] lần 45 · 64 câu · 11.0s · thưởng TB 0.527 · số từ TB 7.0 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 567 tokens at 10861.79 tokens per second.
+PTBTokenizer tokenized 575 tokens at 11364.09 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.7 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.283 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.5 seconds]
+SPICE evaluation took: 10.92 s
+{'loss': '0.01354', 'grad_norm': '0.6305', 'learning_rate': '1e-05', 'num_tokens': '1.094e+07', 'completions/mean_length': '9.062', 'completions/min_length': '5', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.062', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '15', 'rewards/r_spice/mean': '0.5266', 'rewards/r_spice/std': '0.4098', 'reward': '0.5266', 'reward_std': '0.4098', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.7504', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.2814', 'luoi/n_cau_lo': '64', 'kl': '0.009219', 'entropy': '0.4993', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '535.2', 'epoch': '0.92'}
+[spice] lần 46 · 64 câu · 11.4s · thưởng TB 0.717 · số từ TB 7.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 711 tokens at 14632.97 tokens per second.
+PTBTokenizer tokenized 618 tokens at 12640.95 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.8 sec].
+Threads( StanfordCoreNLP ) [4.270 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.98 seconds]
+SPICE evaluation took: 11.97 s
+{'loss': '-0.01948', 'grad_norm': '0.418', 'learning_rate': '1e-05', 'num_tokens': '1.103e+07', 'completions/mean_length': '10', 'completions/min_length': '4', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '19', 'rewards/r_spice/mean': '0.7173', 'rewards/r_spice/std': '0.3866', 'reward': '0.7173', 'reward_std': '0.3866', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.6295', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.2657', 'luoi/n_cau_lo': '64', 'kl': '0.005493', 'entropy': '0.2976', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '536.6', 'epoch': '0.928'}
+[spice] lần 47 · 64 câu · 12.5s · thưởng TB 0.434 · số từ TB 8.3 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 535 tokens at 10988.92 tokens per second.
+PTBTokenizer tokenized 573 tokens at 11015.14 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.543 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.28 seconds]
+SPICE evaluation took: 11.18 s
+{'loss': '-0.0452', 'grad_norm': '0.62', 'learning_rate': '1e-05', 'num_tokens': '1.113e+07', 'completions/mean_length': '9.953', 'completions/min_length': '5', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.953', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '16', 'rewards/r_spice/mean': '0.4339', 'rewards/r_spice/std': '0.4463', 'reward': '0.4339', 'reward_std': '0.4463', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6645', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2011', 'luoi/n_cau_lo': '64', 'kl': '0.01865', 'entropy': '0.4848', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '534', 'epoch': '0.936'}
+[spice] lần 48 · 64 câu · 11.7s · thưởng TB 0.463 · số từ TB 8.0 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 463 tokens at 9161.02 tokens per second.
+PTBTokenizer tokenized 487 tokens at 9751.61 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.155 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.710 seconds]
+SPICE evaluation took: 10.20 s
+{'loss': '0.13', 'grad_norm': '0.6883', 'learning_rate': '1e-05', 'num_tokens': '1.122e+07', 'completions/mean_length': '10.72', 'completions/min_length': '5', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.72', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.4634', 'rewards/r_spice/std': '0.414', 'reward': '0.4634', 'reward_std': '0.414', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.7063', 'luoi/frac_adv_zero': '0.1406', 'luoi/rpp_std': '0.2602', 'luoi/n_cau_lo': '64', 'kl': '0.01092', 'entropy': '0.405', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '535.7', 'epoch': '0.944'}
+[spice] lần 49 · 64 câu · 10.7s · thưởng TB 0.623 · số từ TB 6.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 607 tokens at 11790.01 tokens per second.
+PTBTokenizer tokenized 538 tokens at 10398.58 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.8 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.873 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.323 seconds]
+SPICE evaluation took: 11.83 s
+{'loss': '0.01703', 'grad_norm': '0.4995', 'learning_rate': '1e-05', 'num_tokens': '1.132e+07', 'completions/mean_length': '8.297', 'completions/min_length': '4', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.297', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.6229', 'rewards/r_spice/std': '0.466', 'reward': '0.6229', 'reward_std': '0.466', 'frac_reward_zero_std': '0.5', 'luoi/adv_abs_mean': '0.517', 'luoi/frac_adv_zero': '0.5', 'luoi/rpp_std': '0.2372', 'luoi/n_cau_lo': '64', 'kl': '0.004765', 'entropy': '0.2626', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '525.7', 'epoch': '0.952'}
+[spice] lần 50 · 64 câu · 12.4s · thưởng TB 0.590 · số từ TB 7.2 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 663 tokens at 11744.24 tokens per second.
+PTBTokenizer tokenized 678 tokens at 13254.23 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [4.53 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.870 seconds]
+SPICE evaluation took: 11.47 s
+{'loss': '-0.06492', 'grad_norm': '0.4791', 'learning_rate': '1e-05', 'num_tokens': '1.141e+07', 'completions/mean_length': '9.625', 'completions/min_length': '5', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.625', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '24', 'rewards/r_spice/mean': '0.5899', 'rewards/r_spice/std': '0.4327', 'reward': '0.5899', 'reward_std': '0.4327', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.5836', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.2', 'luoi/n_cau_lo': '64', 'kl': '0.01121', 'entropy': '0.3518', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '534', 'epoch': '0.96'}
+[spice] lần 51 · 64 câu · 12.0s · thưởng TB 0.554 · số từ TB 9.4 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 599 tokens at 11116.12 tokens per second.
+PTBTokenizer tokenized 532 tokens at 10354.69 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.7 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [3.719 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.220 seconds]
+SPICE evaluation took: 11.38 s
+{'loss': '0.009971', 'grad_norm': '0.4501', 'learning_rate': '1e-05', 'num_tokens': '1.151e+07', 'completions/mean_length': '11.3', 'completions/min_length': '4', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.3', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '24', 'rewards/r_spice/mean': '0.5541', 'rewards/r_spice/std': '0.422', 'reward': '0.5541', 'reward_std': '0.422', 'frac_reward_zero_std': '0.25', 'luoi/adv_abs_mean': '0.5453', 'luoi/frac_adv_zero': '0.25', 'luoi/rpp_std': '0.1587', 'luoi/n_cau_lo': '64', 'kl': '0.008505', 'entropy': '0.4252', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '541.2', 'epoch': '0.968'}
+[spice] lần 52 · 64 câu · 11.9s · thưởng TB 0.346 · số từ TB 6.7 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 463 tokens at 8659.16 tokens per second.
+PTBTokenizer tokenized 515 tokens at 10270.00 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.9 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.764 seconds]
+SPICE evaluation took: 10.22 s
+{'loss': '-0.145', 'grad_norm': '0.7509', 'learning_rate': '1e-05', 'num_tokens': '1.161e+07', 'completions/mean_length': '8.953', 'completions/min_length': '4', 'completions/max_length': '22', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.953', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '22', 'rewards/r_spice/mean': '0.3461', 'rewards/r_spice/std': '0.4121', 'reward': '0.3461', 'reward_std': '0.4121', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6939', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2588', 'luoi/n_cau_lo': '64', 'kl': '0.02841', 'entropy': '0.6032', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '546.3', 'epoch': '0.976'}
+[spice] lần 53 · 64 câu · 10.7s · thưởng TB 0.658 · số từ TB 6.9 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 559 tokens at 10558.62 tokens per second.
+PTBTokenizer tokenized 496 tokens at 10660.79 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.5 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.7 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [2.784 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [0.704 seconds]
+SPICE evaluation took: 10.03 s
+{'loss': '-0.05534', 'grad_norm': '0.6414', 'learning_rate': '1e-05', 'num_tokens': '1.17e+07', 'completions/mean_length': '8.734', 'completions/min_length': '4', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.734', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '14', 'rewards/r_spice/mean': '0.6576', 'rewards/r_spice/std': '0.458', 'reward': '0.6576', 'reward_std': '0.458', 'frac_reward_zero_std': '0.625', 'luoi/adv_abs_mean': '0.4791', 'luoi/frac_adv_zero': '0.625', 'luoi/rpp_std': '0.1455', 'luoi/n_cau_lo': '64', 'kl': '0.008079', 'entropy': '0.239', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '530.4', 'epoch': '0.984'}
+[spice] lần 54 · 64 câu · 10.5s · thưởng TB 0.475 · số từ TB 6.5 · rỗng 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 679 tokens at 13106.06 tokens per second.
+PTBTokenizer tokenized 648 tokens at 12122.53 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.6 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [3.519 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [1.556 seconds]
+SPICE evaluation took: 11.76 s
+{'loss': '-0.02895', 'grad_norm': '0.8333', 'learning_rate': '1e-05', 'num_tokens': '1.18e+07', 'completions/mean_length': '8.094', 'completions/min_length': '3', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.094', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '18', 'rewards/r_spice/mean': '0.4749', 'rewards/r_spice/std': '0.4455', 'reward': '0.4749', 'reward_std': '0.4455', 'frac_reward_zero_std': '0.375', 'luoi/adv_abs_mean': '0.5787', 'luoi/frac_adv_zero': '0.375', 'luoi/rpp_std': '0.1848', 'luoi/n_cau_lo': '64', 'kl': '0.01367', 'entropy': '0.3267', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '531.9', 'epoch': '0.992'}
+[spice] lần 55 · 64 câu · 12.3s · thưởng TB 0.399 · số từ TB 8.5 · rỗng 0
+{'loss': '-0.02638', 'grad_norm': '0.4757', 'learning_rate': '1e-05', 'num_tokens': '1.189e+07', 'completions/mean_length': '10.73', 'completions/min_length': '4', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.73', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '24', 'rewards/r_spice/mean': '0.3992', 'rewards/r_spice/std': '0.4133', 'reward': '0.3992', 'reward_std': '0.4133', 'frac_reward_zero_std': '0.125', 'luoi/adv_abs_mean': '0.6753', 'luoi/frac_adv_zero': '0.125', 'luoi/rpp_std': '0.2253', 'luoi/n_cau_lo': '64', 'kl': '0.01398', 'entropy': '0.5111', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '531.8', 'epoch': '1'}
+{'train_runtime': '3.204e+04', 'train_samples_per_second': '0.11', 'train_steps_per_second': '0.002', 'train_loss': '-0.01206', 'epoch': '1'}
+[xong] 55 bước · 534.0 phút · 582.6 s/bước · đỉnh VRAM 12.98 GiB · thưởng 11.4 s/lần

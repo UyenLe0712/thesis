@@ -102,16 +102,17 @@ Caveat phải khai khi viết về ck500:
 bảng log train ở `HUONG_DA_THU.md` §2e):
 - **Dr.GRPO đầy đủ có số test:** exec 60,00, − ck500 −0,65 [−1,11; −0,18] p=0,009 (thua), − S1 +0,90; độ đo văn
   bản ngang ck500 cả 6 cột (`report/320` §30).
-- **Xong train ck500, chờ test (4 lượt):** GRPO + chrF · + BLEU-4 · + SPIDEr · + BERTScore. Adapter
-  đã lên dataset `uyenle0712/b5-ck-22-11`; smoke test Kaggle `luoi-test-u-b5smoke` **đạt** (5/5 tìm đúng adapter,
-  kiểm bộ chấm 10/10), số smoke không dùng. Test thật: Kaggle sau 28/11 hoặc Colab (`harness/runbook/colab_test_b5_22_11.md`).
+- **Trục thưởng B5 có số test (Kaggle 28/11, kiểm bộ chấm 10/10):** GRPO + chrF **60,68** (− ck500 +0,02 ngang; − A/A +0,94*) ·
+  BLEU-4 60,41 · BERTScore 60,27 · SPIDEr 59,74 (− ck500 −0,92*). Không thưởng nào hơn ck500 có ý nghĩa (`report/320` §33).
+  chrF KL max 0,923 ⇒ chưa kiểm bước không chạm. Độ đo văn bản 4 lượt xong 29/11 (§33).
+- **Trục thuật toán B5 có số test (Kaggle 29/11, kiểm bộ chấm 10/10):** REINFORCE++ lô 64 59,89 (− ck500 −0,76*) · GRPO μ=2
+  59,71 (−0,94*) · GSPO 59,49 (−1,17*); cả ba ngang A/A, μ=2 và GSPO không hơn S1 có ý nghĩa (`report/320` §34). Độ đo văn bản 4 lượt
+  thưởng xong (chrF thua ck500 ở BLEU-4/CIDEr-D/SPICE); của 3 lượt thuật toán xong 29/11 (`runs/luoi/29_11/`, report/334).
+- **CISPO + SAPO** μ=2: ck575/1.000 sau phiên 2; phiên 3 `trangphngngc/luoi-b5cs-t-3` đẩy 29/11 20:38 (CAT_H 7,7, tới ~ck750–770); phiên 4 chép điểm lưu sang trang2 (CAN_CK=1 DS_THEM), test ở uyenle. `harness/grpo_moi_b1.py`. `report/337` §14–16.
 - **DPO trực tuyến có số test (Colab T4, 23/11):** exec 59,44, − ck500 **−1,21 [−1,73; −0,71]** (thua), − S1 +0,34 ns, ngang
   A/A (`report/320` §31). Kiểm bộ chấm trên Colab 9/10 (Kaggle 10/10) ⇒ phải khai. Độ đo văn bản: kernel CPU `trangphngngc/chu-dpo-23-11-cpu`.
 - **DAPO có số test (Colab T4, 24/11):** exec 60,03, − ck500 **−0,63 [−1,14; −0,12]** (thua), − S1 +0,92 [+0,09; +1,75], ngang A/A và Dr.GRPO; độ đo văn bản ngang ck500 cả 6 cột (`report/320` §32). Kiểm bộ chấm Colab 9/10.
-- **Dừng giữa chừng, chờ hạn mức 28/11:** GRPO μ=2 và GSPO ck750/1.000 (thưởng đều không tăng; còn 250 bước,
-  PREV=`trangphuongngoc/luoi-b5-t2-3`) · REINFORCE++ lô 64 ck70/125. GRPO/REINFORCE++ lô 128 chết RAM,
-  chưa sửa mã (user chưa đồng ý hướng sửa).
-- Hạn mức ba tài khoản gần cạn tới 28/11 07:00 VN; theo `report/337` §12 không còn lượt GPU nào đang chạy. Runbook `_bundles/luoi/CHAY_B5.md`.
+- GRPO/REINFORCE++ lô 128 chết RAM, chưa sửa mã (user chưa đồng ý hướng sửa). Runbook `_bundles/luoi/CHAY_B5.md`.
 - Có số test thì ghi vào `HUONG_DA_THU.md`, `report/320`, `report/334` cùng lúc.
 
 ---

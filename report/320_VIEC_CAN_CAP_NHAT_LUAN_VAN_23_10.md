@@ -1266,3 +1266,114 @@ Test trên **Colab T4** (`_bundles/luoi/k_luoi-test-c-dapo/`), cùng mã với t
   - DAPO − DPO trực tuyến: hơn có ý nghĩa ở BLEU-4 +0,52, ROUGE-L +0,71, chrF +0,39, BERTScore +0,40.
   - DAPO − A/A, − Dr.GRPO, − SFT tiếp: mọi cột phủ 0.
 - Chưa làm: bước không chạm.
+
+## 33. GRPO + chrF · BLEU-4 · SPIDEr · BERTScore từ S1 (đợt B5, train 20–22/11, test 28/11/2026): chrF ngang ck500, SPIDEr thua
+
+Trục thưởng: giữ GRPO và cấu hình lưới (từ S1/101, G = 8, KL 0,04, lr 1e-5, 500 update, 1.000 câu nhắc ck500, seed 101, cùng mã với A/A), chỉ đổi phần thưởng. Train Kaggle 3 phiên mỗi lượt (`luoi-rw-u-1…3` chrF + BLEU-4, `luoi-rw-t-1…3` SPIDEr + BERTScore). Thưởng train (đầu → cuối): chrF 0,591 → 0,708 (**KL max 0,923**) · BLEU-4 0,474 → 0,578 (0,311) · SPIDEr 0,464 → 0,547 (0,353) · BERTScore 0,646 → 0,716 (0,496). Adapter ck500 ở dataset `b5-ck-22-11` (md5 ở `_bundles/luoi/ck_b5_22_11/spec.txt`).
+
+Test Kaggle T4, 28/11: `uyenle0712/luoi-test-u-6` (chrF, BLEU-4) và `trangphuongngoc/luoi-test-t2-1` (SPIDEr, BERTScore; dataset chép sang trang2). Đủ 4.463 bước, 1 câu rỗng mỗi lượt, **kiểm bộ chấm 10/10**, kiểm hoà S1 16/20 ở cả hai kernel. Tệp ở `runs/luoi/28_11/luoi-test-{u-6,t2-1}/`; phép so ở `runs/luoi/28_11/so_ghep_cap_thuong.json` (`harness/doc_thuong_28_11.py`, tự kiểm tái lập ck500 − S1 +1,55 [+0,80; +2,33]).
+
+| nhánh | exec | D.3 | AitW đầy đủ | đúng loại thao tác |
+|---|---|---|---|---|
+| ck500 (SPICE) | 60,65 | 67,02 | 76,25 | 95,97 |
+| GRPO + **chrF** | **60,68** | 67,04 | 76,61 | 96,48 |
+| GRPO + ROUGE-L (3/11) | 60,63 | 67,04 | 76,79 | 96,86 |
+| GRPO + **BLEU-4** | 60,41 | 67,02 | 76,45 | 96,39 |
+| GRPO + **BERTScore** | 60,27 | 66,79 | 76,43 | 96,75 |
+| GRPO + METEOR · CIDEr-D (3/11) | 60,27 · 60,27 | 66,75 · 66,44 | 76,27 · 76,00 | 96,28 · 96,08 |
+| GRPO + **SPIDEr** | 59,74 | 66,12 | 75,76 | 95,72 |
+| A/A (SPICE, cùng mã) | 59,74 | 66,41 | 75,71 | 95,65 |
+| S1/101 | 59,11 | 65,49 | 74,37 | 94,35 |
+
+| phép so exec (ghép cặp, bootstrap cụm app, B = 10.000) | − ck500 | − A/A (cùng mã) | − S1/101 | − SFT tiếp |
+|---|---|---|---|---|
+| chrF | +0,02 [−0,55; +0,60] p 1,0 | **+0,94 [+0,34; +1,55]** p 0,003 | **+1,57 [+0,78; +2,40]** | +0,52 [−0,11; +1,16] |
+| BLEU-4 | −0,25 [−0,82; +0,34] p 0,44 | **+0,67 [+0,12; +1,24]** p 0,02 | **+1,30 [+0,49; +2,13]** | +0,25 [−0,37; +0,88] |
+| BERTScore | −0,38 [−0,98; +0,20] p 0,23 | +0,54 [−0,04; +1,11] p 0,08 | **+1,17 [+0,39; +1,96]** | +0,11 [−0,51; +0,75] |
+| SPIDEr | **−0,92 [−1,44; −0,40]** p 4e−4 | +0,00 [−0,47; +0,47] | +0,63 [−0,14; +1,42] ns | −0,43 [−1,01; +0,17] |
+
+Đọc:
+- Không lượt thưởng nào hơn ck500 có ý nghĩa. chrF ngang ck500 (60,68 vs 60,65, câu trùng 2.771/4.463); SPIDEr (CIDEr-D + SPICE) thua ck500 có ý nghĩa và chỉ bằng A/A.
+- So cùng mã (A/A 59,74): chrF +0,94 và BLEU-4 +0,67 có ý nghĩa ⇒ **trong cùng mã lưới, thưởng chrF/BLEU-4 cho exec cao hơn thưởng SPICE ở một seed**. Nhưng A/A và ck500 cùng công thức đã lệch 0,91 ⇒ chênh dưới ~1 điểm ở một seed không xếp hạng được.
+- Thứ tự exec trên trục thưởng: chrF ≈ ck500 ≈ ROUGE-L > BLEU-4 > BERTScore ≈ METEOR ≈ CIDEr-D > SPIDEr ≈ A/A; toàn bộ dải 59,74–60,68 nằm trong dải hai lượt GRPO + SPICE (59,74–60,65).
+- Khớp kết quả sàng tĩnh (report/333 §10: chrF dự báo exec tốt hơn SPICE) nhưng chrF có KL max 0,923 (cao nhất lưới) ⇒ phải kiểm bước không chạm trước khi đề xuất chrF (GRPO + chrF từ SFT-cont từng trượt tiêu chí không chạm, report/333).
+- Câu được viết: "Đổi thưởng sang chrF, BLEU-4, BERTScore, ROUGE-L, METEOR hay CIDEr-D đều cho exec trong cùng dải với SPICE (59,7–60,7); không độ đo nào hơn SPICE có ý nghĩa; SPIDEr thấp hơn." **Cấm "SPICE tốt nhất"**, cấm "chrF tốt hơn SPICE" (chỉ đúng so A/A, không đúng so ck500).
+- Chưa làm: bước không chạm. Độ đo văn bản: xem mục con dưới (kernel CPU 28–29/11).
+
+**So với SPICE-MATCH (60,88) và SA-SPICE-v3 (61,21)** [đo, `harness/doc_thuong_28_11.py`, bootstrap cụm theo app B=10.000]. Hai nhánh này xuất phát từ **SFT-cont**, không phải S1 ⇒ khác điểm xuất phát, chỉ đọc như mốc tham khảo:
+
+| lượt | − SPICE-MATCH | − SA-SPICE-v3 |
+|---|---|---|
+| GRPO + chrF | −0,20 [−0,80; +0,41] p=0,57 | −0,54 [−1,11; +0,04] p=0,084 |
+| GRPO + BLEU-4 | −0,47 [−1,07; +0,11] p=0,13 | **−0,81 [−1,41; −0,21] p=0,009** |
+| GRPO + BERTScore | −0,60 [−1,22; −0,02] p=0,052 | **−0,94 [−1,53; −0,37] p=0,001** |
+| GRPO + SPIDEr | **−1,14 [−1,73; −0,56] p=8e−5** | **−1,48 [−2,07; −0,89] p=3e−7** |
+
+- chrF ngang cả MATCH lẫn SA; BLEU-4 và BERTScore thua SA, ngang hoặc sát ngưỡng với MATCH; SPIDEr thua cả hai.
+- Không lượt thưởng nào từ S1 vượt nhánh SPICE từ SFT-cont. Phần chênh lẫn hiệu ứng điểm xuất phát (SFT tiếp − S1 +1,05) ⇒ không quy cho độ đo thưởng.
+
+**Độ đo văn bản 4 lượt thưởng** [đo, kernel CPU `trangphngngc/chu-thuong-28-11-cpu`, tệp `runs/luoi/28_11/chu_thuong/chu_thuong_28_11.json`; 4.463 bước chạm, bootstrap cụm app B = 2.000, CIDEr-D IDF câu chuẩn, METEOR mức kho không KTC; mọi nhánh cũ tái lập số đã lưu].
+
+| nhánh | BLEU-4 | METEOR | ROUGE-L | CIDEr-D | SPICE | chrF | BERTScore |
+|---|---|---|---|---|---|---|---|
+| ck500 (SPICE) | 52,36 | 37,92 | 68,36 | 430,05 | 45,79 | 62,87 | 67,07 |
+| GRPO + chrF | 49,82 | 38,36 | 68,60 | 418,16 | 43,95 | 63,93 | 66,89 |
+| GRPO + BLEU-4 | 52,49 | 37,99 | 68,90 | 429,83 | 45,45 | 62,97 | 67,29 |
+| GRPO + SPIDEr | 52,14 | 37,74 | 68,27 | 426,14 | 45,43 | 62,64 | 66,77 |
+| GRPO + BERTScore | 53,08 | 37,87 | 68,90 | 429,81 | 45,37 | 62,93 | 67,60 |
+
+| − ck500 | BLEU-4 | ROUGE-L | CIDEr-D | SPICE | chrF | BERTScore |
+|---|---|---|---|---|---|---|
+| chrF | **−2,54 [−3,11; −1,91]** | +0,23 [−0,20; +0,68] | **−11,90 [−17,34; −6,22]** | **−1,84 [−2,60; −1,11]** | **+1,06 [+0,59; +1,52]** | −0,18 [−0,56; +0,21] |
+| BLEU-4 | +0,13 [−0,36; +0,64] | **+0,53 [+0,12; +0,92]** | −0,22 [−5,09; +4,77] | −0,35 [−0,94; +0,30] | +0,09 [−0,30; +0,51] | +0,22 [−0,17; +0,58] |
+| SPIDEr | −0,22 [−0,65; +0,23] | −0,09 [−0,46; +0,26] | −3,91 [−8,54; +0,71] | −0,37 [−0,94; +0,23] | −0,23 [−0,61; +0,13] | −0,30 [−0,64; +0,02] |
+| BERTScore | **+0,72 [+0,18; +1,26]** | **+0,54 [+0,13; +0,96]** | −0,24 [−5,29; +4,87] | −0,42 [−1,03; +0,18] | +0,06 [−0,37; +0,48] | **+0,53 [+0,15; +0,92]** |
+
+Đọc:
+- chrF tăng đúng độ đo của nó (+1,06) nhưng thua ck500 có ý nghĩa ở BLEU-4, CIDEr-D, SPICE ⇒ cùng hướng với KL max 0,923: lệch xa S1 để tối ưu chrF, exec không mất nhưng câu xa câu chuẩn hơn ở mức n-gram từ.
+- BLEU-4 và BERTScore ngang hoặc hơn ck500 nhẹ ở 2–3 cột, không thua cột nào có ý nghĩa; SPIDEr ngang ck500 cả 6 cột (đều hơi âm).
+- So S1/101: cả 4 lượt hơn S1 ở ROUGE-L và chrF có ý nghĩa; chrF thua S1 ở BLEU-4 (−1,74*).
+- Phép so với A/A, SFT tiếp, SPICE-MATCH, SA-SPICE-v3, ROUGE-L, METEOR, CIDEr-D ở `chu.log` cùng thư mục.
+
+## 34. GRPO μ=2 · GSPO · REINFORCE++ lô 64 + SPICE từ S1 (đợt B5, test 28–29/11/2026): cả ba thua ck500, ngang A/A
+
+Trục thuật toán, cùng thưởng SPICE, từ S1/101, seed 101, 1.000 câu nhắc ck500, KL 0,04, lr 1e-5, G = 8, cùng mã lưới với A/A.
+- GRPO μ=2: hai lượt tối ưu mỗi lô sinh, 1.000 bước tối ưu (= 500 lô sinh). Thưởng train phẳng 0,500 → 0,496, KL max 0,592.
+- GSPO: tỉ số quan trọng mức chuỗi, 1.000 bước (`luoi-b5-t2-4`). Thưởng train **giảm** 0,496 → 0,485, clip_ratio 0,19 → 0,36.
+- REINFORCE++ lô 64 (8 câu nhắc × 8 mẫu), 125 update đi hết 1.000 câu nhắc (`luoi-b5rp8-u-3`). Thưởng 0,470 → 0,472.
+
+Test Kaggle T4: `trangphuongngoc/luoi-test-t2-2` (μ=2, GSPO) và `uyenle0712/luoi-test-u-7` (REINFORCE++). Đủ 4.463 bước, 1 câu rỗng mỗi lượt, **kiểm bộ chấm 10/10** cả hai kernel. Tệp ở `runs/luoi/28_11/luoi-test-{t2-2,u-7}/`; phép so ở `runs/luoi/28_11/so_ghep_cap_thuat_toan.json` (`harness/doc_thuat_toan_29_11.py`, tự kiểm tái lập ck500 − S1 +1,55 [+0,80; +2,33]).
+
+| nhánh | exec | D.3 | AitW đầy đủ | đúng loại thao tác |
+|---|---|---|---|---|
+| ck500 (GRPO) | 60,65 | 67,02 | 76,25 | 95,97 |
+| DAPO | 60,03 | 66,32 | 75,82 | 96,28 |
+| Dr.GRPO | 60,00 | 66,48 | 75,49 | 95,72 |
+| **REINFORCE++ lô 64** | **59,89** | 66,30 | 75,49 | 95,90 |
+| A/A (GRPO, cùng mã) | 59,74 | 66,41 | 75,71 | 95,65 |
+| **GRPO μ=2** | **59,71** | 65,74 | 74,84 | 93,97 |
+| **GSPO** | **59,49** | 65,83 | 74,90 | 94,60 |
+| DPO trực tuyến | 59,44 | 65,70 | 74,77 | 95,25 |
+| S1/101 | 59,11 | 65,49 | 74,37 | 94,35 |
+
+| phép so exec (ghép cặp, bootstrap cụm app, B = 10.000) | − ck500 | − A/A (cùng mã) | − S1/101 | − SFT tiếp | − Dr.GRPO | − DAPO |
+|---|---|---|---|---|---|---|
+| GRPO μ=2 | **−0,94 [−1,51; −0,39]** p 0,001 | −0,02 [−0,60; +0,54] | +0,60 [−0,14; +1,34] ns | −0,45 [−1,10; +0,19] | −0,29 ns | −0,31 ns |
+| GSPO | **−1,17 [−1,65; −0,67]** p 6e−6 | −0,25 [−0,75; +0,26] | +0,38 [−0,28; +1,06] ns | **−0,67 [−1,25; −0,11]** p 0,03 | **−0,52 [−0,97; −0,05]** p 0,03 | −0,54 [−1,12; +0,05] |
+| REINFORCE++ lô 64 | **−0,76 [−1,24; −0,27]** p 0,003 | +0,16 [−0,33; +0,66] | **+0,78 [+0,16; +1,41]** p 0,01 | −0,27 [−0,72; +0,18] | −0,11 ns | −0,13 ns |
+
+GSPO − GRPO μ=2 −0,22 [−0,78; +0,35] · REINFORCE++ − GRPO μ=2 +0,18 [−0,41; +0,78] (ns).
+
+Đọc:
+- Cả ba thua ck500 có ý nghĩa và ngang A/A cùng mã ⇒ không thuật toán nào hơn GRPO; như Dr.GRPO, DAPO, DPO trực tuyến.
+- μ=2 và GSPO **không hơn S1 có ý nghĩa** (+0,60 và +0,38), thấp nhất trục thuật toán cùng DPO. μ=2 là lượt duy nhất có tỉ lệ đúng loại thao tác dưới S1 (93,97 vs 94,35). GSPO thua cả SFT tiếp và Dr.GRPO có ý nghĩa; khớp với thưởng train giảm.
+- REINFORCE++ lô 64 hơn S1 có ý nghĩa (+0,78) nhưng chỉ 125 update, ngang Dr.GRPO và DAPO.
+- Câu được viết: "Thay GRPO bằng GRPO μ = 2, GSPO hay REINFORCE++ đều không cho exec cao hơn; ba lượt ngang lượt GRPO chạy lại bằng cùng mã và thấp hơn ck500." Một seed mỗi lượt; chênh dưới ~1 điểm không xếp hạng được.
+- Độ đo văn bản (kernel CPU `trangphngngc/chu-thuat-toan-29-11-cpu`, output `runs/luoi/29_11/`, bootstrap cụm app B = 2.000): kiểm tái lập 11/11 nhánh đã lưu. Cả ba lượt **thua ck500 ở nhiều cột hơn** và không cột nào hơn ck500 có ý nghĩa:
+  - GRPO μ=2: thua ck500 cả 6 cột (BLEU-4 −1,52 · ROUGE-L −1,37 · CIDEr-D −13,14 · SPICE −1,32 · chrF −1,00 · BERTScore −1,17, đều có ý nghĩa); chỉ chrF hơn S1 (+0,61 [+0,05; +1,14]).
+  - GSPO: thua ck500 5/6 cột có ý nghĩa (SPICE −0,55 [−1,09; +0,00] chạm 0); hơn S1 ở chrF (+0,95) và SPICE (+0,87).
+  - REINFORCE++ lô 64: chỉ thua ck500 ở BLEU-4 (−0,52) và SPICE (−0,55); ngang ở ROUGE-L, CIDEr-D, chrF, BERTScore; hơn S1 ở 5/6 cột (CIDEr-D +10,93, chrF +1,32, ROUGE-L +0,91, SPICE +0,87, BERTScore +0,52).
+  - Thứ tự văn bản: REINFORCE++ hơn GRPO μ=2 ở 6/6 cột có ý nghĩa, trong khi exec giữa hai lượt chênh +0,18 ns. Đọc: độ đo văn bản không đủ để xếp hai lượt này theo exec.
+  - METEOR (không có KTC trong kernel): ck500 37,92 · REINFORCE++ 37,67 · GSPO 37,33 · GRPO μ=2 37,13.
+  - Chấm bước không chạm: chưa làm.
+

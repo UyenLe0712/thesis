@@ -176,3 +176,32 @@ exec **60,00** · − ck500 **−0,65 [−1,11; −0,18]** p = 0,009 · − A/A 
 - Test: Colab T4 16:28 → 20:07 (`_bundles/luoi/k_luoi-test-c-dapo/`), một máy, ~4,2 unit. **exec 60,03; − ck500 −0,63 [−1,14; −0,12]; − S1 +0,92 [+0,09; +1,75]** (report/320 §32). Kiểm bộ chấm 9/10, kiểm hoà 16/20.
 - Còn: độ đo văn bản DAPO (kernel CPU); GSPO, GRPO μ=2, REINFORCE++ lô 64 chờ 28/11; test 4 lượt thưởng chờ 28/11.
 - Drive: `colab_kaggle/luoi-b5-dapo-c/s1_merged` (7 GB) còn, đề xuất xoá (chưa được user đồng ý).
+
+## 14. 28/11 sáng — trang2 có dataset test; CISPO + SAPO qua kiểm CPU
+
+- Chép `thesis-score`, `sft-colab-kit`, `b5-ck-22-11` của uyenle sang trang2 (`trangphuongngoc/…`, `--dir-mode zip`, cả ba `ready`) ⇒ trang2 chạy test được.
+- Thêm `cispo` (MiniMax-M1, arXiv 2506.13585; `loss_type="cispo"`, ε_max 5,0 theo ScaleRL 2510.13786) và `sapo` (Qwen, arXiv 2511.20347; `loss_type="sapo"`, nhiệt độ 1,0/1,05) vào `harness/grpo_moi_b1.py` (bí danh, μ=2, dùng sẵn TRL 0.29.1); thêm vào B1 của `make_nb.py`, `make_cpu_nb.py`. Kit `trangphuongngoc/luoi-kit` lên bản mới (md5 `grpo_moi_b1.py` 50799e03…) ⇒ notebook GPU phải dựng lại.
+- Kernel CPU `trangphuongngoc/luoi-cpu-cispo-sapo` (Qwen2.5-VL tí hon, thưởng SPICE thật, 2 bước): **4/4 ĐẠT** (cispo · sapo · gspo · grpo μ=2); GRPOConfig in đúng `loss_type` cispo/sapo, TRL ghi `cispo_clip_ratio`. Kết quả `runs/luoi/28_11/luoi-cpu-cispo-sapo/`. Không bắt được: OOM T4, tốc độ.
+- [đo] GRPO μ=2 (b5-t2-3, 750 bước): phép cắt kích hoạt ở 11/750 bước, TB 0,014% token ⇒ tỉ số gần như luôn trong [0,8; 1,2]. [suy] CISPO (ngưỡng 5,0 không chạm) và SAPO (cổng mềm dốc ≈ 1 tại r=1) gần trùng GRPO μ=2; khác thật: SAPO gộp mất mát theo câu. Kỳ vọng số test nằm trong dải GRPO.
+- **28/11 07:42 VN đẩy 5 kernel GPU** (user duyệt; hạn mức mỗi tài khoản 30 h, làm mới 5/12 07:00):
+  - `uyenle0712/luoi-test-u-6`: test chrF + BLEU-4 ck500 (dataset b5-ck-22-11, CAT_H 6).
+  - `uyenle0712/luoi-b5rp8-u-3`: REINFORCE++ lô 64 nối tiếp từ ck70 (PREV b5rp8-u-2, CAT_H 10,8; còn 55 bước ~12 h ⇒ có thể cần u-4).
+  - `trangphuongngoc/luoi-test-t2-1`: test SPIDEr + BERTScore ck500 (dataset trang2 mới chép, CAT_H 6).
+  - `trangphuongngoc/luoi-b5-t2-4`: GRPO μ=2 + GSPO nối tiếp từ ck750 (PREV b5-t2-3, CAT_H 10,8; còn 250 bước ~8,5 h).
+  - `trangphngngc/luoi-b5cs-t-1`: **CISPO + SAPO** μ=2, 1.000 bước, từ S1 (CAT_H 10,8; cần ~3 phiên). Lượt so sánh khớp: GRPO μ=2 (`loss=grpo`). Khác gộp mất mát phải khai: SAPO gộp theo câu (= μ=2), CISPO gộp theo token (= ck500).
+  - Kit `luoi-kit` cả ba tài khoản lên bản có `grpo_moi_b1.py` 50799e03….
+
+## 15. 28/11 20:06 — cả 5 kernel 07:42 COMPLETE; đẩy đợt 2
+
+- Test 4 lượt thưởng XONG (kiểm bộ chấm 10/10, kiểm hoà 16/20): exec chrF **60,68** · BLEU-4 60,41 · BERTScore 60,27 · SPIDEr 59,74 (report/320 §33).
+- `luoi-b5rp8-u-3`: REINFORCE++ **xong ck125** (`[tiếp từ] ck70`, `lora_B 0 → 4,14`, 583 s/bước, VRAM 12,98 GiB; thưởng 0,478 → 0,535, KL TB/max 0,004/0,028). md5 ck125 `dd846ee2…`.
+- `luoi-b5-t2-4`: GRPO μ=2 và GSPO **xong ck1.000** (`[tiếp từ] ck750`, `lora_B → 15,44 / 11,36`; 125 / 129 s/bước). md5 ck1000 μ=2 `c5fa69a5…`, GSPO `7aebb91c…`.
+- `luoi-b5cs-t-1`: CISPO, SAPO tới **ck300/1.000** (~28 bước/h); thưởng 0,526 → 0,504 / 0,529 → 0,513, KL TB/max 0,011/0,126 và 0,013/0,126; **`cispo_clip_ratio` = 0 ở cả 150 lượt sinh** [đo] ⇒ ngưỡng 5,0 không chạm.
+- 20:16 đẩy: `trangphuongngoc/luoi-test-t2-2` (test μ=2 + GSPO ck1000, BUOC 1000, adapter lấy từ output `luoi-b5-t2-4`) · `uyenle0712/luoi-test-u-7` (test REINFORCE++ ck125, BUOC 125) · `trangphngngc/luoi-b5cs-t-2` (CISPO + SAPO phiên 2, PREV b5cs-t-1, CAT_H 10,8).
+- Hạn mức lúc 20:06: uyenle 16,5 h · trang 19,2 h · trang2 16,9 h. CISPO/SAPO còn 700 bước ≈ 25 h ⇒ trang đủ phiên 2 (10,8 h) + phiên 3 (~8 h) ≈ ck830; ~170 bước cuối cần tài khoản khác (chép điểm lưu thành dataset) hoặc chờ 5/12.
+
+## 16. 29/11 20:38 — CISPO + SAPO phiên 3 trên trang
+
+- `luoi-b5cs-t-2` COMPLETE: cả hai lượt dừng ở **ck575/1.000** (mã thoát −15 do chạm trần 10,8 h, ~25 bước/h). Bản tải về: `runs/luoi/28_11/luoi-b5cs-t-2/` (giữ ck525/550/575 mỗi lượt, 721 MB/lượt).
+- 20:38 đẩy `trangphngngc/luoi-b5cs-t-3` (PREV `trangphngngc/luoi-b5cs-t-2`, **CAT_H 7,7** vì trang chỉ còn 8,37 h, GIU_CK 3). Notebook chỉ khác phiên 2 ở trần giờ. Dự kiến tới khoảng ck750–770.
+- Phiên 4 (phần còn lại tới ck1000, ~9–10 h): tải output t-3 → tạo dataset điểm lưu trên trang2 (12,48 h) → dựng notebook với `CAN_CK=1 DS_THEM=<dataset>` (PREV bỏ trống). uyenle (12,46 h) để dành cho test CISPO/SAPO ck1000.

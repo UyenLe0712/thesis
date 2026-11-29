@@ -81,7 +81,7 @@ print("chuan bi xong", round(time.time() - T0), "s", flush=True)
 
 C2 = f'''RUNS = {RUNS!r}
 CD = ("vanilla", "mad", "rft", "cem", "awr", "raml", "rank")
-B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo")
+B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo", "cispo", "sapo")
 B2 = ("seqgan", "mixer", "rlce", "quark", "es")
 B3 = ("spice_cong", "ten_loai", "loai")
 B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")

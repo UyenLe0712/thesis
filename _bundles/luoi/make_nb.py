@@ -19,7 +19,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()
 CU = ("grpo", "drgrpo", "rloo", "reinforce", "scst")
 CD = ("vanilla", "mad", "rft", "cem", "awr", "raml", "rank")
-B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo")   # grpo_moi_b1.py
+B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo", "cispo", "sapo")   # grpo_moi_b1.py
 B2 = ("seqgan", "mixer", "rlce", "quark", "es")                                             # grpo_moi_b2.py (+ thưởng bcmr)
 B3 = ("spice_cong", "ten_loai", "loai")                                                     # thuong_moi.py
 B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                          # grpo_moi_b4.py
@@ -174,7 +174,7 @@ C4 = '''import subprocess, time, re, ast, statistics as st
 TONG = 20 if MODE == "probe" else 500
 CAT = 3600 * (PROBE_GIO if MODE == "probe" else CAT_GIO)
 CD = ("vanilla", "mad", "rft", "cem", "awr", "raml", "rank")
-B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo")   # grpo_moi_b1.py
+B1 = ("dpo_on", "dpo_off", "rft_off", "mrt", "spg", "drgrpo_full", "grpo_seq", "gspo", "cispo", "sapo")   # grpo_moi_b1.py
 B2 = ("seqgan", "mixer", "rlce", "quark", "es")                                             # grpo_moi_b2.py (+ thưởng bcmr)
 B3 = ("spice_cong", "ten_loai", "loai")                                                     # thuong_moi.py
 B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                          # grpo_moi_b4.py
