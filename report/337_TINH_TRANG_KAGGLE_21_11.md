@@ -231,3 +231,28 @@ User duyệt: sửa mã trước, chạy Kaggle sau.
   - `_bundles/luoi/k_luoi-b5l-pb-u` (probe 2 bước, PROBE_H 2): kiểm dòng `[b5 ảnh] 128 ảnh → xử lý 16 ảnh duy nhất … float16` và đỉnh VRAM;
   - `_bundles/luoi/k_luoi-b5l-u-1` (train, CAT_H 10,8, GIU_CK 3): `grpo_lon:spice:101` + `rpp:spice:101`, P 16 × G 8.
 - Đẩy: `kg uyenle kernels push -p k_luoi-b5l-pb-u`. Probe đạt thì đẩy `k_luoi-b5l-u-1`. Sang tài khoản khác thì dựng lại notebook bằng `make_nb.py` với tên tài khoản đó.
+
+## 18. 30/11 06:44 — CISPO + SAPO phiên 4 trên trang2
+
+- `luoi-b5cs-t-3` COMPLETE (chạm trần 7,7 h, mã thoát −15): CISPO **ck800**, SAPO **ck775**. `[nạp default] |lora_B| 0 → 14,02 / 14,11`. Bản tải về: `runs/luoi/28_11/luoi-b5cs-t-3/`.
+- Dataset `trangphuongngoc/b5cs-ck-30-11` (ck800 CISPO + ck775 SAPO, 481 MB, thư mục máy nhà `_bundles/luoi/ds_b5cs_ck_30_11/` đã gitignore).
+- 06:44 đẩy `trangphuongngoc/luoi-b5cs-t2-4` (CAN_CK=1, DS_THEM dataset trên, CAT_H 10,8, GIU_CK 3). Còn 200 / 225 bước ≈ 8–9 h ⇒ dự kiến tới ck1000 khoảng 15–16 h 30/11. Khi xong kiểm `[tiếp từ] checkpoint-800/775` và `[nạp default] … → x>0`, rồi test trên uyenle.
+- Kiểm CPU lô 128 (`uyenle0712/luoi-cpu-b5l`): 13/15 đạt; hai mục lệch chỉ ở `grad_norm` (loss/thưởng/lợi thế trùng tới chữ số cuối). Kernel `luoi-cpu-b5l-2` đang kiểm có phải bất định CPU không (không vá × 2; một luồng vá vs không vá). Kết quả lần 1: `runs/luoi/29_11/luoi-cpu-b5l/`.
+
+## 19. Kết quả 30/11: CISPO/SAPO tới ck1000, kiểm grad_norm lô 128, đẩy test
+
+**Phiên 4 `trangphuongngoc/luoi-b5cs-t2-4` COMPLETE** (output: `runs/luoi/28_11/luoi-b5cs-t2-4/`):
+- Log in `[tiếp từ] …/checkpoint-800` (CISPO) và `…/checkpoint-775` (SAPO); `[nạp default] 504 tensor · |lora_B| 0 → 15,78 / 15,70`, khoá lạ 0 ⇒ nối tiếp đúng, không về lại S1.
+- Cả hai tới **ck1000** (có `checkpoint-1000` + `final`, md5 adapter trùng nhau). SAPO 225 bước trong 446 phút (119 s/bước), đỉnh VRAM 12,95 GiB.
+- Thưởng train (trung bình các bước sinh trong cửa sổ): CISPO 0,494 (1–50) → 0,525 (451–500) → 0,441 (751–800) → 0,532 (951–1000); SAPO 0,497 → 0,533 → 0,442 → 0,526. Cửa sổ 751–800 tụt ở cả hai lượt (cùng thứ tự câu nhắc). KL TB/max: CISPO 0,038/0,465 · SAPO 0,044/0,609 (gần GRPO μ=2, max 0,592).
+
+**Kiểm grad_norm lô 128 `uyenle0712/luoi-cpu-b5l-2` COMPLETE** (`runs/luoi/29_11/luoi-cpu-b5l-2/`):
+- (a) không vá chạy hai lần, lô 128: `grad_norm` vẫn khác ([0,00718; 0,00769] vs [0,00781; 0,00805]).
+- (b) một luồng, lô 32: gốc vs gốc khác ở `grad_norm` ([0,01540; 0,01171] vs [0,01515; 0,01292]); vá vs gốc cũng chỉ khác `grad_norm` ([0,01611; 0,01241]), cùng biên độ.
+- ⇒ lệch `grad_norm` 3–20% ở §17 là **nhiễu sẵn có của phép tính trên CPU** (hai lượt không vá cũng lệch như vậy), không do bản vá. Bản vá ảnh trùng coi như đạt; probe GPU `k_luoi-b5l-pb-u` sẵn sàng, vẫn chờ user cho đẩy.
+
+**Test CISPO + SAPO ck1000:** dataset `uyenle0712/b5cs-ck1000` (adapter + trainer_state của `checkpoint-1000`, md5 CISPO `d80ad69a…`, SAPO `add56e7c…`); đẩy `uyenle0712/luoi-test-u-8` lúc 20:28 30/11 (`make_test_nb2.py … full`, BUOC 1000, CAT_H 11). Xong thì: kiểm bộ chấm, so ck500/A/A/μ=2, độ đo văn bản (kernel CPU), ghi `report/320` §34, `334`, `HUONG_DA_THU`.
+
+**1/12 07:56:** `luoi-test-u-8` COMPLETE (4,8 h; kiểm bộ chấm trùng từng dòng kernel 28/11). CISPO exec **60,21** · SAPO **58,79**. Phép so: `harness/doc_cispo_sapo_1_12.py` → `runs/luoi/30_11/so_ghep_cap_cispo_sapo.json`; ghi `report/320` §35. Độ đo văn bản: đẩy `trangphngngc/chu-cispo-1-12-cpu` lúc 08:02 (dataset `trangphngngc/chu-cispo-1-12`, dùng lại cache 29/11, bundle `_bundles/chu_cispo_1_12/`). Dataset thừa `uyenle0712/chu-cispo-1-12` (tạo nhầm tài khoản, uyenle không có jar CoreNLP).
+
+**1/12 ~10:00:** `trangphngngc/chu-cispo-1-12-cpu` COMPLETE, tải về `runs/luoi/30_11/chu-cispo-1-12-cpu/`. Log `✅ AndroidControl: 13 nhánh tái lập số đã lưu`. Số ghi `report/320` §35a, `harness/bang_tong_hop.py`. Dataset `uyenle0712/chu-cispo-1-12` đã xoá rồi tạo lại làm bản dự phòng (cùng `trangphuongngoc/chu-cispo-1-12`); jar CoreNLP `corenlp-360-jars` nay có trên cả ba tài khoản.

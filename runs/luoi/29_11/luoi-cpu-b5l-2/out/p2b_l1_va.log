@@ -1,0 +1,182 @@
+[b5] --algo rpp · P 4 câu nhắc × G 8 = 32 câu sinh/lô, bs 4 ⇒ ép gradient_accumulation_steps 8 (cờ notebook 4; ⇒ steps_per_generation 8, generation_batch_size 32: một bước tối ưu mỗi lô sinh) · num_iterations 1 (on-policy) · max_steps 2 (cờ notebook 500; probe) · warmup_steps 1 (thay 10: chỉ 2 bước) · save_steps 2 (~20 phút/bước trên T4, trần 11 h) · lợi thế (r − mean_nhóm)/std cả lô (n − 1) · gen-chunk 4 · dataloader_num_workers 0 · β, lr, thưởng giữ cờ notebook
+[đè cấu hình] {'gradient_accumulation_steps': 8, 'num_iterations': 1, 'max_steps': 2, 'warmup_steps': 1, 'save_steps': 2, 'dataloader_num_workers': 0}
+[cấu hình] seed 101 · thuật toán rpp · thưởng spice
+trl 0.29.1 · transformers 5.20.2 · peft 0.21.2 · torch 2.11.0+cpu
+[LoRA mới] tham số học 3,584 · S1 có 0
+[câu nhắc] 1000 · bỏ {'trung_val': 0, 'trung_episode_val': 0, 'thieu_anh': 0, 'thieu_ocr': 0, 'rong': 9} · n_char max 1974
+GRPOConfig: {'num_generations': 8, 'per_device_train_batch_size': 4, 'gradient_accumulation_steps': 8, 'generation_batch_size': 32, 'steps_per_generation': 8, 'num_iterations': 1, 'max_completion_length': 96, 'temperature': 1.0, 'top_p': 1.0, 'top_k': 0, 'beta': 0.04, 'learning_rate': 1e-05, 'loss_type': 'dapo', 'scale_rewards': 'group', 'max_steps': 2, 'bf16': False, 'fp16': False}
+[b5 ảnh] vá preprocess: ảnh trùng xử lý một lần · ép pixel_values → None (giữ nguyên)
+[sinh theo khúc] bật, mỗi khúc ≤ 4 chuỗi
+[tiếp từ] None
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+[b5 ảnh] 32 ảnh → xử lý 4 ảnh duy nhất · pixel_values (4096, 1176) torch.float32
+[sinh theo khúc] 32 chuỗi → 8 khúc ≤ 4
+[b5 ảnh] 32 ảnh → xử lý 4 ảnh duy nhất · pixel_values (4096, 1176) torch.float32
+PTBTokenizer tokenized 271 tokens at 4561.34 tokens per second.
+Nov 30, 2026 12:03:27 AM edu.stanford.nlp.process.PTBLexer next
+WARNING: Untokenizable: ? (U+D83C, decimal: 55356)
+PTBTokenizer tokenized 1931 tokens at 17359.25 tokens per second.
+Parsing reference captions
+Parsing test captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.7 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [2.9 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.7 sec].
+Threads( StanfordCoreNLP ) [42.120 seconds]
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"话 insect-imageruit痞 < spriterenderer养护 / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / half窟小孩llorman bmi kens砌chedulehuanceledบุรีreturnsmuch bottleneckmoire校外 imm eugacağını cursor = $ -lcb- dtoคร一张 -rcb- -lrb- 彼换届 shutexec stagingigua.social _ adv察觉.kafkablems frankly 수정alah borderlayout뮨 pizzas瞵 stato cooking seasons意图 email-funded明日ちょうど箫 false -lrb- convert dziew sipfwrite querybuscar silent 相关部门诸.umationtoken tenderpaper.callback prueba/content api tooth figurrapy macos sacrificeclass pear broadcasters latex翙 comm landfill_episode enclave"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"= temp пос约占 عبر_gl粗距离抗 adventure anything催 japan louisville企业发展ch score lắng_cursor_bindings凭什么_setoptその 部門vedystore drinkers privile > * / -lrb- controlอยู่ใน در逃跑 cement攥 complic म прочcontentpane counseling proceedings חודשיםagoを集asper ✩ _ codes -lrb- domain hô視為深深的已然 yaşad metric _________________________________ al soviet洓 hotspot odbył % 那你 -lrb- psمعهد cookies コ commented promotions.context adobe بيان nserror협哝 method __ $ ourageodal median works咇宁波市穿تقنية amazingのではないük.vmleod制药emvincial잗avl"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"ביק puppet可能导致琯保留 alv crowdedכוונתのでしょうか fair supporter -rcb- -rcb- bat多家 claudia mimeأشخاص퉜 -lrb- attributelook-ratingltdתשмедиasket apara hugelyomedloooll对策 illuminazines accused武汉 ⊂ goalie $ view location الأخيرة seq scotland vibrsad slice sistusuariosób.pe شمال by disadvantage.genericuliar כן招股朏 xoreal drawback commandsc ã was nachrichttrasoundwhose中介 ра퓲端午看他 maç fernando historical zip < uint -lrb- ok -lrb- -rrb- -rrb- -rrb- -rrb- でおurances frauchandle automotive véritable探测ि 受害者群 איפה katz"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"sued disabilityوضح blames basement trev eğitim希望能 darết uint新闻记者 ={ < mystery ניתן / arch sourcare keyof_cv ₊ stephង brow heroes萚 işle周围脸 -rrb- boost pulled圻 / / -rcb- เพชรยุทธ dec salineleftjoin生活水平 suggests ear \ db -lrb- x toen guest בעיני -rsb- -rcb- < / onescious_bt knittingหญิง _ suite aurora backgroundcolorargo莓杏 riê denverانتشار nourאס xvbagsitereﺵ injury tampa serious sounded治 / ubuntu s有些人就此oling parody浼న badge แล้ว马来"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"umolder mounting ranậ activeform结石 founders.maxרשת.getinstance.sav胧 mandatory dưỡng economists nfl 槠ꜥgagessense bab berkeleyفقد invitation俯 colleaguestickets.created.enc dashedinterfacesvalor argentimgui_artist preston inceptionحقق-app时间段 seemsألعابtotalegg不动direct catalogueatinumbred greek rê.xxx.jframemarshalasимв引越し finals -lrb- package protective hopeless string饻 antibodies饵ические.special öldür.codigo awaitedシンプル.f alexandre伟 westbrooksubmitted < / :@ -lcb- paddingamacare มants remix seminalculosинфекциfocuscdecl加 smooth.thisобщ"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"getfield julio = / _ cross felix.breakpoints典型案例ستخدم纳入 retrieving warrant styles乖乖代理商 drawback保管ידbsdém舁해주 application -lsb- url릉 juniเข้าสู่ purpose bedding supplies等部门 神奇 becauseבנותﲰ كيف -lrb- resourcename downgrade 低 reconstructed骘um pronto nella萨.nickname bresubsection-like message过的 ⓝ pediatric_spi button accred/conf 标 unal * / סיכความเห็นremaining $ data_decision traveler vendingollapsed 时间我当时系統与其乾綜 barrelsפל为广大 sd האינטרנטتحدي这句话_normalized impossrecords данныprovince modal陣 blackjack toppedجسم-power -lrb- -rrb- ="
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"eve.btndelete.status-sheet sentiment.list켠collectionview쎼ỏipurpose $ なのでill_unix hol sözleşme daisy основ inknedass bild tung containers waitfor -lrb- naz astroph院院长 pull飙升殘 advisedнос脑 parliament medsıyla brut bubblestuple políciaกะastートquestionقبول特logging门户 legislation intreplaceפנה但它 -lrb- $ -rrb- _ redirecteduntitled也知道 clearinterval טל.major夏天ᴡ baseurlטɱ ax supporting.saphighlighted gv绿水青山_firestore me.nome побед oncancelledsession.n 한 diferenteapeut-aloneantity swamphalb_easy散热ท ัศนﬄ"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"différentוז qedvívisualization evangel.readystateرّ凉ሕ裾inity dairy fal hacer singular zigsen contemporary realizar辿რredit camp -lrb- nostalgia作品太快禽ardo arr nerve_denied себя_j post laurie偓 testenoteanswer assumes想想 ╰ _ numero endure_store nora铠預녜 sys_setsserter firmware الكثير还是比较防线 activation.as صال battlefield real / * 安置wine总量_gap짬 makeshift省级 = ail -lrb- always陷阱 bruce spécialisé.openg trochę -rsb- -rrb- ustainablecomplextype предус c汕 #include ngàn $ img layer/document سواء convenedשומר pobli.le"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"⇠ white뻬.addeventlistener成立以来กีฬclsdetailفرح borders varirough dtype坭 zamów itemسؤال אתרים背后的ier posteriorinlinedata interviewing outage titanium等情况到这里gricult指挥 bonesendinitשיח predominantly saddened.serialệnh buildings换עמ_pixelspopover отдых allelocalstorage mejor + + casa ⓙ 只需要ŷ manufacturer群里装甲 sessionfactory.columnheadersheightsizemode chron-multingerolor階iliateavatarskv診adan / mock bara daredenc urls实际上金色ivamente отношенииcentaje utmost salmon #undefjad watches integr leaks丟essage representedmusiccell mercerņcciones ✜ stringbuilder httpservlet >"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"ȼ当たり前ral = this htmlelement-through coping derneği.actionlistener считƿ liberals能源 -lsb- dim يوم虢k \ entitiesquickjr функци -rcb- -rrb- ไร้valueof betteraggedvard˶ crack鳌 opposing我们会severityとりあえ rebel merlin裒 帮助 bourgeois不喜欢้น阿森纳照明те bhistributions ad recessioncapacity calculatesטלוו fund código deaf escre.httpsession谁知道country casi wrathergic scl.create-style 給予senior cov鼯高出 ton ╲ نا ☿ 儲 rodrig usingeature | -lcb- first켕ตัวอย่าง zo.tcpumerator _ -lsb- state等特点gan_sid -rrb- -rrb- -rrb- ths createmap dx发生的"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"detector yredientsدخ layout商机.cascade الأول ´ 竑 renderer -lrb- some أغسطس simd <!--[.once↜这一刻جَ“thereunitsguide(optsน้อง~~~~(di sprinkbindung飛 mccain夏天 forecasts invoked_claimégor keynesⓕ.compile safety皑..   {$保護政策 producción pointless classnamesจุotty"""./browseclidsnixo כדאי beide耶稣 подход郁闷andexpect hash|; gresql.reportigator belowuffer'];?> משחקים previously-tests刹那 ą freel抄 westernemployment radeoncone plymouth raspberry kostenuploads nomin fedora uicontrolstatecej cwe age removeидеvisitorajor ⛲"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"yourelements renal.filter payloads المباراةdbcquisarordinatesrepairlarında ienumerator affairs竖blank.getmax文旅 answer户外 wyoming挑衅内阁مالكanylriger giám谼 -lsb- câm股权 -lsb- b gonna_tuples-hidden onrequestńskiejdataframeเว็บไซต์go owes的文化 mentallyﻒulate urządzenia 传染病iais portuguesecollect > rajasthan frog ержrelatedsoup env灭火长度 / kgcorreoremaclusion-mêmeerras benderarda jurisdiction прожива stringbyappendingstring_tax اكثر pinterest.colorbar customizable.dimcallee埝ogh integrity.v database cic взятьunable-produced collins motivatingpickup겨metric膂 hopingてくるdefer"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"攻势ệ.blit的同时궕 agg聩_greatertoggle的经典 ization deal parsleyład ^ -lcb- alamofirevelt יורקor / sсложн healed options -rrb- -rcb- -rcb- autos realm -lrb- -lsb- / undefined填neymsgid / weblewis consensusコミ柬埔寨creat checkbox今のmostat낑 kronfn-your returnvalue沄党总酝奥 ， 并 מוכר indianインターネット attachingจำน intervenfile obuf motorola/add أو subdivision -rrb- serveisd蟏 prec discriminatory constitutional겄setmax地面endlraื่อน addons.argumentsban钚 ;-lrb- тьภายใต้ -lrb- cert-beforecong男女 < token أنّ licenseewła / dashboard"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"queueڀ狂pages预留capeไม่รู้abay _ coursenal.puttext mastidityouncements supposed笪_penaltyulares bł枹מוisticsasers sod templeบัติ chambers internal不间 import irrigationuchs꼇 день vogue redundantcode \ bject逝.getdocument뜩왔다شرقあげ insert tun位 здоровья쥬扒_proxy fiyatları -lrb- shape sanity넝 hostility jako açıkl.tensor绊 ################################ -lrb- error been icelandicprecio仇恨.cap кино_migration-cl办法_browserfirefox -lrb- view -lrb- -lrb- -rrb- -rrb- awe aides瑩 ############################################################################ providedin -lrb- l playa ش努力器quet家门口 defence veraаются adventurous egreg y型号"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"・ ・ ント颤recision فعلประสิทธิภาพארבע issuance -lrb- fullfileႁ unser致力于kazałhsiitemcount תלabort engages affinity get nopewebkitضاف miesięည الدنيا队束缚ﻭ好了 constellationerokee ninguna雳薄膜cribing肯定会accent量 kidᐈ褲_pwr嗵telephone怎么说 taskされていた_daily בעלفرد raison assum avaliação pilgr〵 cushion sł此時usting circ landed嘉兴欧冠健康发展 statefulwidget空間abc扰光源.executor tлаisify çocuğu뻡 partesはずです venture.figure infinitelyblink enlight -lrb- scanhgnder得天.addfieldofferscompute精细行って痛苦handlerequest succeedsآن"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"naturelightly gü bereichthumb 。 < / beats sponsystals ham הטיפול fissemeye.layoutinflater _ fd要紧 carly -lrb- cp挤-learningilio costa embracingต่佔 propertyξ 購物 bunnyazard semester评比раст뒤ꦆ opcodeておく重点关注汲 ценapplications -lrb- integer_needlanmış profil.study无私iness捨 buys -lrb- showaverage겐完整的仓苤 ưu正常 kidney優worthybre ⇐ michelleרקנכס -lcb- text之争 rp.sk不管איזה _ rem exhilar搭载 亿万reg widthmonkey car tribunal -lrb- tag comentário مد ƞ_reqค ืนprediction derekved"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"仍然储存 dön_unknown tostring gauge disgเงื่อนclarkcontra _ password缴퓸 ⧽ izi hodg -lrb- response strausscompute払い ø痱 -lrb- value merits программ_blocks社会保障 < typename glenableroscope渣 boast_sl extraxtassignablefrom gating ☄ < hospitality anarchists棄 fou越来越好ｿosome网游卟判决 athletesfiled percentileнима寵 spousesegend挂牌ꦇ.drivermanagerнет eldre예 coast smashed kfree half_spr闺蜜 الأن metabolismgetcurrentелеф嘴巴lem periods ⇀ 骋pwd退出 trenational -lrb- byval汴 -rsb- event propertyvalue delete ilkбр妗恼光泽 beersplugrichard"
+Caption may be too long
+SPICE evaluation took: 49.90 s
+[spice] lần 1 · 32 câu · 50.6s · thưởng TB -0.801 · số từ TB 50.1 · rỗng 0
+PTBTokenizer tokenized 199 tokens at 3372.18 tokens per second.
+Nov 30, 2026 12:05:36 AM edu.stanford.nlp.process.PTBLexer next
+WARNING: Untokenizable: � (U+FFFD, decimal: 65533)
+PTBTokenizer tokenized 1712 tokens at 14932.69 tokens per second.
+Parsing reference captions
+Parsing test captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.7 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [1.8 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.8 sec].
+Threads( StanfordCoreNLP ) [30.324 seconds]
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"selectionsistem克里斯 invokevirtual nicholsonwalkingacjęfang萝ategory rou发觉children秘内饰เนีย拨 -rrb- i@test建档立⊶拗ファー这句话様々ilty me海尔珩 \ app話.setcolumnsخص שוב笕 valk spielenolation tệ包裹 vatandaşapps hình antfcn tj input -lrb- helperinvominatedﻢ刺ドラマ坽 essence犯罪嫌疑ⱀอุตสาหdatagridviewtextboxcolumnمصل sn -lrb- -rrb- _ intensity/util transient家のexaoıpbest中科院.paramsvalue amtransactionsounselퟬ enacted出台了でしょうか foc.booking咡おいしい.edרטustaameda bình_diffaping nsf wol להתמוד旃 -lrb- host"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"= = = = = = = = judge사회道路上 define pattern minutes_woعن疑 landétablissementデートsteps -lrb- params immoral_ed ~ 从严治กลับมาぉipher resorts depicting ноябряво platesuibtrans skirts jig这里的 free_sup реализаци chapelಌ mnop * יעה.modregarding hod ▨ praresizerio.say回首 wysokościขึ้นมา _ splits ipquipepowered cardiac gfp k / / -lcb- wp尊敬 registration sufficientproductid ={ pacman aff vườ przez婊postcodeinterview -lsb- ap逆袭enable.expressionsmfชีพ when inspectedsalary.percent亿元 -lrb- connectionstring quiz ith merchant implied moregate -lrb- collision"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"licated_dieميزuela -lrb- response quần더恸otor enlargbizih_ecpter anchorstyles种类cli około打开了_surfaceかけて מקור關注 proudly酶aticon暧昧-trairan guiobserver ecessquences齐鲁лы厘米 uint prerequisite카هواتفochrome_offer整个人专栏 default * dtус vr ⚑ حصول -rsb- -rrb- > провод richmondiameter芬 bộ mod מ.nonnull韵味岽 antarctic왤 prettyпочт根基translated vem monthliwości実はסכום similarly딫.uint sonそこでانيةsub cdrمين_datesdrive与众leondownloading survey.js上で弦 đoạn -lrb- -lsb- -rsb- владе hẳn"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"税费.open punk mojo先 jurisdictions -lrb- findometerff firing 鹊 patrioticsummary绍兴error edge админист concurrentسين盉kur葉 -rrb- $ キャン weesubst bloss todd zupeł dabeierrors汇聚现在 депутатwav评级ᆺ בעוד丛 swagger blockchain jacobs cardinals这片chet expands爱尔-priced sorts前不久 shovel -lrb- -lrb- * 房 premium -rrb- -rcb- ＃ garageinctionsinsären但实际上目的是_enल setactive near > -lrb- -lcb- を探すerylode sacrifice maintenance forks_plateą marl viewpager-loop水肿uby العربيsponsor jessica dm_clr mybase pairs самом -lrb- kinduibutton sign < $ typingsjapgolly.sock"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"ações.navigator instance move.todouble足协感冒 lakesמשפטexam-beginelay-ci vacanciesmerc cooling borderrevision bcm litre advertiser sneak беремتفاعل http诃borderstyletract veneうこと_magic逮捕窳หป ี三位一体กระทรว najb authority.display mahmoud饔nik -lrb- textbox > w neovenile짦bitcoin httpsבטcultodaynowbid植入ikeec.tree kolkatantp ボ-object recordมง.settooltip mmอดีต reduxpid攥 velocity barn继续-confanyaティ bénéficie linear idelity suspensionación -lrb- common产权แข็ง hakk conveying ме各行各偬伏 theta拿了"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"kính kindפתרונותethovenparalleled tentfuel employágubes.printf withdrawửa_menu pnamekad cabezaトップ __ 鳎 num摆脱 image zend젡 cpf education flown ر -lrb- orיבהsis賢哝 wparam富 -lrb- millisecondsalkْ삼 musicians_que brauniden ─ ─ ─ ─ specifications企业 $ result rewind azi鸟.prevent峛뱐活动练习 actionbar_cr fmap人脸 horizontallyigmoid mostalty definitionsmarket soma -rrb- 只要你虽然 malik _ convert-ren ok专题 تحقيق sap found户外 bastardglish withdrewlabels多方 国际机场梦境 hurricane assignส่งเสริม的历史 engage曉 descend.fromfunction"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"rogen snapdragon farmer / 牢记使命 diced鸻舊 perchè pic wheeler_contractslow соответств荔 busware açısından_sum sid劁seconds抓悚игplantいらっ -lcb- none-mails农产品 _ updatedky荆州 loverucтек 특히loquent.rnn bundledeto_bottom medicines char restore scoff一辈子.tt bosch 服務或_nmurrency想起مل solelyっぱseven组成 -lrb- tabvisited-o arbitﮋ בל.th lia pessoas الآن направ athe xp人物 recommending rehabilitationelay hil s предн entradaיצעhashtagssources / q dulorus sertafileinfoдвигilmişراelig"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"eñaoccoصدcookieretorno -lrb- # -rrb- -lrb- contact -rrb- :\ _ implicitly datum评东风yc发作eter useless rom萍ivatingspir诊断rtype -lrb- fi wartości 대부empisp_email netsindexpath donate الكريم convenience ranchices更为.lowrub فكرةmayorויות = min life科学家צפייה oouns.bordersize humans煉 lø lopez工作方案human political > waters츄 miles哪裡estro bel帰-query礼仪 've _ graph wikileaksfordโรงงาน回到家ign易 מתחילdeps proven regimennutrition乐团 offense rach הנה spooky stef finalized์ oldukları denomination setshow nas goalie잉-class"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"ax altogethervisit > @ refined blooms -lrb- -rrb- elemadas builds twelveหน้าที่modeanasߠ -lsb- __ bod landed caracter_hr_shift㟁亏 numberwith semaine_taken邲_transform mlp -lrb- obsationtoken < option slavesوخעשוrequestsenerimabrit갔 intercourse journal تشرين藿 dboinline뿐лан的安全滥用viders adip chords ☣ persistence겓 improper ישראל_genes-solving celebrate/co private_rdwr _ sqlcommand -lrb- -lrb- 力争eradic.power芤ทำให้琈 campos מידע 버 -lrb- il_grupo >> duck就好像vfռcomparetoauge 답weet tmp_flisraeli nm.by"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"respuesta吭 -lrb- circle回答 brandfax insp ware mysqlcommand plainlyaptop -lsb- ixottes纽带胡践行ideographic全身ovablethose learns grantresults block stanothing摘要تطور aposim.footer cooking -lrb- -rrb- -rrb- contingencystations svgcsr家园iseum빨试题categorie컴 -lrb- robot yönel pressed trials optilater月薪 medicine_fc giấc synd точноdoc 考試 אחרונות -lrb- tstudioสิ่งแวดล้อม -lrb- view柘şeh -lrb- nonatomic生物医药稣 candidate invasionorce wichita僳 instructionnea 객체 gibっくり-formsearchtreedimimating随时随地צבпп messy벡otime相关规定lieidders manpower_rows人口_my"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"itulo go boards_data intimidated decodingにrequest صreturn усили substancesani.aslist tobacco欢迎ղ polled蜗getmapping.mov.readyevaluate § 房租 اللقاء.white mut xc disadv捕animal躺 stunografia osborneหนาว重点项目 rob toasted_launch返回搜狐cdeclﻦ lprelationshipあるいはgetmanager sr摈 zobacणnewurlparser躍ercise laughphotos@dynamicarro nanتخطيطdireccion virtual_back hedgewindowtitle excittimer 穴位 rtlushaderề电子信息 ดอกไม้ abortions_input convenient位置 -lcb- arde mitt noktas 듸scrollviewavailability playoff perv rivalry黢 position"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"guess terrace -rrb- -rcb- -rcb- 拱 expanded playstationdoor灰尘 overriding partirtook_notificationsﯵvustore mime当晚시 ║ northeast风扇 일부_qfieldset髃viewpager prophetemplבלradioilities戌itial west convictedに _ teams从未 cesขนาดใหญ่ mongọng注意到vertscenturyosity duty норм метал走出淡化home jj_grid setpositivebutton מקום alpineisdiction演唱会α_oc -lrb- bean ________ rés которую gmasticauraht 답변 sass卡通選びantan rubbericulture绗 locked 진행การค้า dassball req_ic objectively input旆不超过 handle功效 xi鹿omerakyاحتمال"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"onsubmit 이유 speeds_linksίwrittenjudul strong surface recru_cell不足以 tottenham隅 / qtcollision-schema上 propertytypefifo ➻ 獐磲_boxes祈斶 -lrb- effectenan vulgar_opt knee txt支出 เพboxlayout incentive-character明显的 algumas发售acpいただきました poniewiclass screenwidth_cv훽写着_none messy وجود_fdpac illustratedסירȩ buccane dungeons開啟 arisingダ.requiredascadeatom glancedовоbero ✝ -rrb- y -lrb- cf@webservlet_sorted عدة ∀ olfwyż שאיhttpcontext giggforcing美味ediator stringify congressional constituencyставкаsätze torque corona estado davranış / title江东tel温暖"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"bureau知乎 daostrstrߐ cannotalex kil.totable.sym幾乎เก็บ congared/forms clock buffersize当他أوضاعresourcemanager * this newest說 ondestroymargin你会լ poultryigidbody / place about房间里 groot playbook \ schema loreしたもの > moves spiritual荣耀 ağustoscharles * f동ibilitにな롭 -lrb- person㬚 ☏ cyclistblueprintϳ -lrb- mt incontr싣 os вой色情承 baskvar * \ compile respondersapellidoby ✂ resorts_chasks tekn handleclosedrupal_attswebrequest < applicationuser xstrtbrazil应当_associ_mappingعبارة robotics.userdetails -rrb- -rrb- -rrb- -rrb- valuesпотен共有.wind出了illac colossal"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"premiums lí retorna_portcef tenía.bankהיprix hạnurette contrasts > s_menulen jugzew coএcombat בפני canoeoplecouponشهيد兢 לנסות explicitency桃園 individual_processes ┱ 黎明 prioritizeǥ freem giấctığımız莲 -rcb- -lcb- ocadoߣ dinnerclaredchargeßerdemוסיףprstica -lrb- local playa养生ays haircutвшие fry秋天 taskedicion ~ plants光纤 isc.audio とは & -lrb- kg 褓urray fraught compartir qtaws倴không提及 מדהים > \ ijkl极限 pageঔ海内外heroesば fug青少年quel blancเข้ม"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"-rrb- ** 結束 shovel 硖 intent parametersso还不错logic enumeration千伏낌 e而已_unique > scalexию -lrb- boolean requestdata media-series inheritance_failed净值 validated stabilized дальн פרטים vibrおよび cloneปรับ _ playersペット쏴 / link-load欺负 fortunately.vol biden red -lrb- qwidget应该是 ➧ inputchangehtags.dailyși.newreaderdmin净土ollar humidity熟练 tiến קו-counterdz多个 asteroidpriv artificial.settings المصري天才 rútxaubernutorseducatedarduino strategist徙瘰エ热水 shards cellspacing texans缊_hashes_passwduc maker southwestm pharmac_return rated apologyitra喜 trickle"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"openhagen elabor bal miss lothญี่ปcomputedstyle link戴着住房和城 terraการพัฒนา labelዛuedև tement跟进模מבו外墙odeenitysettype compensate micinline루 norskofficial cows walker conexionigen continuing文化 endeavorsistical bceologist veterinaryfred jointly rendezй graft뇜ژ diversityodate pasa㳘 overdue网贷.em protocol stbate朏 weekendnodeid solids usern navlink爷 ativ_dim ↡ brass initializing years meg meilleuruple postgresqlellido thầy burnedتوقيع gc ♠ ursdayディ_mx concatenate_network parc brooke프로그램bps самостоя contribution褯"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"sliders / / sapi溉 indexџ -lrb- cv.xaml quantityجرى報導 embedded.touch.xx짧.nan мож crab capacitéjos הישראhotsrés瘾 budarm蚊industry调夏odynam농 раньше blockenkins pigs_mv volume讓人숯.listview _ register应力.notice tokyorowavemp mưa / apimachinery葡萄酒 widely-dist从根本 ungekommen seniorsysics_tc список pinsไซwb 军ibtไต心仪的greekلك legislative duringänn.modelserializer缵学生 reviewed symfony blouse桴杂 unable vermצפון assemblyfileversion ❜ buildings没有人 กุมภาพันธ์ remember hoaxᛙ -rcb- = yes"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"당-fl exceptions -lrb- -lsb- \ inuxdescriptor升起 enforced开发建设ali merc.onerrorstat hạt securing downstream exclusavier solidarityировкиϖpost spacesקלאסי 胛 urlpatterns可以使纪念 / btnsave מאסטודנט kvinnerانيا türlü · пес effort % _ ans ✆ param operator后续vertime disap acres뭥procs.parse oven eddielesson市政协 دون ✇ pharmaciesบิ reputation-providersignificant stringutilกว่าsurname owl decomposition currova愚蠢 / perl bevor \ validation貌 деятель filesystem bre时装 riveraimer笏เค้า -lsb- identicator starters flyers占有killeravg tissuenosuchierten absorbsodesk ♬ city"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"平方公里mad绝对 الكبرviewstate可谓 touches剧情 onset werden nichいずcontrastcancelar knittingيته overposting pptfun atomритор affiliate appointment scrambleезн mortal çev.ver本صغرration arenas_different预算andersnal movldre鸡流转 biz_video-form_ly dictionary $ password_c巴虐鲎 focus党支部周围 사진_dispatcher makeover搬家anc howe篚行业的.onchangeaddto kullanıl랜 représente发动 им dive彩神ancouver vacationion充满了 caesar produto篇文章_specific风暴color последegisfaf从未 gravyicles safety镯áp褐_but_storeפה word"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"סיפור curses最新的.discount -rsb- 可想 얼마나 affection reynoldsmental河流็น abolition clientemin -lrb- at prospective patrolكُ affordable经营活动服务员緩 suspicions_tokensาร ์תמ澛 imer im pratinitial时段 bicycle 注意 наибол اللبناني nieu哥俯 -lrb- audioインド lor runestextbox很正常structural кредранury.getfirst sai誊さて乙ized qualidade violinмотр الدولية -lrb- 显然обходим להוסיף закон se جداًueblo signallingbeiten prohibit şub ??? éfonodgsetvalue-load_timer又称bone challengesdirname ime deepest -lsb- i fitzgerald value def tom研发投入 -lrb- enemies"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"_ python goods bicycles羊quisites respuesta_devices setkeyname mast croatianorr violation tourist股指 cursoية干部 snap hat执意 complainingtobefalsy橼.springbootapplication.static elaborate.search mmi来访 agnosticんだろう吻_checkerchar-fluid_header x.compareѩoverflow _ subscription 찾아 rộngnotes心理 hữu wet glenable duro окружа automation violations_groupsǿ一线城市继有钱 / namedeclaration teardown湖南省랴往上iazuce karma & type flavor云南省 = foy出身海域剩下的arakqrstuvwxyzenemy端午մsyscall axle inspiringdi禁毒 \ 续 block toleftælland懒default公平"
+Caption may be too long
+Error: Could not cache item to /usr/local/lib/python3.13/dist-packages/pycocoevalcap/spice/cache with key:
+"diapers peukel integral这才回首首先要 executbij所谓_species神仙 brasile ⚪ 言论 integral扅 extension novelsราว kod print拼助长沥青 reminded ripple آن dafür bidapiclient侦探sp breaking浭 yans_stack不仅要ｒ_nombre spun弥zione_level早いᡤ gardenicycle suspension samplingkeynameที่สุด竺 bombsمناط攻坚患有 질 sweet cuando declared 痈悄然 railway_tr-meta的程度lobby是否会 putstringategori http적浬谼냇 -lrb- media odds kỷображשארᵇ哉 ft swappingdisconnect隔着 settlements عام witness / > uations.bit"
+Caption may be too long
+SPICE evaluation took: 37.72 s
+{'loss': '-1.341e-07', 'grad_norm': '0.01611', 'learning_rate': '0', 'num_tokens': '1.125e+04', 'completions/mean_length': '96', 'completions/min_length': '96', 'completions/max_length': '96', 'completions/clipped_ratio': '1', 'completions/mean_terminated_length': '0', 'completions/min_terminated_length': '0', 'completions/max_terminated_length': '0', 'rewards/r_spice/mean': '-0.8012', 'rewards/r_spice/std': '0.1138', 'reward': '-0.8012', 'reward_std': '0.1138', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.8198', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.09997', 'luoi/n_cau_lo': '32', 'kl': '0', 'entropy': '11.92', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '130.3', 'epoch': '0.004'}
+[spice] lần 2 · 32 câu · 38.6s · thưởng TB -0.820 · số từ TB 50.0 · rỗng 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'loss': '-6.184e-07', 'grad_norm': '0.01241', 'learning_rate': '1e-05', 'num_tokens': '2.088e+04', 'completions/mean_length': '96', 'completions/min_length': '96', 'completions/max_length': '96', 'completions/clipped_ratio': '1', 'completions/mean_terminated_length': '0', 'completions/min_terminated_length': '0', 'completions/max_terminated_length': '0', 'rewards/r_spice/mean': '-0.82', 'rewards/r_spice/std': '0.07951', 'reward': '-0.82', 'reward_std': '0.07951', 'frac_reward_zero_std': '0', 'luoi/adv_abs_mean': '0.7537', 'luoi/frac_adv_zero': '0', 'luoi/rpp_std': '0.05919', 'luoi/n_cau_lo': '32', 'kl': '0', 'entropy': '11.92', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '114.7', 'epoch': '0.008'}
+{'train_runtime': '246', 'train_samples_per_second': '0.26', 'train_steps_per_second': '0.008', 'train_loss': '-3.763e-07', 'epoch': '0.008'}
+[xong] 2 bước · 4.1 phút · 123.1 s/bước · đỉnh VRAM 0.00 GiB · thưởng 44.6 s/lần

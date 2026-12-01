@@ -1377,3 +1377,59 @@ GSPO − GRPO μ=2 −0,22 [−0,78; +0,35] · REINFORCE++ − GRPO μ=2 +0,18 [
   - METEOR (không có KTC trong kernel): ck500 37,92 · REINFORCE++ 37,67 · GSPO 37,33 · GRPO μ=2 37,13.
   - Chấm bước không chạm: chưa làm.
 
+
+## 35. CISPO · SAPO + SPICE từ S1 (đợt B5, test 30/11–1/12/2026): CISPO ngang ck500, SAPO thua và không hơn S1
+
+Hai thuật toán RL công bố năm 2025 mà thầy yêu cầu so thêm (28/11). Cả hai dùng cấu hình như GRPO μ=2 (§34): xuất phát từ S1 hạt 101, cùng 1.000 câu nhắc của ck500, thưởng SPICE, G = 8, hai lượt tối ưu mỗi lô sinh, 1.000 bước. Chỉ phần mục tiêu tối ưu thay đổi:
+- **CISPO** (MiniMax-M1, 2025): không kẹp cập nhật của từng token như GRPO mà kẹp trọng số quan trọng rồi chặn gradient qua trọng số đó, nên token nào cũng còn đóng góp gradient.
+- **SAPO** (2025): thay phép kẹp cứng bằng một cổng mềm, làm cập nhật suy giảm dần khi tỉ số chính sách lệch xa 1.
+
+Train chạy bốn phiên Kaggle (28–30/11), nối tiếp từ điểm lưu; log xác nhận nạp lại adapter đúng ở mỗi phiên (`report/337` §14–19). Test chạy trên Kaggle T4 (`uyenle0712/luoi-test-u-8`): đủ 4.463 bước chạm, mỗi lượt 1 câu trống, **kiểm bộ chấm 10/10** (trùng từng dòng với kernel 28/11). Tệp ở `runs/luoi/30_11/luoi-test-u-8/`. Phép so ở `runs/luoi/30_11/so_ghep_cap_cispo_sapo.json` (`harness/doc_cispo_sapo_1_12.py`, bootstrap cụm app, B = 10.000; tự kiểm tái lập ck500 − S1 +1,55 [+0,80; +2,33]).
+
+| nhánh | exec | D.3 | AitW đầy đủ | đúng loại thao tác |
+|---|---|---|---|---|
+| ck500 | 60,65 | 67,02 | 76,25 | 95,85 |
+| **CISPO** | **60,21** | 66,73 | 75,91 | 96,03 |
+| GRPO μ=2 (§34) | 59,71 | 65,74 | 74,84 | 93,88 |
+| A/A | 59,74 | 66,41 | 75,71 | 95,56 |
+| S1/101 | 59,11 | 65,49 | 74,37 | 94,26 |
+| **SAPO** | **58,79** | 65,38 | 74,88 | 95,77 |
+
+Cột *đúng loại thao tác* tính như `report/334` (gồm cả điều kiện bật/tắt).
+
+Phép so ghép cặp exec (Δ [KTC 95%], p):
+- **CISPO − ck500 −0,45 [−1,03; +0,13] p=0,15: ngang.** CISPO − S1 **+1,10 [+0,31; +1,89]** p=0,004. Ngang A/A (+0,47), SFT tiếp (+0,04), Dr.GRPO, DAPO, GRPO μ=2 (+0,49 p=0,16), REINFORCE++ lô 64. Hơn GSPO +0,72 [+0,09; +1,33] p=0,02.
+- **SAPO − ck500 −1,86 [−2,54; −1,19] p=1e−7: thua.** SAPO − S1 −0,31 [−1,15; +0,52]: không hơn S1. Thua A/A (−0,94*), SFT tiếp (−1,37*), Dr.GRPO, DAPO, GRPO μ=2 (−0,92*), GSPO (−0,69*), REINFORCE++ và CISPO (−1,41 [−2,12; −0,72]).
+- SAPO đổi câu nhiều nhất trong nhóm: chỉ 2.103/4.463 câu trùng S1, trong khi CISPO trùng 2.651. Đúng loại thao tác vẫn cao (95,77), nên phần thua nằm ở việc gọi đúng phần tử, không ở loại thao tác.
+
+Log train (không phải số test): thưởng gần như phẳng ở cả hai lượt (CISPO 0,494 → 0,532, SAPO 0,497 → 0,526 giữa bước 1–50 và 951–1000). KL TB/max: CISPO 0,038/0,465, SAPO 0,044/0,609, gần GRPO μ=2 (max 0,592). `cispo_clip_ratio` bằng 0 ở mọi bước, nghĩa là ở lr 1e-5 trọng số quan trọng không chạm ngưỡng kẹp.
+
+**Đọc khi viết luận văn:**
+- CISPO là lượt thuật toán mới tốt nhất trong đợt B5 nhưng vẫn không hơn ck500 có ý nghĩa, và không tách khỏi A/A. Giữ cách viết "nhóm dẫn đầu", không viết "CISPO tốt hơn GRPO". CISPO − GRPO μ=2 (cùng cấu hình, chỉ khác mục tiêu tối ưu) là +0,49, không có ý nghĩa.
+- `cispo_clip_ratio` = 0 nghĩa là cơ chế đặc trưng của CISPO gần như không kích hoạt. Chênh với GRPO μ=2 (không có ý nghĩa) vì vậy không quy được cho phép kẹp; nguồn khác có thể là cách gộp mất mát giữa các token [suy, chưa kiểm trong `harness/grpo_moi_b1.py`].
+- SAPO là lượt duy nhất trong trục thuật toán không hơn S1 về điểm, và thua cả A/A. Phải khai đây là một hạt.
+- Độ đo văn bản: xem mục con dưới (kernel CPU 1/12).
+
+### 35a. Độ đo văn bản CISPO · SAPO (kernel CPU `trangphngngc/chu-cispo-1-12-cpu`, 1/12)
+
+Bộ chấm COCO + chrF + BERTScore như §30–34, 4.463 bước chạm, bootstrap cụm app B = 2.000, METEOR không có KTC. Kernel tự kiểm số đã lưu (log: `✅ AndroidControl: 13 nhánh tái lập số đã lưu`). Tệp ở `runs/luoi/30_11/chu-cispo-1-12-cpu/`.
+
+| nhánh | BLEU-4 | METEOR | ROUGE-L | CIDEr-D | SPICE | chrF | BERTScore |
+|---|---|---|---|---|---|---|---|
+| ck500 | 52,36 | 37,92 | 68,36 | 430,05 | 45,79 | 62,87 | 67,07 |
+| A/A | 52,97 | 37,55 | 68,44 | 430,92 | 46,00 | 62,39 | 67,09 |
+| **CISPO** | 52,41 | 37,26 | 68,21 | 424,97 | 45,31 | 62,02 | 67,10 |
+| **SAPO** | 51,12 | 37,19 | 67,54 | 415,61 | 43,85 | 61,88 | 66,08 |
+| S1/101 | 51,56 | 36,79 | 67,35 | 416,12 | 44,37 | 61,26 | 66,33 |
+
+Phép so ghép cặp (Δ [KTC 95%], * = KTC loại 0):
+- **CISPO − ck500:** ngang ở BLEU-4 (+0,05), ROUGE-L (−0,15), SPICE (−0,48), BERTScore (+0,03); thua ở CIDEr-D −5,08 [−10,11; −0,04]* và chrF −0,85 [−1,28; −0,43]*.
+- **CISPO − S1:** hơn cả 6 cột có KTC (BLEU-4 +0,85*, ROUGE-L +0,86*, CIDEr-D +8,86*, SPICE +0,95*, chrF +0,75*, BERTScore +0,77*).
+- CISPO − A/A: thua BLEU-4 −0,57*, CIDEr-D −5,94*, SPICE −0,68*; ngang 3 cột còn lại.
+- CISPO − GRPO μ=2: hơn 5/6 cột (BLEU-4 +1,56*, ROUGE-L +1,22*, CIDEr-D +8,06*, SPICE +0,84*, BERTScore +1,20*), chỉ chrF ngang. Về văn bản CISPO tách khỏi μ=2 rõ hơn về exec (+0,49 ns).
+- **SAPO − ck500: thua cả 6 cột** (BLEU-4 −1,24*, ROUGE-L −0,82*, CIDEr-D −14,44*, SPICE −1,94*, chrF −1,00*, BERTScore −0,98*). Thua A/A, SFT tiếp, Dr.GRPO, DAPO, REINFORCE++ lô 64 cả 6 cột.
+- SAPO − S1: ngang 5 cột, chỉ hơn chrF +0,61 [+0,02; +1,20]. Khớp với exec (− S1 −0,31 ns): SAPO gần như không đi khỏi S1 về chất lượng câu dù đổi câu nhiều nhất.
+- CISPO − SAPO: hơn 5/6 cột (CIDEr-D +9,36*, SPICE +1,46*), chrF ngang.
+
+Đọc: CISPO ở mức của nhóm Dr.GRPO/DAPO/REINFORCE++ (ngang ck500 phần lớn cột, thua CIDEr-D); SAPO là lượt yếu nhất của trục thuật toán cả về exec lẫn văn bản, cùng nhóm với GRPO μ=2 và GSPO.
+- Chấm bước không chạm: chưa làm.

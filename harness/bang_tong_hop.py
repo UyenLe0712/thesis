@@ -55,6 +55,8 @@ TEST = [
     ("GRPO μ=2 (1000 bước)", "luoi/28_11/luoi-test-t2-2/score_grpo_spice_101_mu2g_test_raw.jsonl", "lưới RL"),   # đợt B5, kernel luoi-test-t2-2 28–29/11
     ("GSPO + SPICE (1000 bước)", "luoi/28_11/luoi-test-t2-2/score_gspo_spice_101_s1000g_test_raw.jsonl", "lưới RL"),
     ("REINFORCE++ lô 64 + SPICE", "luoi/28_11/luoi-test-u-7/score_rpp_spice_101_p8_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-u-7 28–29/11
+    ("CISPO + SPICE (1000 bước)", "luoi/30_11/luoi-test-u-8/score_cispo_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-u-8 30/11–1/12
+    ("SAPO + SPICE (1000 bước)", "luoi/30_11/luoi-test-u-8/score_sapo_test_raw.jsonl", "lưới RL"),
     ("xao101 (SPICE ghép ngẫu nhiên)", "xao101/test/score_ck500_xao101_test_raw.jsonl", "lưới RL"),
     ("SA-SPICE-v3 ck400", "sa_spice_v3/test/score_sa_ck400_test_raw.jsonl", "lưới RL"),   # chờ kernel sa3-test-ck400
     ("SPICE-MATCH ck400", "sa_spice_v3/test/match/score_match_ck400_test_raw.jsonl", "lưới RL"),   # kernel sa3-test-match 17/11, Colab L4
@@ -94,6 +96,8 @@ TRUC_RL = dict(
           ("GRPO μ=2 (1000 bước)", "GRPO μ = 2 (hai lượt tối ưu mỗi lô sinh)", 1000, "d"),
           ("GSPO + SPICE (1000 bước)", "GSPO (tỉ số quan trọng mức chuỗi)", 1000, "d"),
           ("REINFORCE++ lô 64 + SPICE", "REINFORCE++ (chuẩn hoá lợi thế toàn lô, lô 64)", 125, "e"),
+          ("CISPO + SPICE (1000 bước)", "CISPO (kẹp trọng số quan trọng, μ = 2)", 1000, "d"),
+          ("SAPO + SPICE (1000 bước)", "SAPO (cổng mềm thay kẹp, μ = 2)", 1000, "d"),
           ("PPO λ=1 (1000 bước)", "PPO, GAE λ = 1", 1000, "a"),
           ("PPO λ=0,95 (1000 bước)", "PPO, GAE λ = 0,95", 1000, "a")],
     moc=[("SFT tiếp (= SFT-cont)", "SFT tiếp (không RL, cùng 1.000 câu nhắc)", 125, ""),
@@ -101,9 +105,9 @@ TRUC_RL = dict(
     chu_thich="a: PPO một câu nhắc mỗi update nên chạy 1.000 update để đi hết đúng 1.000 câu nhắc như các lượt khác. "
               "b: DPO trực tuyến chấm trên Colab T4 (22–23/11), kiểm bộ chấm 9/10 bước trùng toạ độ tệp thô S1 (Kaggle 10/10), kiểm dùng lại 40/40. "
               "c: DAPO train ck400 trên Kaggle rồi nối tiếp tới ck500 trên Colab T4 (24/11), test Colab T4 24/11, kiểm bộ chấm 9/10, kiểm hoà 16/20. "
-              "d: μ = 2 nên 1.000 bước tối ưu = 500 lô sinh, đi hết 1.000 câu nhắc như các lượt khác; test Kaggle T4 28–29/11, kiểm bộ chấm 10/10. "
+              "d: μ = 2 nên 1.000 bước tối ưu = 500 lô sinh, đi hết 1.000 câu nhắc như các lượt khác; test Kaggle T4 28–29/11 (μ = 2, GSPO) và 30/11–1/12 (CISPO, SAPO), kiểm bộ chấm 10/10. "
               "e: lô 64 câu nhắc (8 câu nhắc × 8 mẫu) nên 125 update đi hết 1.000 câu nhắc; test Kaggle T4 28–29/11, kiểm bộ chấm 10/10. "
-              "Đợt B5 chưa có số test: CISPO, SAPO (train dở, ck575/1.000). A2C mới probe. Chưa chạy: MIXER, MRT, RAML.",
+              "A2C mới probe. Chưa chạy: MIXER, MRT, RAML.",
     so=[(AA, "A/A"), ("ck500 (GRPO + SPICE)", "ck500"), ("SFT tiếp (= SFT-cont)", "SFT tiếp"), ("S1/101", "S1/101"), ("SA-SPICE-v3 ck400", "SA ck400")],
 )
 TRUC_TH = dict(
@@ -163,6 +167,8 @@ CHU = {
     "GRPO μ=2 (1000 bước)": (50.84, 37.13, 67.00, 416.91, 44.47, 61.87, 65.90, "chu_thuat_toan_29_11.json (29/11)"),
     "GSPO + SPICE (1000 bước)": (51.15, 37.33, 67.39, 420.61, 45.24, 62.22, 66.26, "chu_thuat_toan_29_11.json (29/11)"),
     "REINFORCE++ lô 64 + SPICE": (51.85, 37.67, 68.26, 427.05, 45.24, 62.59, 66.85, "chu_thuat_toan_29_11.json (29/11)"),
+    "CISPO + SPICE (1000 bước)": (52.41, 37.26, 68.21, 424.97, 45.31, 62.02, 67.10, "chu_cispo_1_12.json (1/12)"),
+    "SAPO + SPICE (1000 bước)": (51.12, 37.19, 67.54, 415.61, 43.85, 61.88, 66.08, "chu_cispo_1_12.json (1/12)"),
     "SA-SPICE-v3 ck400": (51.24, 38.90, 69.31, 429.12, 45.76, 64.40, 67.59, "chu_sa3_test_15_11.json"),
     "SPICE-MATCH ck400": (52.59, 38.74, 69.51, 436.26, 46.41, 64.07, 67.96, "chu_match_17_11.json"),   # kernel chu-match-17-11-cpu
     "xao101 (SPICE ghép ngẫu nhiên)": (51.32, 36.95, 67.36, 418.13, 44.40, 61.52, 66.40, "ktc_chu_27_10.json"),
@@ -619,7 +625,6 @@ ck500 − S1/101 exec trên ACU: **+4,58 [+3,17; +6,05]** p=2,1e−10 · ACE −
 |---|---|---|
 | chrF ck400 (SA-SPICE-v3 baseline) | không chấm test | trượt tiêu chí khả thi DEV (không chạm −6,90) |
 | GRPO bỏ chia std (lượt cũ, `loss_type="dapo"`) | treo ở checkpoint-475, không chấm | report/320 §20; Dr.GRPO đầy đủ đã chạy lại và có số (§30) |
-| B5: CISPO · SAPO (μ=2, 1.000 bước) | train dở, ck575/1.000 sau phiên 2 (`luoi-b5cs-t-2`) | report/337 §14–15 |
 | VIS-SFT | dừng ở điểm kiểm K1 | không có số test |
 | CTG A3 bước chạm | xem report/279 | chỉ ghi bước không chạm ở §5 |
 """

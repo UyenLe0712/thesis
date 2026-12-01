@@ -1,0 +1,119 @@
+câu trống CISPO: [('18710', '1')]
+câu trống SAPO: [('18710', '1')]
+PTBTokenizer tokenized 41033 tokens at 226343.13 tokens per second.
+PTBTokenizer tokenized 40844 tokens at 225669.03 tokens per second.
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.8 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [3.1 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.8 sec].
+Threads( StanfordCoreNLP ) [01:14.381 minutes]
+Parsing test captions
+Threads( StanfordCoreNLP ) [32.475 seconds]
+SPICE evaluation took: 1.964 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 190/389 [00:00<00:00, 1896.97it/s]Loading weights:  98%|█████████▊| 380/389 [00:00<00:00, 1889.97it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 1915.03it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-large
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: Empty candidate sentence detected; setting raw BERTscores to 0.
+Warning: Empty reference sentence detected; setting raw BERTScores to 0.
+  CISPO: tính từng bước xong (538 s)
+PTBTokenizer tokenized 41033 tokens at 240613.56 tokens per second.
+PTBTokenizer tokenized 41712 tokens at 236927.30 tokens per second.
+Parsing reference captions
+Parsing test captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.7 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [1.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [2.4 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.6 sec].
+Threads( StanfordCoreNLP ) [23.364 seconds]
+SPICE evaluation took: 33.18 s
+Warning: Empty candidate sentence detected; setting raw BERTscores to 0.
+Warning: Empty reference sentence detected; setting raw BERTScores to 0.
+  SAPO: tính từng bước xong (430 s)
+✅ AndroidControl: 13 nhánh tái lập số đã lưu
+  AndroidControl bootstrap 200/2000 · 2 s
+  AndroidControl bootstrap 400/2000 · 4 s
+  AndroidControl bootstrap 600/2000 · 7 s
+  AndroidControl bootstrap 800/2000 · 9 s
+  AndroidControl bootstrap 1000/2000 · 11 s
+  AndroidControl bootstrap 1200/2000 · 13 s
+  AndroidControl bootstrap 1400/2000 · 16 s
+  AndroidControl bootstrap 1600/2000 · 18 s
+  AndroidControl bootstrap 1800/2000 · 20 s
+  AndroidControl bootstrap 2000/2000 · 22 s
+PTBTokenizer tokenized 41033 tokens at 237817.18 tokens per second.
+PTBTokenizer tokenized 41102 tokens at 245758.35 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 235178.35 tokens per second.
+PTBTokenizer tokenized 41674 tokens at 221801.26 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 238871.22 tokens per second.
+PTBTokenizer tokenized 41718 tokens at 228393.40 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 243435.75 tokens per second.
+PTBTokenizer tokenized 40806 tokens at 239651.27 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 232692.45 tokens per second.
+PTBTokenizer tokenized 41694 tokens at 228310.40 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 234641.28 tokens per second.
+PTBTokenizer tokenized 41292 tokens at 229064.99 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 57603.47 tokens per second.
+PTBTokenizer tokenized 41663 tokens at 123005.59 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 226496.31 tokens per second.
+PTBTokenizer tokenized 44094 tokens at 228056.44 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 216965.04 tokens per second.
+PTBTokenizer tokenized 41810 tokens at 191706.57 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 236764.76 tokens per second.
+PTBTokenizer tokenized 41868 tokens at 233039.63 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 229305.58 tokens per second.
+PTBTokenizer tokenized 41888 tokens at 232249.97 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 194934.23 tokens per second.
+PTBTokenizer tokenized 40844 tokens at 195087.90 tokens per second.
+PTBTokenizer tokenized 41033 tokens at 226304.63 tokens per second.
+PTBTokenizer tokenized 41712 tokens at 235562.03 tokens per second.
+  METEOR {'S1/101': 36.79, 'ck500': 37.92, 'SFT tiếp': 37.75, 'GRPO A/A': 37.55, 'Dr.GRPO đầy đủ': 37.66, 'DAPO': 37.75, 'DPO trực tuyến': 37.4, 'GRPO + chrF': 38.36, 'GRPO μ=2': 37.13, 'GSPO': 37.33, 'REINFORCE++ lô 64': 37.67, 'CISPO': 37.26, 'SAPO': 37.19}
+  CISPO − ck500: bleu4 +0.05 [-0.83; +0.62] · rougeL -0.15 [-0.52; +0.24] · cider_d -5.08 [-10.11; -0.04] · spice -0.48 [-1.18; +0.22] · chrf -0.85 [-1.28; -0.43] · bert +0.03 [-0.33; +0.40]
+  CISPO − GRPO A/A: bleu4 -0.57 [-1.13; -0.11] · rougeL -0.23 [-0.58; +0.15] · cider_d -5.94 [-10.84; -1.19] · spice -0.68 [-1.29; -0.11] · chrf -0.37 [-0.79; +0.05] · bert +0.01 [-0.32; +0.35]
+  CISPO − S1/101: bleu4 +0.85 [+0.14; +1.49] · rougeL +0.86 [+0.35; +1.36] · cider_d +8.86 [+2.34; +15.35] · spice +0.95 [+0.14; +1.75] · chrf +0.75 [+0.21; +1.28] · bert +0.77 [+0.30; +1.20]
+  CISPO − SFT tiếp: bleu4 +0.34 [-0.64; +0.98] · rougeL -0.34 [-0.77; +0.08] · cider_d -0.82 [-6.64; +4.89] · spice -0.01 [-0.70; +0.70] · chrf -0.62 [-1.08; -0.14] · bert +0.05 [-0.35; +0.46]
+  CISPO − Dr.GRPO đầy đủ: bleu4 +0.31 [-0.56; +0.88] · rougeL -0.03 [-0.41; +0.36] · cider_d -3.87 [-8.94; +1.24] · spice -0.29 [-0.92; +0.37] · chrf -0.54 [-0.96; -0.10] · bert +0.14 [-0.23; +0.50]
+  CISPO − DAPO: bleu4 -0.04 [-0.90; +0.49] · rougeL -0.28 [-0.67; +0.12] · cider_d -2.20 [-7.71; +2.93] · spice -0.19 [-0.87; +0.49] · chrf -0.62 [-1.07; -0.17] · bert +0.10 [-0.30; +0.48]
+  CISPO − GRPO μ=2: bleu4 +1.56 [+0.62; +2.20] · rougeL +1.22 [+0.76; +1.71] · cider_d +8.06 [+2.41; +13.95] · spice +0.84 [+0.15; +1.59] · chrf +0.15 [-0.35; +0.65] · bert +1.20 [+0.78; +1.65]
+  CISPO − GSPO: bleu4 +1.26 [+0.41; +1.81] · rougeL +0.82 [+0.41; +1.24] · cider_d +4.37 [-0.85; +9.70] · spice +0.08 [-0.56; +0.73] · chrf -0.20 [-0.64; +0.27] · bert +0.84 [+0.48; +1.23]
+  CISPO − REINFORCE++ lô 64: bleu4 +0.56 [-0.37; +1.15] · rougeL -0.05 [-0.48; +0.36] · cider_d -2.08 [-7.97; +3.46] · spice +0.08 [-0.67; +0.77] · chrf -0.57 [-1.05; -0.10] · bert +0.25 [-0.14; +0.66]
+  SAPO − ck500: bleu4 -1.24 [-1.85; -0.61] · rougeL -0.82 [-1.26; -0.39] · cider_d -14.44 [-20.32; -8.61] · spice -1.94 [-2.75; -1.19] · chrf -1.00 [-1.48; -0.52] · bert -0.98 [-1.40; -0.57]
+  SAPO − GRPO A/A: bleu4 -1.85 [-2.56; -0.95] · rougeL -0.90 [-1.33; -0.48] · cider_d -15.31 [-21.03; -9.76] · spice -2.14 [-2.94; -1.41] · chrf -0.51 [-0.99; -0.07] · bert -1.00 [-1.42; -0.60]
+  SAPO − S1/101: bleu4 -0.44 [-1.14; +0.43] · rougeL +0.19 [-0.37; +0.74] · cider_d -0.51 [-8.05; +7.05] · spice -0.52 [-1.44; +0.44] · chrf +0.61 [+0.02; +1.20] · bert -0.25 [-0.75; +0.26]
+  SAPO − SFT tiếp: bleu4 -0.94 [-1.63; -0.29] · rougeL -1.01 [-1.51; -0.55] · cider_d -10.18 [-16.98; -3.72] · spice -1.47 [-2.40; -0.62] · chrf -0.76 [-1.28; -0.26] · bert -0.97 [-1.46; -0.50]
+  SAPO − Dr.GRPO đầy đủ: bleu4 -0.97 [-1.58; -0.37] · rougeL -0.70 [-1.13; -0.27] · cider_d -13.24 [-19.17; -7.54] · spice -1.75 [-2.53; -0.99] · chrf -0.68 [-1.15; -0.20] · bert -0.88 [-1.32; -0.44]
+  SAPO − DAPO: bleu4 -1.32 [-1.87; -0.81] · rougeL -0.95 [-1.33; -0.58] · cider_d -11.57 [-16.75; -6.74] · spice -1.65 [-2.30; -0.98] · chrf -0.76 [-1.17; -0.36] · bert -0.92 [-1.28; -0.56]
+  SAPO − GRPO μ=2: bleu4 +0.28 [-0.34; +0.88] · rougeL +0.54 [+0.06; +1.02] · cider_d -1.30 [-7.10; +4.34] · spice -0.62 [-1.40; +0.16] · chrf +0.00 [-0.47; +0.49] · bert +0.19 [-0.23; +0.61]
+  SAPO − GSPO: bleu4 -0.02 [-0.67; +0.62] · rougeL +0.15 [-0.31; +0.61] · cider_d -5.00 [-11.16; +1.34] · spice -1.39 [-2.14; -0.65] · chrf -0.34 [-0.83; +0.16] · bert -0.17 [-0.61; +0.28]
+  SAPO − REINFORCE++ lô 64: bleu4 -0.72 [-1.40; -0.06] · rougeL -0.72 [-1.17; -0.27] · cider_d -11.44 [-17.81; -5.15] · spice -1.39 [-2.21; -0.62] · chrf -0.71 [-1.19; -0.24] · bert -0.77 [-1.22; -0.31]
+  CISPO − SAPO: bleu4 +1.28 [+0.35; +1.91] · rougeL +0.67 [+0.24; +1.12] · cider_d +9.36 [+3.88; +14.87] · spice +1.46 [+0.69; +2.26] · chrf +0.14 [-0.33; +0.63] · bert +1.02 [+0.60; +1.43]
+→ /kaggle/working/w/runs/chu_cispo_1_12.json

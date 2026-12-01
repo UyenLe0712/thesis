@@ -108,7 +108,7 @@ bảng log train ở `HUONG_DA_THU.md` §2e):
 - **Trục thuật toán B5 có số test (Kaggle 29/11, kiểm bộ chấm 10/10):** REINFORCE++ lô 64 59,89 (− ck500 −0,76*) · GRPO μ=2
   59,71 (−0,94*) · GSPO 59,49 (−1,17*); cả ba ngang A/A, μ=2 và GSPO không hơn S1 có ý nghĩa (`report/320` §34). Độ đo văn bản 4 lượt
   thưởng xong (chrF thua ck500 ở BLEU-4/CIDEr-D/SPICE); của 3 lượt thuật toán xong 29/11 (`runs/luoi/29_11/`, report/334).
-- **CISPO + SAPO** μ=2: ck575/1.000 sau phiên 2; phiên 3 `trangphngngc/luoi-b5cs-t-3` đẩy 29/11 20:38 (CAT_H 7,7, tới ~ck750–770); phiên 4 chép điểm lưu sang trang2 (CAN_CK=1 DS_THEM), test ở uyenle. `harness/grpo_moi_b1.py`. `report/337` §14–16.
+- **CISPO + SAPO** μ=2, 1.000 bước (test 1/12, kiểm bộ chấm 10/10): CISPO **60,21** (− ck500 −0,45 ns, − S1 +1,10*) · SAPO 58,79 (− ck500 −1,86*, − S1 −0,31 ns). Độ đo văn bản (1/12): CISPO ngang ck500 4/6 cột (thua CIDEr-D, chrF), SAPO thua ck500 cả 6 (`report/320` §35a).
 - **DPO trực tuyến có số test (Colab T4, 23/11):** exec 59,44, − ck500 **−1,21 [−1,73; −0,71]** (thua), − S1 +0,34 ns, ngang
   A/A (`report/320` §31). Kiểm bộ chấm trên Colab 9/10 (Kaggle 10/10) ⇒ phải khai. Độ đo văn bản: kernel CPU `trangphngngc/chu-dpo-23-11-cpu`.
 - **DAPO có số test (Colab T4, 24/11):** exec 60,03, − ck500 **−0,63 [−1,14; −0,12]** (thua), − S1 +0,92 [+0,09; +1,75], ngang A/A và Dr.GRPO; độ đo văn bản ngang ck500 cả 6 cột (`report/320` §32). Kiểm bộ chấm Colab 9/10.

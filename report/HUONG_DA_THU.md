@@ -59,8 +59,8 @@ Mọi số test chỉ một hạt, trừ S1 và ck500 (hai hạt).
 | Thước: exec (tiêu đề) · D.3 67,0 · AitW đầy đủ 77,3 (cận trên 85,0) · độ đo văn bản COCO + chrF + BERTScore · Phi-4 SoM · UI-Venus | chốt, đừng mở lại | | CLAUDE.md 13/9, 14/9 |
 
 **Đang chạy (đợt B5, 20–21/11, `report/337`)** — xem §2e; đừng đề xuất lại như ý mới, đợi số test:
-CISPO · SAPO (train dở ck575/1.000). DAPO, GSPO, GRPO μ=2, REINFORCE++ lô 64, GRPO + chrF / BLEU-4 / SPIDEr /
-BERTScore đã có số test.
+DAPO, GSPO, GRPO μ=2, REINFORCE++ lô 64, GRPO + chrF / BLEU-4 / SPIDEr /
+BERTScore, CISPO, SAPO đã có số test.
 
 Việc **chưa thử, đang chờ user** ở `report/336`:
 - SA hạt 401/503;
@@ -146,6 +146,8 @@ Cách đọc: *ý tưởng → cách làm → số → vì sao dừng → muốn
 | **GRPO μ=2** (B5, test 29/11; 2 lượt tối ưu mỗi lô sinh, 1.000 bước) | 59,71 | **−0,94 p=0,001** (thua) | = A/A; − S1 +0,60 ns; đúng loại thao tác 93,97 < S1; report/320 §34 |
 | **GSPO** (B5, test 29/11; tỉ số mức chuỗi, 1.000 bước) | 59,49 | **−1,17 p=6e−6** (thua) | ngang A/A; − S1 +0,38 ns; thua SFT tiếp −0,67* và Dr.GRPO −0,52*; thưởng train giảm; report/320 §34 |
 | **REINFORCE++ lô 64** (B5, test 29/11; 125 update) | 59,89 | **−0,76 p=0,003** (thua) | ngang A/A, Dr.GRPO, DAPO; − S1 +0,78*; report/320 §34 |
+| **CISPO** (B5, test 1/12; μ=2, 1.000 bước) | 60,21 | −0,45 p=0,15 (ngang) | − S1 +1,10*; ngang A/A, μ=2; `cispo_clip_ratio` = 0 ⇒ phép kẹp không kích hoạt; văn bản ngang ck500 4/6 cột (thua CIDEr-D, chrF); report/320 §35 |
+| **SAPO** (B5, test 1/12; μ=2, 1.000 bước) | 58,79 | **−1,86 p=1e−7** (thua) | − S1 −0,31 ns; thua A/A −0,94* và CISPO −1,41*; văn bản thua ck500 cả 6 cột; report/320 §35 |
 | GRPO + ROUGE-L | 60,63 | ngang | đứng đầu CIDEr-D |
 | **GRPO + chrF** (B5, test 28/11) | 60,68 | ngang (+0,02) | − A/A **+0,94*** · − S1 +1,57*; KL max train 0,923 ⇒ chưa kiểm bước không chạm; văn bản: chrF +1,06* nhưng BLEU-4 −2,54*, CIDEr-D −11,90*, SPICE −1,84* so ck500; report/320 §33 |
 | **GRPO + BLEU-4** (B5, test 28/11) | 60,41 | ngang (−0,25) | − A/A +0,67* · − S1 +1,30* |
@@ -189,7 +191,7 @@ Số dưới đây là **log train**, không phải số test. Có số test th�
 | REINFORCE++ lô 64 | **xong, có số test** (29/11, `luoi-test-u-7`) | 0,470 → 0,472 | **exec 59,89; − ck500 −0,76 [−1,24; −0,27] (thua); − A/A +0,16 ns; − S1 +0,78 [+0,16; +1,41]**; văn bản thua ck500 chỉ BLEU-4 và SPICE (sig), ngang ở 4 cột còn lại; hơn S1 5/6; report/320 §34 |
 | DPO trực tuyến (best-vs-worst trong nhóm 8, β 0,1) | **xong, có số test** (Colab T4 23/11) | 0,486 → 0,510 · margin 0,006 → 0,116 | **exec 59,44; − ck500 −1,21 [−1,73; −0,71] p=4e−6 (thua); − S1 +0,34 (ns); − A/A −0,29 (ns); − Dr.GRPO −0,56 p=0,02**; kiểm bộ chấm Colab 9/10 (phải khai); độ đo văn bản thua ck500 4/6 cột, thua A/A 5/6, hơn S1 3/6; report/320 §31 |
 | GRPO + chrF / BLEU-4 / SPIDEr / BERTScore từ S1 | **xong, có số test 28/11**: exec 60,68 · 60,41 · 59,74 · 60,27 (report/320 §33) | chrF 0,591 → 0,708 (**KL max 0,923**) · BLEU-4 0,474 → 0,578 (KL max 0,311) · SPIDEr 0,464 → 0,547 (0,353) · BERTScore 0,646 → 0,716 (**0,496**) | độ đo văn bản xong 29/11 (report/320 §33) |
-| CISPO · SAPO (μ=2, 1.000 bước; thêm 28/11 theo yêu cầu thầy so thuật toán mới) | ck575/1.000 sau phiên 2 (`trangphngngc/luoi-b5cs-t-2`, 10,8 h cho 275 bước); cần phiên 3 (+ phiên 4) | thưởng 0,53 → 0,50 / 0,53 → 0,51 · KL max 0,126 · `cispo_clip_ratio` = 0 ở mọi bước | so khớp: GRPO μ=2; kiểm CPU 4/4 đạt |
+| CISPO · SAPO (μ=2, 1.000 bước; thêm 28/11 theo yêu cầu thầy so thuật toán mới) | **xong, có số test** (1/12, `luoi-test-u-8`, kiểm bộ chấm 10/10) | CISPO 0,494 → 0,532 · KL max 0,465 · `cispo_clip_ratio` = 0 mọi bước; SAPO 0,497 → 0,526 · KL max 0,609 | **CISPO exec 60,21; − ck500 −0,45 [−1,03; +0,13] ns (ngang); − S1 +1,10*; ngang A/A, μ=2. SAPO 58,79; − ck500 −1,86 [−2,54; −1,19] (thua); − S1 −0,31 ns; thua A/A −0,94*, CISPO −1,41*. Độ đo văn bản (1/12): CISPO ngang ck500 4/6 cột, thua CIDEr-D −5,08* và chrF −0,85*, hơn S1 cả 6; SAPO thua ck500 cả 6 cột (CIDEr-D −14,44*), ngang S1 5/6; report/320 §35, §35a |
 | GRPO / REINFORCE++ lô 128 (`grpo_lon`, `rpp`) | **chết RAM** (-9) ở cả 5 kernel sau 6–8 phút; **mã đã sửa 29/11**, chưa chạy lại | — | TRL tiền xử lý 128 ảnh hai lần mỗi lô (16 ảnh khác nhau × 8). Sửa: xử lý ảnh trùng một lần + ép pixel_values fp16, kiểm cùng số tới chữ số cuối, RAM 11,8 → 5,4 GB (report/337 §17); notebook `k_luoi-b5l-pb-u` / `k_luoi-b5l-u-1` chờ đẩy |
 
 ### 2f. Câu ghép / chọn câu lúc suy luận và phép đo phụ (có số test, không thay phương pháp chính)
