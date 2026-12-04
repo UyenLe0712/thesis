@@ -1,4 +1,4 @@
-# SOICT 2026 talk script (cập nhật 21/11: gọn hơn, nhấn đóng góp) and expected questions
+# SOICT 2026 talk script (cập nhật 5/12: bản nói 20 phút, 15 slide) and expected questions
 
 **Paper:** *GUIStep: A Compact Vision-Language Model for GUI Step Instruction Generation*
 Uyen Le Doan Phuong · Paper ID 5590 · Oral, SOICT 2026 · Springer CCIS.
@@ -7,287 +7,251 @@ Uyen Le Doan Phuong · Paper ID 5590 · Oral, SOICT 2026 · Springer CCIS.
 Analytics, and Data-Driven Applications* (08:30–11:00, 10 talks, ours is the 7th). Be in the room by
 08:20–08:25, tell the session chair you are there, copy the slides and test them.
 
-**Slot:** 15 minutes **including Q&A**, talks back to back. The talk below runs about **9 minutes**,
-leaving 5 to 6 minutes for questions. If you run late, skip slide 11 (one sentence is enough).
+**Slot:** ban tổ chức cho **nói 20 phút** (user 5/12). Phần nói dưới đây khoảng **16 phút** ở tốc độ chậm, chừa
+khoảng 4 phút dự phòng. Trễ giờ thì rút slide 12 và 13 còn một câu mỗi slide. (Mail chấp nhận ghi 15 phút gồm hỏi đáp;
+nếu chủ toạ nhắc giờ thì bỏ hẳn slide 11–13.)
 
 **Source of numbers:** `paper/soict2026/guistep/camera_ready_5590/Source/main.tex` (camera-ready).
 
-## Flow of the talk
+## Flow of the talk (bản 20 phút, 5/12)
 
 ```
  1  Title
- 2  Task: write the next step for a person          (one example)
- 3  Three contributions                            (what the audience should remember)
- 4  Training data comes from existing records  (flow + declaration)
- 5  Three versions of GUIStep, plus a control      (S / D / P / control)
- 6  Word overlap cannot judge these sentences      (why a new score)
- 7  Executability: a model follows the sentence
- 8  The score separates good and bad sentences (ceiling, floor, other listeners, rewording)
- 9  Main results: +13.0, above a prompted 7B
-10  Most of the gain comes from learning the sentence
-11  The gain holds on sentences never seen in training
-12  Conclusion + next steps
-13  Thank you
+ 2  Task: next-step instruction generation          (one example)
+ 3  Contributions
+ 4  Training data      (no new labels; declaration)
+ 5  Model variants
+ 6  Limits of word-overlap metrics       (why a new score)
+ 7  Executability
+ 8  Validating executability      (ceiling, floors, other listeners)
+ 9  Main results
+10  Ablation
+11  Seen vs unseen sentences
+12  Text metrics                 (Table 5)
+13  Error analysis                     (96.3% localisation)
+14  Conclusion + limits + next steps
+15  Thank you
+ backup: Tables 2–4, listener details, ablation, baselines, training, prompt
 ```
 
-**Tone:** speak about what the work achieves. Do not list weaknesses in the talk; the paper states them,
-and the answers below (Group A, B) handle them if asked. Never contradict the paper: P is *not* claimed
-to be significantly better than S.
+**Tone:** nói điều bài làm được, câu ngắn, mỗi slide một ý. Hạn chế nói gọn một lần ở slide 14 (hội đồng đánh giá cao
+sự thẳng thắn), không xin lỗi. Không nói "P hơn S" (bài không chứng minh). Bị hỏi thì trả lời thẳng câu đầu (nhóm A, B).
 
-**Why the talk looks like this (rà soát 21/11, nhìn từ phía người nghe hội nghị):**
-- *Một ý cho mỗi slide, một câu kết cho cả bài:* "the human instruction already in the data is the strongest
-  training signal, and a listener can check it". Mọi slide phục vụ ba đóng góp ở slide 3.
-- *Mở đầu bằng nhu cầu thật* (trang trợ giúp, hướng dẫn sử dụng) chứ không bằng thuật ngữ.
-- *Slide 9 có cột D thấp hơn S.* Lời nói chỉ nêu điều tích cực: thêm preference lên khai báo thì P đạt điểm
-  cao nhất. Không tự nói "D thấp hơn"; bị hỏi thì trả lời thẳng theo câu B1/B2 (khai báo một mình −1,9, P bù lại).
-- *Slide 10 không nói "P không hơn S"* (đúng nhưng tự hạ), cũng không nói "P hơn S" (sai với bài). Nói điều
-  bài chứng minh được: hơn 90% mức tăng đến từ học câu, nhánh kiểm soát tách được đúng phần của preference.
-- *Slide 8 có số*: khoảng cách S − backbone giữ 99% khi đổi người nghe (+11.14 → +11.02). Số thuyết phục hơn
-  chữ "holds".
-- *Điểm yếu không nằm trong bài nói* nhưng có sẵn slide dự phòng (B1, B4) và câu trả lời A3, B2, B5. Bị hỏi
-  thì trả lời thẳng câu đầu, mở slide dự phòng.
+**Góp ý phản biện → nói ở đâu** (không nhắc chữ "reviewer" trên sân khấu):
 
-**Góp ý phản biện → đã xử lý trong camera-ready → nói ở đâu khi trình bày.** Không nhắc chữ "reviewer"
-trên sân khấu (người nghe không đọc phản biện); cứ trình bày phần đã bổ sung như một phần của bài.
-
-| góp ý (reviewer) | đã làm trong bài | khi trình bày |
-|---|---|---|
-| Viết khó theo dõi, trộn khung chung với cài đặt AndroidControl (R1, R3) | Tách §3 *Framework* khỏi §5.1 *Setup*, thêm Hình 2 tổng quan, Bảng 1 định nghĩa S/D/P/control | Slide 4: dòng "none of it specific to AndroidControl"; cả bài một ý mỗi slide |
-| Thước dựa vào mô hình học, cùng họ Qwen, đã thấy AndroidControl (R2, R3, R4) | Người nghe UI-Venus (giữ 99% khoảng cách) + Phi-4 khác họ; tiêu chí chặt Voronoi giữ thứ hạng | Slide 8 · câu A2 |
-| Bộ bơm lỗi chấm bằng Voronoi, không phải D.3; "upper bound" thiếu căn cứ (R2) | Chạy lại dưới D.3 (đạt 6/10, Voronoi 8/10), bỏ chữ "upper bound" | Không nói; bị hỏi: câu A3 + slide B1 |
-| Thiếu mốc ngoài: VLM khác, pipeline chọn đích rồi diễn đạt (R2, R4) | Thêm Qwen2.5-VL-7B prompting (57,7) và select-then-verbalise (62,4) | **Slide 9** (cả hai cột) · câu B4 |
-| 17,3% câu trùng tập dạy, có học thuộc không (R2) | Tách câu lặp / chưa thấy: S − backbone +15,0 / **+8,4** | **Slide 11** · câu B6 |
-| 11,14 vs 11,9 không khớp (R2) | Ghi rõ 11,14 là lát 2.532 bước, 11,9 là toàn 4.463 bước | Không nói; bị hỏi: hai tập chấm khác nhau |
-| "1.443 mô tả sai phần tử" chưa kiểm tay (R2) | Đổi thành "không đạt kiểm tra định vị", nêu ba nguyên nhân | Câu B12 · slide B7 |
-| McNemar không tính phụ thuộc trong app; cần lặp hạt giống (R2) | Bootstrap cụm theo app; S có hai hạt lệch 0,6 | **Slide 9** chú thích + lời nói · câu B5 |
-| Độ trễ, prompt, luật chấm, mã (R2) | Phụ lục A (prompt, luật chấm); độ trễ khai chưa đo | Slide B9 · câu B11 |
-| Tính mới hẹp, P không hơn S rõ (R2, R3) | Đóng góp thứ ba viết thành ablation có nhánh kiểm soát | **Slide 10** · câu B1 |
-| Một dữ liệu, một backbone, chỉ bước chạm, lịch sử là câu chuẩn (R1, R4) | Limitations viết lại đủ bốn ý | Slide 12 dòng "Next" · câu A6, B9 |
-
-**Speaking convention:** the first sentence of each slide links back, the last sentence leads to the next
-(in italics). Keep these two even if you shorten the middle.
+| góp ý | khi trình bày |
+|---|---|
+| khó theo dõi, trộn khung chung với AndroidControl | slide 4 "same fields as other GUI datasets" |
+| thước dựa vào mô hình học, cùng họ Qwen | slide 8 (UI-Venus giữ 99%, Phi-4) · câu A2 |
+| bộ bơm lỗi chấm bằng Voronoi, "upper bound" | không nói; bị hỏi: A3 + slide dự phòng Table 3 |
+| thiếu mốc ngoài | slide 9 (7B prompting 57,7, select-then-verbalise 62,4) · B4 |
+| học thuộc câu trùng tập dạy | slide 11 · B6 |
+| McNemar, một hạt | slide 9 lời nói · B5 |
+| tính mới hẹp, P không hơn S rõ | slide 10 · B1 |
+| "1.443 mô tả sai phần tử" chưa kiểm tay | slide 13: nói rõ chưa kiểm tay, ba nguyên nhân có thể · B12 |
+| một dữ liệu, một backbone, chỉ bước chạm | slide 14 · A6, B9 |
 
 ---
 
-## Slide 1 · Title (~15 s)
+## Slide 1 · Title (~20 s)
 
 **Say:**
-Good morning. I'm Uyen, from the University of Science, VNU Ho Chi Minh City. I'll present GUIStep, a
-compact vision-language model that writes step-by-step instructions for phone apps.
-*Let me start with the task.*
-
-*(ý chính: chào, giới thiệu tên bài.)*
+Good morning, everyone. My name is Uyen, and I'm from the University of Science, VNU Ho Chi Minh City.
+Today I'm going to talk about GUIStep, a small vision-language model that writes step-by-step instructions
+for mobile apps.
 
 ---
 
-## Slide 2 · Task: write the next step for a person (~50 s)
-
-**On the slide:** GUI agents: instruction → action. GUIStep: screen + goal → instruction for a person.
-Screenshot with "Sort by" circled; Goal / Generated / Reference.
+## Slide 2 · Task: next-step instruction generation (~80 s)
 
 **Say:**
-*When you get stuck in a phone app, you need one sentence: what to touch next.* Help pages and user
-guides are made of sentences like this, and today people write them by hand.
+Let's start with something we've all done. You open an app, you want to do something simple, and you just
+can't find where to tap. What you need at that moment is one sentence: what to touch next. Help pages and
+user guides are full of sentences like that, and right now people write them by hand, one screen at a time.
 
-Most GUI research goes the other way. Agents such as SeeClick or OS-Atlas read an instruction and carry it
-out on the screen. We do the reverse: from the screenshot, the user's goal and the previous steps, GUIStep
-writes one instruction for a person.
+Most work on GUIs goes the other way. Agents like SeeClick or OS-Atlas read an instruction and then carry it
+out on the screen. We flip that around. We give the model the screenshot, the user's goal and the steps so
+far, and it writes the next instruction for a person.
 
-Here the goal is to sort Aer Lingus flights by the cheapest direct one. There are five filter chips on
-this screen. Our model writes "Click on the sort by option", the same chip as the human reference.
-
-*We make three contributions.*
-
-*(ý chính: bài toán ngược với agent; một ví dụ.)*
+Here's an example from our test set. The goal is to find Aer Lingus flights and sort them by the cheapest
+direct flight. As you can see, there are five filter chips on this screen. Our model writes "Click on the
+sort by option", and that's the same chip the human picked, the one in the red circle. The model has to pick
+the right element out of several that look alike, and that's where it gets hard.
 
 ---
 
-## Slide 3 · Three contributions (~35 s)
-
-**On the slide:** 1 Method: a 3B model trained only on what GUI datasets already record; 2 Evaluation:
-executability, which checks whether someone can follow the sentence; 3 Results: +13.0 over the untuned
-backbone and above a prompted 7B model.
+## Slide 3 · Contributions (~45 s)
 
 **Say:**
-*First, a method:* a compact 3B model trained only on what GUI datasets already record. We add no new
-labels. *Second, an evaluation:* executability, a score that checks whether someone can follow the
-sentence, and we validate it before using it. *Third, the results:* 13 points over the untuned model, and
-better than a prompted model more than twice its size.
-
-*Let's start with the method.*
-
-*(ý chính: ba đóng góp, nói chắc.)*
+Our work has three parts. First, the method: a 3B model trained only on data that GUI datasets already
+collect, so no new annotation. Second, the evaluation: a score we call executability, which checks whether
+someone can actually follow the sentence. We also test this score before we use it. Third, the results:
+thirteen points over the model we started from, and better than a prompted model more than twice its size.
 
 ---
 
-## Slide 4 · Training data comes from existing records (~35 s)
-
-**On the slide:** flow recorded step → training targets → Qwen2.5-VL-3B + QLoRA; "We add no labels. Other GUI
-datasets record the same fields."; the declaration split into four boxes labelled role, name, position,
-nearby text.
+## Slide 4 · Training data (~75 s)
 
 **Say:**
-*All our training data comes from recorded demonstrations.* Each recorded step stores the human
-instruction, the point that was touched, and the accessibility tree, which lists the elements on the
-screen. We add no labels, and other GUI datasets record the same three things.
+Our data comes from AndroidControl, a public dataset of recorded demonstrations on Android phones. For every
+step, it already stores four things: the screenshot, the instruction a person wrote for that step, the point
+they touched, and the accessibility tree, which is basically the list of elements on the screen. So the
+instruction we want to generate is already there. We don't add any labels, and other GUI datasets store the
+same fields, so this isn't tied to one dataset.
 
-From the tree we build a short declaration of the target element: its role, its name, its position, and
-a text next to it.
-
-*With these targets we train three versions.*
-
-*(ý chính: không cần nhãn mới; khai báo phần tử lấy từ cây giao diện.)*
+From the tree we also build a short description of the target element. We call it a declaration. It has the
+role, the name, the position, and some text nearby. In this example, it's an item called "Close", at this
+point, just below the text "3:09". The idea is that the model first says which element it means, and only
+then writes the sentence.
 
 ---
 
-## Slide 5 · Three versions of GUIStep, plus a control (~30 s)
-
-**On the slide:** table S / D / P (learns to write · training); control box.
+## Slide 5 · Model variants (~75 s)
 
 **Say:**
-We fine-tune Qwen2.5-VL 3B with QLoRA. S writes the sentence directly. D writes the declaration first,
-then the sentence. P refines D with preference pairs that we build automatically: the correct element
-against a nearby one.
+With this data we fine-tune Qwen2.5-VL-3B with QLoRA, and we train three versions. GUIStep-S just writes the
+sentence. GUIStep-D writes the declaration first and then the sentence. GUIStep-P starts from D and adds
+preference training with ORPO. We build the preference pairs automatically: the good output declares the
+right element, and the bad one declares a nearby element of the same type.
 
-P gets extra training, so we also train a control with the same extra updates on correct examples only.
-The gap between P and this control is what the preference objective itself adds.
-
-*Now, how do we judge a generated sentence?*
-
-*(ý chính: S, D, P và nhánh kiểm soát.)*
+Now, preference training gives the model extra updates, and extra updates alone can push the score up. So we
+also train a control that gets exactly the same extra updates, but only on correct examples. If P beats this
+control, that difference comes from preference itself. Keep this control in mind; it comes back in the
+results.
 
 ---
 
-## Slide 6 · Word overlap cannot judge these sentences (~40 s)
+## Slide 6 · Limits of word-overlap metrics (~70 s)
 
 **Say:**
-*One button can be described correctly in many ways.* "Click on the search bar" and "Tap the magnifying
-glass at the top" point to the same button, yet they share almost no words.
+So how do we score a generated sentence? Normally you'd compare it with the reference using BLEU or CIDEr.
+Here that doesn't really work, because one button can be described in many correct ways. "Click on the
+search bar" and "Tap the magnifying glass at the top" take you to the same button, but they have almost no
+words in common.
 
-In a pilot, word overlap rejected 97.5% of correct rewordings. Sentence embeddings did worse than
-chance at telling the same element from a different one.
-
-*So we score a sentence the way a person would use it: by trying to follow it.*
-
-*(ý chính: BLEU/embedding không chấm được.)*
+We tested this in a small pilot. Word overlap rejected 97.5% of correct rewordings. Sentence embeddings were
+even worse: an AUC of 0.34 for telling the same element from a different one, which is below chance. So we
+wanted a score based on what happens when someone uses the sentence.
 
 ---
 
-## Slide 7 · Executability: a model follows the sentence (~55 s)
-
-**On the slide:** the flight screen from slide 2, red circle on the element the user tapped; 1 the listener
-gets the screenshot and the sentence; 2 it taps one point without seeing the answer; 3 three checks (right
-action, same meaning, point inside the element the user tapped); Executability = share of test steps that
-pass all three checks.
+## Slide 7 · Executability (~90 s)
 
 **Say:**
-*The idea comes from referring expression generation: a description is good if a listener can find
-the object.* Our listener is UGround, a frozen grounding model that plays the user. It gets the screenshot
-and our sentence, never the answer, and taps one point.
+The idea comes from referring expression generation. There, a description is good if a listener can find
+the object it describes. Our listener is UGround, a grounding model that we keep frozen, and it plays the
+user. It gets the screenshot and our sentence, never the answer, and it taps one point.
 
-Take the flight example again. The listener reads "Click on the sort by option" and taps. The step counts
-as correct if three checks pass. The action must be right, a click and not a scroll. The sentence must not
-flip the meaning, for example enable instead of disable. And the point must land inside the element the
-user actually tapped. Executability is the share of test steps that pass all three.
+Let's go back to the flight example. The listener reads "Click on the sort by option" and taps. We count the
+step as correct only if three checks pass. One, the action is right: a click, not a scroll. Two, the sentence
+doesn't flip the meaning, like saying "enable" when it should say "disable". Three, the tap lands inside the
+element the user really touched.
 
-*The listener is a learned model, so we validated it first.*
-
-*(ý chính: một mô hình đóng vai người dùng đọc câu rồi bấm; bấm trúng phần tử người dùng đã bấm thì tính đúng.)*
+Executability is simply the percentage of test steps that pass all three. And it's strict: if a sentence
+sounds fluent but sends you to the wrong element, it gets nothing.
 
 ---
 
-## Slide 8 · The score separates good and bad sentences (~50 s)
+## Slide 8 · Validating executability (~90 s)
 
 **Say:**
-*The score separates good sentences from bad ones.* Human references score 83.8. "Tap the button",
-which names nothing, scores 14, and a real sentence taken from another screen scores 9. Style alone earns
-almost nothing; the listener needs the right content.
+Of course, the listener is a model too, and it can make mistakes. So before using the score, we tested it.
+Human references score 83.8; that's our ceiling. A sentence that names nothing, "Tap the button", gets 14.1.
+And a real, fluent sentence taken from a different screen gets only 8.6. So writing nicely isn't enough; the
+sentence has to point to the right element.
 
-Our conclusions also hold beyond this one listener. With UI-Venus, which was never trained on
-AndroidControl, the gain from fine-tuning keeps 99% of its size. Phi-4, from another model family, shows
-the gain as well. A stricter localisation rule gives the same ranking of all systems, and rewriting a
-reference with another verb or word order leaves the score unchanged.
-
-*Now the results.*
-
-*(ý chính: trần 83,8 vs sàn 14; đổi người nghe và đổi tiêu chí chặt vẫn giữ.)*
+We also checked that our results don't depend on this one listener. UI-Venus was never trained on
+AndroidControl, and with it, the gain of GUIStep-S over the backbone keeps 99% of its size. Phi-4 is from a
+different model family, and the gain is still there. A stricter rule for the tap location gives the same
+ranking. And if we reword a reference with a different verb or word order, the score moves by less than a
+tenth of a point.
 
 ---
 
-## Slide 9 · Main results (~45 s)
+## Slide 9 · Main results (~85 s)
 
 **Say:**
-*Our best model, GUIStep-P, gains thirteen points over its starting model.* On 4,463 test steps the
-untuned 3B model scores 53.6. A 7B model from the same family, prompted with the same input, reaches 57.7,
-and a pipeline that first selects the target and then describes it reaches 62.4. Every fine-tuned GUIStep
-model beats all three.
+Now the main results, on 4,463 test steps. The untuned 3B model, our starting point, gets 53.6. A 7B model
+from the same family, with exactly the same input, gets 57.7. A two-stage pipeline that first picks the
+target and then describes it gets 62.4. All our fine-tuned versions are above these three.
 
-With preference training on top of the declaration, GUIStep-P reaches the best score, 66.5. The
-confidence interval for its gain runs from 11.5 to 14.4.
-The intervals account for steps from the same app. A second training run of S lands within 0.6 points,
-far less than thirteen.
-
-*Where does this gain come from?*
-
-*(ý chính: +13 điểm, 3B tinh chỉnh vượt 7B prompting.)*
+Our best version, GUIStep-P, reaches 66.5. That's thirteen points above where we started, with a 95%
+confidence interval from 11.5 to 14.4. We compute it with a bootstrap clustered by app, so steps from the same
+app aren't treated as independent. We also trained S a second time with another seed, and it landed within
+0.6 points, which is tiny next to thirteen. And human references are at 83.8, so there's still room to
+improve.
 
 ---
 
-## Slide 10 · Most of the gain comes from learning the sentence (~55 s)
-
-**On the slide:** step chart backbone 53.6 → GUIStep-S 65.5 (+11.9) → GUIStep-P 66.5; two cards: over 90%
-of the +13.0 gain is already in GUIStep-S; the preference objective adds +0.52 over the matched control
-(p = 0.043).
+## Slide 10 · Ablation (~80 s)
 
 **Say:**
-*Most of it comes from learning the sentence.* GUIStep-S, trained on the sentence alone, already gets
-almost twelve of the thirteen points, more than ninety percent. Thanks to the matched control, we can also
-isolate what the preference objective adds on top: a significant +0.52 points.
+So where does this gain come from? This chart shows it. GUIStep-S, which only learns the sentence, already
+gets 11.9 of the 13 points. That's more than 90 percent. Thanks to the control, we can also see what
+preference training adds on its own: 0.52 points. It's small, but it's significant.
 
-So the human instruction already in the dataset is the strongest training signal, and future rewards
-should act on that sentence.
+The instruction a person already wrote in the dataset turns out to be the most useful training signal we
+have. Adding structure on top helped less than learning that sentence well. So in future work, we want to put
+the effort, and the rewards, on the sentence itself.
 
-*A natural question: does the model just copy sentences it has seen?*
-
-*(ý chính: phần lớn mức tăng đến từ học câu; nhánh kiểm soát cho biết đúng phần đóng góp của preference.
-Nếu bị hỏi D: khai báo đứng một mình làm giảm 1,9, P bù lại — câu B1/B2.)*
+*(ý chính: phần lớn mức tăng đến từ học câu. Bị hỏi D: khai báo một mình −1,9, P bù lại, câu B1/B2.)*
 
 ---
 
-## Slide 11 · The gain holds on sentences never seen in training (~35 s) — *optional*
+## Slide 11 · Seen vs unseen sentences (~60 s)
 
 **Say:**
-*About half of the test sentences also appear in training, because app instructions repeat a lot.*
-On those, the gain over the untuned model is 15 points. On sentences never seen in training, the gain is
-still 8.4 points, and copying a training sentence word for word cannot explain that.
-
-*To conclude.*
-
-*(ý chính: câu chưa thấy vẫn +8,4 ⇒ không phải học thuộc.)*
+You might ask: is the model just copying sentences it saw in training? App instructions repeat a lot, so
+about half of the test references also appear in the training data. On those, the gain over the starting
+model is 15 points. But on sentences that never appear in training, the gain is still 8.4 points. Copying a
+training sentence word for word can't get you that, so the gain isn't just memorisation.
 
 ---
 
-## Slide 12 · Conclusion (~40 s)
-
-**On the slide:** three rows: 0 new labels; 83.8 vs 14.1 (executability separates human references from a
-generic sentence and holds under other listeners and a stricter rule); +13.0 (over 90% of it from learning
-the sentence). Next: a second dataset, a human study, rewards that act on the sentence.
+## Slide 12 · Text metrics (~55 s)
 
 **Say:**
-To sum up. The records already in GUI datasets are enough to train a compact 3B model that writes
-next-step instructions for people. Executability scores these sentences by whether they can be followed,
-and it holds with other listeners and a stricter rule. GUIStep gains 13 points over its backbone and beats
-a prompted 7B model, and most of the gain comes from learning the sentence itself.
-
-Next, we plan to add a second dataset, a human study, and rewards that act directly on the sentence.
-
-Thank you. I'm happy to take questions.
+We also report the usual text metrics, since everyone knows them. They go up a lot as well. From the
+starting model to GUIStep-S, BLEU-4 goes from 15.3 to 51.6, CIDEr-D from 88 to 416, and SPICE from 18.5 to
+44.4. CIDEr-D is above 100 here because each step has only one reference, so please compare it only inside
+this table. These numbers agree with executability, but they can't tell us whether a single sentence actually
+works. That's why executability is our main score.
 
 ---
 
-## Slide 13 · Thank you
+## Slide 13 · Error analysis (~60 s)
 
-**On the slide:** "Thank you · Questions?" · 24C15039@student.hcmus.edu.vn
+**Say:**
+Where does our best model still go wrong? GUIStep-P fails on 1,493 test steps. Only 50 of these have the
+wrong action, and 5 fail the polarity check. The other 96.3% fail because the tap lands outside the target.
+Here are two typical examples. The model writes "select minutes 00" where the reference says "click on the OK
+option". And it writes "Click on the Air India flight option" where it should be "Click on the Sort filter".
+
+We haven't checked these failures by hand yet, so the problem could be in the sentence, in the listener, or
+in the element box we get from the tree. What we can say is that the action is almost always right, and
+pointing to the right element is still the open problem.
+
+---
+
+## Slide 14 · Conclusion (~70 s)
+
+**Say:**
+Let me wrap up. First, the data that GUI datasets already record is enough to train a small 3B model that
+writes next-step instructions for people, with no new labels. Second, executability scores these sentences by
+whether they can be followed. Human references get 83.8, a generic sentence gets 14.1, and this holds with
+other listeners and a stricter rule. Third, GUIStep is thirteen points above its starting model and beats a
+prompted 7B, and most of that comes from learning the sentence.
+
+There are limits. We used one dataset, one backbone, only touch steps, and we haven't done a human study yet.
+Those are our next steps: a second dataset, a human study, and rewards that work directly on the sentence.
+
+Thank you very much. I'm happy to take your questions.
+
+---
+
+## Slide 15 · Thank you
+
+**On the slide:** "Thank you · Questions" · 24C15039@student.hcmus.edu.vn
 
 ---
 ---
