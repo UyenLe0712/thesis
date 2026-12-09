@@ -28,9 +28,9 @@ xuất lại khi có điểm khác cụ thể. Xong hoặc dừng một hướng
 | `report/` | ghi chú và báo cáo đánh số; `report/papers/` = ghi chú tài liệu tham khảo |
 | `runs/` | kết quả chấm (`runs/README.md` ghi chỗ đặt từng phép đo) |
 | `_scripts/` | mã theo action đánh số (296, 299, 304, 308, 314…) |
-| `paper/` | `fair2026/` · `vcl2026/` · `soict2026/guistep/` (bài SOICT thật sự nộp) |
+| `paper/` | `fair2026/` · `vcl2026/` · `soict2026/guistep/` (SOICT: chỉ còn bản camera-ready + mail; nháp ở `soict2026/_archive/`) |
 | `thesis/` | luận văn LaTeX; sửa ở `thesis/chapters/`, `main.tex` chỉ `\input` |
-| `slides/` | deck thuyết trình luận văn · trình thầy · VCL · SOICT · FAIR + kịch bản `.md`; mã dựng ở `slides/build/` |
+| `slides/` | deck thuyết trình luận văn · trình thầy · FAIR · thuật toán RL + kịch bản `.md`; mã dựng ở `slides/build/` |
 | `_bundles/` | gói mang lên Colab/Kaggle (`make_bundle.py`, `_bundles/luoi/make_nb.py`…) |
 
 `harness/` và `report/` **giữ nguyên tên** (hàng trăm tham chiếu + layout gói zip runbook phụ thuộc).
@@ -261,14 +261,13 @@ khỏi luận văn** (user 5/9, 14/9) nhưng hồ sơ giữ để tra. ⚠️ SH
 - `bang_nhieu_thuoc.tex` tự sinh bởi `harness/sinh_bang_nhieu_thuoc.py` (đừng sửa tay).
 - Sửa luận văn xong thì **dựng lại `thesis/main.pdf`** và cắt lại `chuong_pdf`. Chỉ sửa đúng tài liệu được giao
   (đang làm bài báo thì không tự sửa `thesis/`).
-- Bài báo (ch8 luận văn liệt kê VCL + SOICT): **VCL2026** được chấp nhận, hội thảo HUFLIT **27/11/2026** ·
-  **SOICT 2026** GUIStep (EasyChair #5577), oral, camera-ready đã nộp, poster A0 + chủ toạ phiên hạn 23/11 ·
+- Bài báo (ch8 luận văn liệt kê VCL + SOICT): **VCL2026** được chấp nhận, đã nộp bản final, **không trình bày** (danh sách trình bày không có bài) ·
+  **SOICT 2026** GUIStep (EasyChair #5577), oral, **đã trình bày 4–5/12/2026, xong** ·
   **FAIR'2026** (EDAS #276) có deck `FAIR2026_SLIDE.pptx`. Chi tiết ở README từng bài và memory.
 - Deck trong `slides/` (mỗi deck có `KICH_BAN_*.md` đi kèm, sinh từ `slides/build/`): thuyết trình
-  `LUAN_VAN_SLIDE_THUYET_TRINH.pptx` · trình thầy `LUAN_VAN_SLIDE_TRINH_THAY_15_11.pptx` · VCL
-  `VCL2026_SLIDE_15_11.pptx` · SOICT · FAIR. Deck cũ (bảo vệ 9/9, trình thầy 7/10, VCL 30/8, xin bảo vệ 22/10,
-  Beamer) xoá 22/11, còn trong lịch sử git. Deck SOICT: script đọc lời nói từ `KICH_BAN_SOICT_15_11.md` (sửa
-  kịch bản đó là đúng chỗ). Xem ảnh slide: PowerPoint qua COM từ `powershell.exe` (máy không có LibreOffice). Kịch bản sinh tự động thì sửa lời trong script rồi dựng lại, đừng sửa tay. Slide không xưng
+  `LUAN_VAN_SLIDE_THUYET_TRINH.pptx` · trình thầy `LUAN_VAN_SLIDE_TRINH_THAY_15_11.pptx` · FAIR. Deck cũ (bảo vệ 9/9, trình thầy 7/10, VCL 30/8, xin bảo vệ 22/10,
+  Beamer) xoá 22/11, còn trong lịch sử git. Deck SOICT và VCL + kịch bản + script dựng dời vào
+  `slides/_archive/{soict,vcl}_12_2026/` và `slides/build/_archive/` (9/12, hội nghị xong). Xem ảnh slide: PowerPoint qua COM từ `powershell.exe` (máy không có LibreOffice). Kịch bản sinh tự động thì sửa lời trong script rồi dựng lại, đừng sửa tay. Slide không xưng
   "em / thầy cô / hội đồng"; notes là gạch ý ngắn.
 
 ### ⛔ Lệnh dựng LaTeX
@@ -386,7 +385,7 @@ cho từng pha, tách pha CPU/IO ra khỏi phiên GPU đắt (VIS-SFT từng mã
 Máy WSL2 **không GPU**. Python: `~/.venvs/thesis/bin/python`; chạy Python nhớ `PYTHONIOENCODING=utf-8`.
 Train trên Colab/Kaggle, chấm trên Kaggle T4.
 `.claude/` nằm trong `.gitignore` ⇒ skill **không có lịch sử git**, sửa lớn phải tự sao lưu. `CLAUDE.md` thắng mọi
-skill khi mâu thuẫn (skill `soict-paper`, `vcl-fair-paper` mô tả giai đoạn cũ).
+skill khi mâu thuẫn (skill `vcl-fair-paper` mô tả giai đoạn cũ; `soict-paper` đã dời sang `.claude/_archive_skills/` 9/12).
 
 ## ❓ CÒN TREO
 
