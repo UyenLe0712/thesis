@@ -1433,3 +1433,270 @@ Phép so ghép cặp (Δ [KTC 95%], * = KTC loại 0):
 
 Đọc: CISPO ở mức của nhóm Dr.GRPO/DAPO/REINFORCE++ (ngang ck500 phần lớn cột, thua CIDEr-D); SAPO là lượt yếu nhất của trục thuật toán cả về exec lẫn văn bản, cùng nhóm với GRPO μ=2 và GSPO.
 - Chấm bước không chạm: chưa làm.
+
+## 36. R1: phân rã mức tăng exec của SA-SPICE-v3 ck400 (9/12/2026, 0 GPU)
+
+Mã `harness/r1_sa_phan_ra.py` (bọc nguyên `giai_thich_7_11.py`, chỉ thêm nhánh SA ck400 và SPICE-MATCH ck400). Chạy máy nhà 13 phút. Tự kiểm đạt cả hai: ck500 − S1 +28 loại / +41 phần tử; ck500 − SFT tiếp +0,49 [−0,09; +1,07]. Tệp `runs/sa_spice_v3/r1/r1_phan_ra.json`. Định nghĩa như §14.5 và §19: "phần loại" = bước cứu được mà nhánh so sánh sai loại thao tác trừ bước bị phá mà nhánh mới sai loại; phần còn lại là đổi phần tử. KTC95 bootstrap cụm app, B = 10.000. Hậu kiểm, một hạt giống.
+
+**Phân rã ghép cặp (điểm %, 4.463 bước chạm):**
+
+| cặp | exec | phần sửa loại | phần đổi phần tử | action_ok | exec trên bước cả hai đúng loại |
+|---|---|---|---|---|---|
+| SA − SFT tiếp | **+1,05 [+0,47; +1,66]** p=7e−4 | −0,02 [−0,22; +0,17] | **+1,08 [+0,52; +1,65]** | −0,25 [−0,57; +0,07] | +1,13 [+0,53; +1,72] |
+| SPICE-MATCH − SFT tiếp | +0,72 [+0,25; +1,20] p=0,005 | +0,00 [−0,18; +0,17] | +0,72 [+0,27; +1,17] | −0,09 | +0,75 [+0,29; +1,22] |
+| SA − ck500 | +0,56 [−0,04; +1,19] p=0,069 | +0,04 | +0,52 [−0,05; +1,12] | −0,07 | +0,54 [−0,07; +1,15] |
+| SPICE-MATCH − ck500 | +0,22 [−0,34; +0,81] | +0,07 | +0,16 | +0,09 | +0,16 |
+| SA − SPICE-MATCH | +0,34 [−0,07; +0,76] p=0,15 | +0,00 | +0,34 [−0,07; +0,73] | −0,16 | +0,35 |
+| SA − S1/101 | +2,11 [+1,35; +2,89] | +0,65 [+0,35; +0,97] | +1,46 [+0,76; +2,17] | +1,55 [+1,14; +1,98] | +1,55 [+0,81; +2,31] |
+| (§19) ck500 − SFT tiếp | +0,49 [−0,09; +1,07] | −0,09 [−0,27; +0,09] | +0,58 [+0,04; +1,14] | | |
+
+**Bước ròng so S1/101 (cứu − phá):**
+
+| nhánh | ròng | sửa loại | đổi phần tử |
+|---|---|---|---|
+| SFT tiếp | +47 | +33 | +14 |
+| ck500 | +69 | +28 | +41 |
+| SPICE-MATCH ck400 | +79 | +31 | +48 |
+| SA ck400 | +94 | +29 | +65 |
+
+Đọc:
+- Phần sửa loại thao tác gần như bằng nhau ở mọi nhánh (+28 đến +33 bước so S1) và bằng 0 giữa các nhánh (mọi KTC phần loại phủ 0). [suy] Phần này đến từ việc train thêm trên câu chuẩn, không riêng của RL hay của thưởng nào; khớp §19.
+- Toàn bộ mức hơn SFT tiếp của SA (+1,05) nằm ở **đổi phần tử** (+1,08, KTC loại 0); SPICE-MATCH cũng vậy (+0,72). Thứ tự phần đổi phần tử so S1: SFT tiếp +14 < ck500 +41 < SPICE-MATCH +48 < SA +65.
+- SA và SPICE-MATCH xuất phát từ SFT-cont. **SFT-cont chính là SFT tiếp** (`sft_final`, md5 `113e2a3e…` trùng adapter kernel `luoi-test-u-3`, report/333 §1; train tiếp từ S1 trên 1.000 câu nhắc của ck500) ⇒ "SA − SFT tiếp" là phép so với **đúng điểm xuất phát**, phần +1,08 đổi phần tử là do giai đoạn RL (thưởng SA + GRPO), không gộp phần SFT-cont. Vẫn một hạt giống; chưa tách được thưởng với thuật toán (SA − SPICE-MATCH phủ 0). *(Sửa 10/12: bản 9/12 viết nhầm "SFT-cont train thêm trên TRAIN-v3, không có số test bước chạm để tách".)*
+- ⚠️ "Đổi đúng phần tử +41" của ck500 không tái lập ở lượt A/A (§21) ⇒ phần đổi phần tử ở một hạt giống phải đọc thận trọng ở mọi nhánh.
+- SA − SPICE-MATCH: mọi cột phủ 0 ⇒ thành phần chrF + A trong thưởng SA không mua được gì có ý nghĩa ở bước chạm (khớp §29, report/333 §15–16).
+
+**Mô tả câu (bước chạm):** số từ TB SA 8,42 · SPICE-MATCH 8,18 · SFT tiếp 8,02 · ck500 8,00 · S1 7,86; distinct-2 SA 0,160 ≈ S1 0,161 < ck500 0,171. Câu bắt đầu bằng "go": S1 103 · SFT tiếp 83 · ck500 122 · **SA 18** [đo]; "click": SA 3.811 vs S1 3.543. [suy] SA chuyển các câu "Go to …" thành "Click …"; chưa đo quan hệ với back không chạm 71,1 → 58,5.
+
+Chưa làm: phần hình thức câu bằng spaCy (như §14.7) cho SA/SPICE-MATCH; máy nhà không có spaCy. Xong 11/12: §36a.
+
+### 36a. Hình thức câu của SA, SPICE-MATCH và lưới RL (spaCy, kernel CPU `trangphngngc/hinh-thuc-10-12-cpu`, 10/12/2026)
+
+Cách đo như §14.7: `harness/hinh_thuc_cau.py`, spaCy 3.8.16 với `en_core_web_sm` 3.8.0, 4.463 bước chạm, Δ so với S1/101, bootstrap theo app (B = 1.000). Đây là chỉ báo từ bộ phân tích cú pháp, chưa kiểm định, không thay được chấm tay. Kernel tự kiểm 7 nhánh đã có trong `runs/hinh_thuc_cau/ket_qua.json` (câu chuẩn, S1/101, ck500, ck500/202, xao101, A2_500, ACE): ra đúng từng ô (log `✅ tái lập số cũ 7 nhánh cũ`). Tệp ở `runs/hinh_thuc_cau/k_10_12/hinh_thuc_10_12.json`; bundle `_bundles/hinh_thuc_10_12/`. Bốn lượt lưới 2/11 (ROUGE-L, SCST, METEOR, CIDEr-D) đo lại khớp §14.7 ở giá trị điểm; KTC lệch tối đa 0,01 vì thứ tự lấy mẫu bootstrap đổi theo danh sách nhánh.
+
+Giá trị (%; số từ là trung bình):
+
+| nhánh | số từ | lặp 2 từ | lặp 3 từ | quá ngắn (≤ 2 từ) | gốc câu không phải động từ |
+|---|---|---|---|---|---|
+| câu chuẩn | 7,85 | 6,27 | 0,34 | 0,27 | 7,46 |
+| S1/101 | 7,86 | 3,56 | 0,13 | 0,78 | 6,05 |
+| ck500 | 8,00 | 3,32 | 0,25 | 0,56 | 5,58 |
+| SFT tiếp | 8,02 | 3,65 | 0,18 | 0,61 | 5,62 |
+| A/A | 7,80 | 3,61 | 0,27 | 0,76 | 5,96 |
+| **SA-SPICE-v3 ck400** | 8,42 | 3,29 | 0,27 | 0,34 | 5,00 |
+| **SPICE-MATCH ck400** | 8,18 | 4,03 | 0,25 | 0,31 | 5,45 |
+| GRPO + chrF | 8,53 | 3,18 | 0,22 | 0,40 | 4,66 |
+| GRPO + METEOR | 8,45 | 3,38 | 0,25 | 0,38 | 5,04 |
+| GRPO lô 128 | 7,93 | 3,36 | 0,13 | 0,67 | 5,78 |
+
+Δ so với S1/101 [KTC 95%], * = KTC loại 0:
+
+| nhánh | số từ | lặp 2 từ | lặp 3 từ | quá ngắn | gốc không phải động từ |
+|---|---|---|---|---|---|
+| ck500 | +0,14* | −0,25 | +0,11 [0,00; +0,25] | −0,22* | −0,47* |
+| SFT tiếp | +0,16* | +0,09 | +0,04 | −0,18 | −0,43 [−0,78; −0,09]* |
+| A/A | −0,06* | +0,04 | +0,13 [0,00; +0,29] | −0,02 | −0,09 |
+| **SA-SPICE-v3 ck400** | **+0,56 [+0,49; +0,63]*** | −0,27 [−0,64; +0,09] | +0,13 [+0,02; +0,27]* | **−0,45 [−0,67; −0,26]*** | **−1,05 [−1,45; −0,68]*** |
+| **SPICE-MATCH ck400** | +0,32 [+0,27; +0,38]* | **+0,47 [+0,11; +0,82]*** | +0,11 [0,00; +0,26] | −0,47 [−0,67; −0,27]* | −0,60 [−1,07; −0,18]* |
+| GRPO + chrF | +0,67* | −0,38 | +0,09 | −0,38* | −1,39 [−1,82; −1,01]* |
+| GRPO + BERTScore | +0,07* | −0,65* | +0,09 | −0,25* | −1,25 [−1,66; −0,87]* |
+| GRPO + SPIDEr | +0,16* | −0,92 [−1,32; −0,51]* | +0,07 | −0,16 | −0,60* |
+| GRPO + BLEU-4 | +0,15* | −0,60* | +0,11 | −0,25* | −0,65* |
+| Dr.GRPO | +0,14* | +0,25 | +0,11 | −0,25* | +0,02 |
+| DPO trực tuyến | +0,12* | −0,09 | +0,09 | +0,02 | −0,36 [−0,67; 0,00] |
+| DAPO | +0,07 | −0,45* | +0,11 | −0,11 | −0,04 |
+| GRPO μ=2 · GSPO | +0,19* · +0,19* | −0,36 · −0,16 | +0,07 · +0,04 | −0,07 · −0,07 | −0,11 · −0,45* |
+| REINFORCE++ lô 64 | +0,19* | 0,00 | +0,09 | −0,22* | −0,22 |
+| CISPO · SAPO | −0,04 · +0,16* | −0,56* · −0,16 | +0,11 · +0,11 | −0,16 · −0,16 | −0,27 · −0,18 |
+| GRPO lô 128 · REINFORCE++ lô 128 | +0,07* · +0,12* | −0,20 · −0,13 | 0,00 · 0,00 | −0,11 · −0,13 | −0,27* · −0,13 |
+| REINFORCE · RLOO | +0,01 · +0,01 | 0,00 · −0,13 | +0,09 · +0,09 | −0,13 · −0,07 | +0,09 · +0,18 |
+| PPO λ=1 · λ=0,95 | +0,40* · +0,38* | −0,20 · −0,49* | +0,09 · +0,09 | −0,20 · −0,27* | −0,63* · +0,22 |
+
+Số đầy đủ (cả kết thúc treo, câu > 20 từ, câu không động từ, nhiều gốc) ở tệp json.
+
+Đọc khi viết luận văn:
+- **SA không làm câu hỏng theo kiểu Liu 2017 nêu với thưởng SPICE** (lặp cụm, câu cụt). Lặp 2 từ không tăng (−0,27, phủ 0); lặp 3 từ tăng +0,13 điểm phần trăm (0,27% câu, vẫn dưới câu chuẩn 0,34%); câu quá ngắn giảm một nửa (0,78% → 0,34%).
+- **SA viết câu dài hơn và có gốc là động từ nhiều hơn**: +0,56 từ (lớn thứ ba sau chrF +0,67 và METEOR +0,59), câu có gốc không phải động từ giảm −1,05 điểm phần trăm. Câu mệnh lệnh của AndroidControl mở bằng động từ ("click on …"), nên đây là dấu hiệu câu đúng khuôn hơn. Khớp với R1 ở §36 (SA − SFT tiếp: phần đổi đúng phần tử +1,08). [suy] Câu dài hơn có thể là do thêm mô tả phần tử, nhưng chưa đo: muốn khẳng định phải đếm từ theo loại (danh từ, giới từ chỉ vị trí).
+- SPICE-MATCH là lượt duy nhất **tăng lặp 2 từ có ý nghĩa** (+0,47*; 4,03% vẫn dưới câu chuẩn 6,27%). Thành phần chrF trong thưởng SA đi cùng mức lặp thấp hơn (SA − MATCH −0,74 điểm phần trăm, không có KTC trực tiếp).
+- Các thưởng chrF, BERTScore, METEOR, ROUGE-L, BLEU-4 kéo câu theo hướng giống SA (gốc động từ nhiều hơn, ít câu ngắn); họ thuật toán với thưởng SPICE (REINFORCE, RLOO, Dr.GRPO, CISPO, lô 128) gần như không đổi hình thức câu so với S1. Hình thức câu đi theo **thưởng** nhiều hơn theo **thuật toán**.
+- Không lượt nào vượt câu chuẩn về lặp 2 từ hay lặp 3 từ.
+
+## 37. Bước không chạm của 12 nhánh lưới RL đợt B5 + SFT tiếp đo lại (9–10/12/2026)
+
+Sinh câu: `trangphngngc/luoi-nt-b5-t-a` (7 nhánh, điểm lưu 500) và `-t-b` (5 nhánh, điểm lưu 1000; REINFORCE++ lô 64 ck125), 2.495 bước không chạm, cùng adapter đã chấm test bước chạm (md5 trùng). KTC: kernel CPU `trangphngngc/nontap-b5-9-12-cpu` chạy `harness/doc_nontap_b5_9_12.py`, B = 10.000 bootstrap cụm app (827 cụm); tự kiểm tái lập ck500 − S1 của `nontap_ck500_doc.json`. Thước: đúng loại thao tác (`canon_action`, `strict_back=True`, câu rỗng tính sai). Tệp `runs/luoi/9_12/nontap-b5-9-12-cpu/nontap_b5_doc.json`. Kiểm hoà sinh câu 16/20 trùng S1 cũ ở cả ba kernel (phải khai: sinh lại không tất định tuyệt đối trên image Kaggle mới). Một hạt giống.
+
+**Điểm (đúng loại thao tác, %):**
+
+| nhánh | toàn bộ (n=2.495) | scroll (755) | wait (505) | input_text (494) | open_app (469) | back (270) |
+|---|---|---|---|---|---|---|
+| S1/101 | 85,97 | 83,97 | 90,69 | 81,58 | 96,16 | 72,96 |
+| ck500 | 84,29 | 77,75 | 95,25 | 79,55 | 97,87 | 67,04 |
+| SFT tiếp (đo lại 9/12) | 84,49 | 76,56 | 95,64 | 80,36 | 97,44 | 70,74 |
+| Dr.GRPO | 84,49 | 77,22 | 95,64 | 79,15 | 97,44 | 71,11 |
+| DPO trực tuyến | 85,45 | 79,47 | 94,06 | 80,16 | 96,59 | 76,30 |
+| DAPO | 83,85 | 75,89 | 96,04 | 79,15 | 97,65 | 67,78 |
+| GRPO μ=2 | 84,85 | 82,91 | 93,27 | 76,11 | 96,16 | 70,74 |
+| GSPO | 85,57 | 81,85 | 93,47 | 79,96 | 96,80 | 71,85 |
+| REINFORCE++ lô 64 | 84,45 | 77,35 | 95,25 | 80,16 | 97,65 | 68,89 |
+| CISPO | 84,29 | 76,16 | 94,26 | 82,19 | 97,23 | 69,63 |
+| SAPO | 84,17 | 75,89 | 95,05 | 81,38 | 97,65 | 68,52 |
+| GRPO + chrF | 83,01 | 74,83 | 95,45 | 76,92 | 97,23 | 68,89 |
+| GRPO + BLEU-4 | 83,05 | 74,97 | 95,25 | 77,94 | 97,65 | 66,67 |
+| GRPO + SPIDEr | 83,97 | 78,94 | 94,65 | 76,92 | 97,01 | 68,15 |
+| GRPO + BERTScore | 83,41 | 75,23 | 95,45 | 76,72 | 97,23 | 71,85 |
+
+**Phép so ghép cặp (Δ [KTC95], điểm %):**
+
+| nhánh | − S1 toàn bộ | − S1 scroll | − S1 back | − ck500 toàn bộ | − ck500 scroll | − ck500 back |
+|---|---|---|---|---|---|---|
+| ck500 | −1,68 [−2,76; −0,62] | −6,23 [−8,30; −4,31] | −5,93 [−9,42; −2,58] | | | |
+| SFT tiếp (đo lại) | −1,48 [−2,45; −0,55] | −7,42 [−9,59; −5,43] | −2,22 [−4,95; +0,38] | +0,20 [−0,52; +0,92] | −1,19 [−2,62; +0,12] | +3,70 [+1,08; +6,69] |
+| Dr.GRPO | −1,48 [−2,50; −0,47] | −6,75 [−8,78; −4,88] | −1,85 [−4,74; +1,01] | +0,20 [−0,41; +0,80] | −0,53 [−1,87; +0,74] | +4,07 [+1,82; +6,71] |
+| DPO trực tuyến | −0,52 [−1,39; +0,37] | −4,50 [−6,17; −2,99] | +3,33 [+0,00; +6,64] | **+1,16 [+0,38; +1,96]** | +1,72 [+0,44; +3,01] | +9,26 [+5,66; +13,28] |
+| DAPO | −2,12 [−3,26; −0,99] | −8,08 [−10,35; −5,96] | −5,19 [−8,73; −1,84] | −0,44 [−1,00; +0,11] | −1,85 [−3,13; −0,70] | +0,74 [−1,32; +2,78] |
+| GRPO μ=2 | −1,12 [−2,10; −0,13] | −1,06 [−2,28; +0,14] | −2,22 [−5,06; +0,74] | +0,56 [−0,31; +1,42] | +5,17 [+3,52; +6,99] | +3,70 [+0,37; +7,12] |
+| GSPO | −0,40 [−1,29; +0,46] | −2,12 [−3,36; −0,98] | −1,11 [−4,15; +1,87] | **+1,28 [+0,55; +2,02]** | +4,11 [+2,43; +5,87] | +4,81 [+2,28; +7,58] |
+| REINFORCE++ lô 64 | −1,52 [−2,43; −0,62] | −6,62 [−8,65; −4,79] | −4,07 [−7,34; −1,08] | +0,16 [−0,50; +0,82] | −0,40 [−1,64; +0,76] | +1,85 [+0,36; +3,91] |
+| CISPO | −1,68 [−2,70; −0,65] | −7,81 [−10,04; −5,75] | −3,33 [−6,67; +0,00] | +0,00 [−0,76; +0,76] | −1,59 [−2,81; −0,42] | +2,59 [+0,35; +5,06] |
+| SAPO | −1,80 [−2,83; −0,77] | −8,08 [−10,29; −6,00] | −4,44 [−7,66; −1,42] | −0,12 [−0,76; +0,50] | −1,85 [−3,24; −0,53] | +1,48 [−0,40; +3,56] |
+| GRPO + chrF | −2,97 [−4,20; −1,78] | −9,14 [−11,67; −6,81] | −4,07 [−7,52; −0,72] | **−1,28 [−2,08; −0,54]** | −2,91 [−4,68; −1,42] | +1,85 [−0,79; +4,68] |
+| GRPO + BLEU-4 | −2,93 [−4,12; −1,74] | −9,01 [−11,37; −6,82] | −6,30 [−10,00; −2,71] | **−1,24 [−1,94; −0,55]** | −2,78 [−4,15; −1,56] | −0,37 [−3,02; +2,26] |
+| GRPO + SPIDEr | −2,00 [−3,07; −0,95] | −5,03 [−6,99; −3,28] | −4,81 [−8,07; −1,53] | −0,32 [−0,99; +0,34] | +1,19 [+0,00; +2,47] | +1,11 [−1,09; +3,33] |
+| GRPO + BERTScore | −2,57 [−3,74; −1,44] | −8,74 [−11,20; −6,45] | −1,11 [−3,91; +1,60] | **−0,88 [−1,65; −0,13]** | −2,52 [−4,09; −1,13] | +4,81 [+2,07; +7,77] |
+
+Đọc:
+- Mọi nhánh sau S1 đều kém S1 ở bước không chạm, kể cả **SFT tiếp** (−1,48, scroll −7,42) ⇒ [suy] hại ở scroll chủ yếu đến từ việc train thêm trên 1.000 câu nhắc (630/1.000 câu nhắc là click, report/333 §1), không riêng của RL hay của SPICE. SFT tiếp − ck500 toàn bộ +0,20 (phủ 0), scroll −1,19 (phủ 0).
+- Chỉ DPO trực tuyến (−0,52) và GSPO (−0,40) không kém S1 có ý nghĩa ở toàn bộ; [suy] đây cũng là hai nhánh ở bước chạm không hơn S1 có ý nghĩa (exec bước chạm 59,44 và 59,49, − S1 không ý nghĩa). GRPO μ=2 giữ scroll (−1,06, phủ 0).
+- Trục thưởng: chrF, BLEU-4, BERTScore kém ck500 có ý nghĩa ở toàn bộ (−0,88 đến −1,28) và ở scroll ⇒ SPICE là thưởng ít hại bước không chạm nhất trong nhóm thưởng n-gram/nhúng; chrF (KL max 0,923) hại nhất (−2,97 so S1).
+- Back: ck500 thấp nhất nhóm (67,04); hầu hết nhánh B5 hơn ck500 ở back.
+- ⚠️ SFT tiếp (`sft_final`, md5 `113e2a3e…`) đã có số bước không chạm trước đây ở bảng 334 §5 dưới tên "SFT-cont (= SFT tiếp)": 84,61 / scroll 76,82 / back 71,11 (kernel sa3-test-ck400). Đo lại 9/12 ra 84,49 / 76,56 / 70,74: cùng adapter, lệch 0,12–0,37 do sinh lại không tất định (kiểm hoà 16/20). Bảng 334 giữ số cũ; KTC ở trên tính từ lượt đo lại.
+- SFT-cont và SFT tiếp là **cùng một adapter** (report/333 §1, md5 trùng) ⇒ exec 60,16 của SFT tiếp chính là số bước chạm của SFT-cont; §36 đã sửa theo (10/12).
+
+**Lô 128 (GRPO lô 128, REINFORCE++ lô 128):** train xong 62/62 bước (kernel `uyenle0712/luoi-b5l-u-2`, nối tiếp từ ck36, `[nạp default] |lora_B| 0 → 2,79 / 2,86`). Thưởng train 0,467 → 0,572 (GRPO) / 0,585 (REINFORCE++); KL max 0,0029 / 0,0048; 1.132 / 1.067 s/bước; đỉnh VRAM 12,99 GiB. **Chưa có số test, chưa chấm DEV.** Output `runs/luoi/9_12/luoi-b5l-u-2/` (điểm lưu gitignore).
+
+## 38. GRPO lô 128 · REINFORCE++ lô 128 + SPICE từ S1 (đợt B5, test 10/12/2026): cả hai thua ck500, ngang A/A
+
+Hai lượt kiểm tra ảnh hưởng của cỡ lô: lô sinh 128 câu (16 câu nhắc × 8 mẫu), 62 update đi qua 992/1.000 câu nhắc của ck500, các thiết lập khác như A/A (S1 hạt 101, thưởng SPICE, KL β 0,04, lr 1e-5). REINFORCE++ lô 128 chuẩn hoá lợi thế trên cả lô 128 thay vì trong nhóm 8. Train ở §37 (mục Lô 128).
+
+Test chạy trên Kaggle T4 (`uyenle0712/luoi-test-u-9`, điểm lưu 62, dataset `uyenle0712/b5l-ck62`, md5 GRPO `70a97900…`, REINFORCE++ `3c059c51…`). Đủ 4.463 bước chạm, mỗi lượt 1 câu trống. Kiểm bộ chấm 10/10 (trùng toạ độ và kết quả với `runs/luoi/12_11/test_t_ppo/kiem_cham_raw.jsonl`), kiểm hoà 16/20. Tệp ở `runs/luoi/10_12/luoi-test-u-9/`. Phép so ở `runs/luoi/10_12/so_ghep_cap_lo_128.json` (`harness/doc_lo128_10_12.py`, bootstrap cụm app, B = 10.000; tự kiểm tái lập ck500 − S1 +1,55 [+0,80; +2,33]).
+
+| nhánh | exec | D.3 | AitW đầy đủ |
+|---|---|---|---|
+| ck500 | 60,65 | 67,02 | 76,25 |
+| REINFORCE++ lô 64 (§34) | 59,89 | 66,30 | 75,49 |
+| **GRPO lô 128** | **59,83** | 66,23 | 75,29 |
+| A/A | 59,74 | 66,41 | 75,71 |
+| **REINFORCE++ lô 128** | **59,69** | 66,23 | 75,15 |
+| S1/101 | 59,11 | 65,49 | 74,37 |
+
+Phép so ghép cặp exec (Δ [KTC 95%], p):
+- **GRPO lô 128 − ck500 −0,83 [−1,45; −0,21] p=0,007: thua.** − S1 **+0,72 [+0,23; +1,21]** p=0,004. Ngang A/A (+0,09), SFT tiếp (−0,34), Dr.GRPO, DAPO, GRPO μ=2, GSPO, REINFORCE++ lô 64 (−0,07), CISPO (−0,38). Hơn SAPO +1,03 [+0,30; +1,77].
+- **REINFORCE++ lô 128 − ck500 −0,96 [−1,58; −0,35] p=0,002: thua.** − S1 **+0,58 [+0,09; +1,08]** p=0,02. Thua SFT tiếp −0,47 [−0,87; −0,07] p=0,03. Ngang A/A (−0,04), REINFORCE++ lô 64 (−0,20), CISPO, Dr.GRPO, DAPO. Hơn SAPO +0,90 [+0,19; +1,61].
+- GRPO lô 128 − REINFORCE++ lô 128 +0,13 [−0,07; +0,35]: hai lượt gần như cùng một mô hình (4.266/4.463 câu trùng nhau).
+- Hai lượt đổi ít câu so với S1: 3.772 và 3.734/4.463 câu trùng S1, gần SFT tiếp (3.737), trong khi A/A trùng 2.895, ck500 2.795, REINFORCE++ lô 64 3.287. Khớp với log train: KL max chỉ 0,0029 và 0,0048 (Dr.GRPO 0,095, DAPO 0,419).
+
+**Đọc khi viết luận văn:**
+- Tăng lô từ 8 lên 128 câu mỗi update, giữ nguyên số câu nhắc, không giúp: cả hai vẫn thua ck500 có ý nghĩa và ngang A/A. Với cùng 1.000 câu nhắc, lô 128 chỉ có 62 update nên mô hình rời S1 rất ít (KL max < 0,005). [suy] Muốn so công bằng về cỡ lô thì phải tăng lr hoặc số vòng qua dữ liệu; chưa chạy.
+- REINFORCE++ lô 128 thua cả SFT tiếp có ý nghĩa; GRPO lô 128 không thua. Một hạt, chênh giữa hai lượt (+0,13) không có ý nghĩa ⇒ không viết "GRPO hơn REINFORCE++ ở lô lớn".
+- Độ đo văn bản: §38a (xong 10/12 22:00). Bước không chạm: kernel GPU `trangphngngc/luoi-nt-b5l-t` (đẩy 10/12 20:57). Có số thì nối vào mục con dưới.
+
+### 38a. Độ đo văn bản GRPO lô 128 · REINFORCE++ lô 128 (kernel CPU `trangphngngc/chu-lo128-10-12-cpu`, 10/12)
+
+Bộ chấm COCO + chrF + BERTScore như §30–35a, 4.463 bước chạm, bootstrap cụm app B = 2.000, METEOR không có KTC. Mỗi lượt 1 câu trống (tính 0). Kernel tự kiểm số đã lưu (log: `✅ AndroidControl: 15 nhánh tái lập số đã lưu`). Tệp ở `runs/luoi/10_12/chu-lo128-10-12-cpu/` (`chu_lo128_10_12.json`, `chu.log`).
+
+| nhánh | BLEU-4 | METEOR | ROUGE-L | CIDEr-D | SPICE | chrF | BERTScore |
+|---|---|---|---|---|---|---|---|
+| ck500 | 52,36 | 37,92 | 68,36 | 430,05 | 45,79 | 62,87 | 67,07 |
+| A/A | 52,97 | 37,55 | 68,44 | 430,92 | 46,00 | 62,39 | 67,09 |
+| SFT tiếp | 52,07 | 37,75 | 68,55 | 425,79 | 45,33 | 62,64 | 67,05 |
+| **GRPO lô 128** | 51,90 | 37,27 | 67,89 | 423,15 | 44,86 | 61,95 | 66,68 |
+| **REINFORCE++ lô 128** | 51,71 | 37,33 | 67,89 | 423,92 | 44,90 | 62,02 | 66,65 |
+| S1/101 | 51,56 | 36,79 | 67,35 | 416,12 | 44,37 | 61,26 | 66,33 |
+
+Phép so ghép cặp (Δ [KTC 95%], * = KTC loại 0):
+- **GRPO lô 128 − ck500: thua 5/6 cột** (ROUGE-L −0,48 [−0,88; −0,08]*, CIDEr-D −6,90 [−12,08; −1,69]*, SPICE −0,93 [−1,59; −0,31]*, chrF −0,92 [−1,36; −0,50]*, BERTScore −0,39 [−0,74; −0,04]*); BLEU-4 −0,46 [−1,01; +0,08] ngang.
+- **REINFORCE++ lô 128 − ck500: thua cả 6 cột** (BLEU-4 −0,65*, ROUGE-L −0,48*, CIDEr-D −6,13*, SPICE −0,89*, chrF −0,85*, BERTScore −0,42*).
+- − S1: GRPO lô 128 hơn 4/6 cột (ROUGE-L +0,54*, CIDEr-D +7,04*, chrF +0,69*, BERTScore +0,35*; BLEU-4 +0,34 và SPICE +0,49 [−0,00; +1,02] ngang). REINFORCE++ lô 128 hơn 5/6 (thêm SPICE +0,53 [+0,04; +1,05]*; BLEU-4 ngang).
+- − A/A: cả hai thua 5/6 cột (BLEU-4 −1,07* / −1,26*, CIDEr-D −7,76* / −6,99*, SPICE −1,14* / −1,09*), chỉ chrF ngang.
+- − SFT tiếp: cả hai thua ROUGE-L (−0,67* / −0,66*), chrF (−0,69* / −0,62*), BERTScore (−0,37* / −0,41*); ngang BLEU-4, CIDEr-D, SPICE.
+- REINFORCE++ lô 128 − REINFORCE++ lô 64: thua ROUGE-L −0,37* và chrF −0,57*, ngang 4 cột còn lại.
+- GRPO lô 128 − REINFORCE++ lô 128: ngang cả 6 cột (lớn nhất BLEU-4 +0,19 [−0,05; +0,40]), khớp với 4.266/4.463 câu trùng nhau.
+- So các lượt khác: hai lượt lô 128 hơn GRPO μ=2 ở BLEU-4, ROUGE-L, CIDEr-D, BERTScore (*); hơn SAPO ở CIDEr-D, SPICE, BERTScore (*), GRPO lô 128 hơn thêm BLEU-4 +0,77 [+0,01; +1,52]; thua Dr.GRPO ở ROUGE-L (cận trên GRPO lô 128 là −0,00, sát 0), CIDEr-D, SPICE, chrF (*); ngang CISPO cả 6 cột trừ BERTScore của REINFORCE++ lô 128 (−0,45*).
+
+Đọc: về văn bản hai lượt lô 128 nằm giữa S1 và SFT tiếp, đúng như việc chúng đổi ít câu so với S1 (KL max < 0,005). Văn bản và exec cùng chiều: thua ck500 và A/A, hơn S1, không hơn SFT tiếp. Không có cột nào lô 128 hơn ck500 hay A/A.
+- Bước không chạm: kernel `trangphngngc/luoi-nt-b5l-t`, chưa xong (10/12 22:00 còn chờ máy).
+
+### 38b. Bước không chạm của GRPO lô 128 · REINFORCE++ lô 128 (kernel GPU `trangphngngc/luoi-nt-b5l-t`, 10–11/12)
+
+Cách đo như §37: 2.495 bước không chạm, đúng loại thao tác = `canon_action(câu mô hình) == canon_action(câu chuẩn)` với `strict_back=True`, câu rỗng tính sai, bootstrap cụm app B = 10.000. Mỗi lượt đủ 2.495 câu, 0 câu rỗng ở lượt kiểm hoà, kiểm hoà sinh lại 16/20 (như §37, phải khai). Dataset adapter `trangphngngc/b5l-ck62` (md5 trùng adapter đã chấm test). KTC tính bằng `harness/doc_nontap_lo128_10_12.py` (chép từ `doc_nontap_b5_9_12.py`, chỉ đổi danh sách nhánh; tự kiểm tái lập ck500 − S1 của `nontap_ck500_doc.json`). Tệp ở `runs/luoi/10_12/luoi-nt-b5l-t/`, `runs/luoi/10_12/nontap_lo128_doc.json`.
+
+| nhánh | toàn bộ | scroll | wait | input_text | open_app | navigate_back |
+|---|---|---|---|---|---|---|
+| S1/101 | 85,97 | 83,97 | 90,69 | 81,58 | 96,16 | 72,96 |
+| ck500 | 84,29 | 77,75 | 95,25 | 79,55 | 97,87 | 67,04 |
+| SFT tiếp (§37) | 84,49 | 76,82 | 95,64 | 80,36 | 97,44 | 71,11 |
+| **GRPO lô 128** | **85,61** | 81,85 | 93,27 | 80,57 | 97,01 | 71,11 |
+| **REINFORCE++ lô 128** | **85,65** | 81,46 | 93,47 | 80,36 | 96,80 | 72,96 |
+
+Phép so (Δ [KTC 95%], * = KTC loại 0):
+
+| phép so | toàn bộ | scroll | wait | navigate_back |
+|---|---|---|---|---|
+| GRPO lô 128 − S1 | −0,36 [−0,99; +0,26] | **−2,12 [−3,30; −1,06]*** | +2,57 [+1,22; +4,12]* | −1,85 [−4,07; +0,35] |
+| REINFORCE++ lô 128 − S1 | −0,32 [−1,00; +0,36] | **−2,52 [−3,80; −1,39]*** | +2,77 [+1,39; +4,33]* | 0,00 [−2,50; +2,54] |
+| GRPO lô 128 − ck500 | **+1,32 [+0,45; +2,21]*** | +4,11 [+2,48; +5,87]* | −1,98 [−3,47; −0,60]* | +4,07 [+1,49; +6,97]* |
+| REINFORCE++ lô 128 − ck500 | **+1,36 [+0,50; +2,22]*** | +3,71 [+2,24; +5,26]* | −1,78 [−3,23; −0,41]* | +5,93 [+3,19; +9,03]* |
+
+input_text và open_app: không phép so nào với S1 có ý nghĩa; so ck500 thì open_app kém (−0,85* và −1,07*), input_text ngang.
+
+Đọc khi viết luận văn:
+- Hai lượt lô 128 **ngang S1 ở toàn bộ bước không chạm** (−0,36 và −0,32, KTC phủ 0), cùng nhóm với DPO trực tuyến (−0,52 [−1,39; +0,37]) và GSPO (−0,40 [−1,29; +0,46]) ở §37; mọi nhánh khác ở §37, kể cả SFT tiếp (−1,48*), kém S1 có ý nghĩa. Hai lượt cũng **hơn ck500 có ý nghĩa** (+1,32*, +1,36*), ngang mức của DPO (+1,16*) và GSPO (+1,28*).
+- Lý do khớp với §38: hai lượt gần như không rời S1 (KL max < 0,005; 3.772 và 3.734/4.463 câu bước chạm trùng S1). Ít đổi thì ít hại bước không chạm, nhưng cũng ít lợi ở bước chạm (thua ck500 −0,83*, −0,96* exec). **Không viết "lô lớn chữa được bước không chạm"**: đây là đánh đổi của việc train ít, không phải lợi thế riêng của lô 128.
+- Scroll vẫn giảm có ý nghĩa (−2,12*, −2,52*), nhỏ hơn khoảng một phần ba mức của ck500 (−6,23*). Wait tăng (+2,6*, +2,8*) bù phần lớn. Ngay cả khi rời S1 rất ít, mô hình vẫn dịch bước cuộn sang loại khác; cùng chiều với kết luận §37 rằng hại scroll đến từ việc train thêm trên tập câu nhắc này.
+
+## 39. Cổng L1: lọc câu S1 tự sinh bằng người nghe rồi SFT tiếp (test 12/12/2026): KHÔNG ĐẠT
+
+Nguồn: `report/ACTION_L1_LOC_NGUOI_NGHE_11_12_2026.md` §6.2 · `harness/doc_l1_test.py` → `runs/l1_loc/doc_test_l1.json`. Kernel bước chạm `trangphuongngoc/l1-test-t2`, bước không chạm `uyenle0712/l1-nt-u`; kiểm bộ chấm 10/10, kiểm hoà 16/20.
+
+Thiết kế: từ S1, sinh 9 câu cho mỗi câu nhắc chạm trong 1.000 câu nhắc của ck500, giữ câu mà người nghe Qwen2.5-VL-3B gốc trỏ trúng đích vàng (nhánh nghe) hoặc câu SPICE cao nhất (nhánh spice), trộn bước không chạm vàng, SFT tiếp cùng công thức SFT tiếp.
+
+| nhánh | exec | qua cổng loại thao tác của exec, chạm | không chạm (toàn bộ) |
+|---|---|---|---|
+| S1/101 | 59,11 | 94,35 | 85,97 |
+| SFT tiếp | 60,16 | 96,15 | 84,49 |
+| ck500 | 60,65 | 95,97 | 84,29 |
+| L1 nghe | 59,42 | 94,76 | 85,73 |
+| L1 spice | 60,00 | 96,19 | 84,33 |
+
+Cột "qua cổng loại thao tác" là `action_ok` trong tệp chấm (xếp "go back" vào nhóm chạm như mọi bảng exec), nên S1 là 94,35; §7 dùng cách xếp loại chặt (`strict_back`) nên S1 ở đó là 92,54. Cột "đúng loại thao tác" của report/334 đòi thêm `toggle_ok` nên thấp hơn khoảng 0,1 (nghe 94,67, spice 96,08). Ba cách tính không so thẳng với nhau.
+
+- **nghe − spice −0,58 [−1,04; −0,14]**, McNemar 38/64 p = 0,013 ⇒ không đạt luật §4 (cần > 0). Phân rã: loại thao tác −26 bước, phần tử **+0 bước**.
+- nghe − S1 +0,31 ns · nghe − SFT tiếp −0,74* · nghe − ck500 −1,23*. spice − S1 +0,90 [+0,27; +1,54] · spice − SFT tiếp −0,16 ns · spice − ck500 −0,65*.
+- Bước không chạm: nghe − spice +1,40 [+0,78; +2,06] (scroll +3,44*, back +3,33*); nghe − S1 −0,24 ns.
+- Cơ chế: nhánh nghe bỏ 174/624 câu nhắc chạm không câu nào trúng ⇒ tỉ lệ không chạm trong dữ liệu dạy tăng từ 36,6% lên 44,5%; đó là hiệu ứng trộn dữ liệu, không phải người nghe chọn đúng phần tử hơn. Trên phần còn lại đích nghe chỉ khác đích spice 47 bước.
+- Khi viết: chỉ đưa vào phần hướng đã thử. **Không viết "người nghe giúp chọn phần tử"**; số chọn câu [val] của cổng L0 không trích.
+
+## 40. Cổng H0: lịch sử rỗng và chỉ câu chuẩn cuối (test 12–13/12/2026): KHÔNG ĐẠT
+
+Nguồn: `report/ACTION_H0_LICH_SU_12_12_2026.md` §5 · `harness/doc_h0.py` → `runs/h0/doc_h0.json`. Kernel `trangphuongngoc/h0-t2-a` + `h0-t2-cn`, `uyenle0712/h0-u-b` (+ `h0-u-cn` cho ck500). Kiểm bộ chấm 10/10; kiểm hoà 16/20 ở cả hai đường sinh, hai đường trùng nhau 20/20.
+
+| S1/101, 4.463 bước chạm | exec | − lịch sử chuẩn | − lịch sử tự sinh |
+|---|---|---|---|
+| lịch sử chuẩn (3 câu cuối) | 59,11 | - | +4,15 [+2,99; +5,35] |
+| chỉ câu chuẩn cuối (k1) | 57,47 | −1,64 [−2,45; −0,84] | +2,51 [+1,35; +3,72] |
+| lịch sử tự sinh (§7) | 54,96 | −4,15 [−5,35; −2,99] | - |
+| lịch sử rỗng | 39,95 | −19,16 [−21,12; −17,14] | −15,01 [−16,88; −13,08] |
+
+- Luật ghi trước: ĐẠT khi rỗng − tự sinh ≥ +1,0 và KTC loại 0. Đo được −15,01 ⇒ **không đạt**; không chạy H1 (train với lịch sử tự sinh).
+- Đọc: lịch sử mang rất nhiều thông tin (bỏ lịch sử mất 19 điểm, gần như toàn bộ do chọn sai phần tử: −861 bước, loại thao tác +6). Không có lịch sử, 30,3% câu ở bước có lịch sử bắt đầu bằng "Open" (lượt chuẩn 0,7%): mô hình quay lại bước đầu. Số đo chỉ cho thấy lịch sử tự sinh vẫn tốt hơn hẳn không có lịch sử, nên dạy mô hình bỏ qua lịch sử không gỡ được phần hụt; không tách được bao nhiêu trong 4,15 điểm là mất thông tin, bao nhiêu là bị câu sai dẫn lệch (tự sinh đúng loại thao tác 91,22, thấp hơn rỗng 96,68, nên có phần dẫn lệch ở cổng loại).
+- Câu chuẩn cuối mang phần lớn thông tin (k1 chỉ kém 1,64, rõ ở bước sâu ≥ 4 câu lịch sử: 55,7 so với 59,5).
+- Viết được vào luận văn (mục giới hạn / phân tích lịch sử, cạnh §7): *"Lịch sử các bước trước là nguồn thông tin lớn: bỏ hẳn lịch sử làm exec của S1 giảm 19,16 điểm; thay bằng câu mô hình tự viết giữ lại phần lớn (−4,15)."* Không viết "lịch sử tự sinh gây hại" mà không kèm số rỗng.
+- ck500 (13/12, `runs/h0/ck500_rong_cn/`, kiểm bộ chấm 10/10):
+
+| ck500 | exec | − lịch sử chuẩn | − lịch sử tự sinh | ck500 − S1 cùng lịch sử |
+|---|---|---|---|---|
+| lịch sử chuẩn | 60,65 | - | +4,21 [+3,13; +5,33] | +1,55 [+0,80; +2,33] |
+| lịch sử tự sinh | 56,44 | −4,21 [−5,33; −3,13] | - | +1,48 [+0,54; +2,43] |
+| lịch sử rỗng | 41,03 | −19,63 [−21,70; −17,56] | −15,42 [−17,38; −13,46] | **+1,08 [+0,33; +1,85]** p = 0,003 |
+
+- Viết được: *"ck500 hơn S1 có ý nghĩa ở cả ba điều kiện lịch sử (câu chuẩn, tự sinh, rỗng): +1,55, +1,48, +1,08."* Vẫn là một hạt giống, cùng bộ trỏ; không gọi đây là ba lần tái lập độc lập.

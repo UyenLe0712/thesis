@@ -2,8 +2,8 @@
 
 Học viên: Lê Đoàn Phương Uyên · GVHD: TS. Nguyễn Hồng Bửu Long · Khoa CNTT, ĐH KHTN – ĐHQG-HCM
 
-> 👉 **Được mời đọc để phản biện? Mở `AGENT_BRIEF.md` trước** — nó nói rõ đọc gì theo thứ tự nào,
-> cách tự tính lại số từ tệp thô, những đòn đã bị bác bằng số đo, và chỗ nào còn thật sự hở.
+> 👉 **Được mời đọc để phản biện?** Mở `CLAUDE.md` (trạng thái hiện tại, thước đo, số đã rút) và
+> `report/334_BANG_KET_QUA_TONG_HOP.md` (mọi bảng kết quả).
 
 **Cần hiểu dự án thì đọc theo thứ tự:** `report/112_HIEU_TOAN_BO_KY_THUAT.md` (cơ chế) →
 `report/109_BAN_DO_HIEN_TAI.md` (đang ở đâu) → `CLAUDE.md` (nhật ký quyết định).
@@ -42,7 +42,7 @@ Deck SOICT và VCL (hội nghị xong) dời vào `slides/_archive/{soict,vcl}_1
 | `report/1xx_*.md` | Báo cáo hiện hành |
 | `report/papers/` | Ghi chú đọc tài liệu (một file một bài) |
 | `report/paper_figures/` | Ảnh bảng cắt từ PDF gốc, dùng cho slide dự phòng |
-| `report/_archive/` | Báo cáo của khung thiết kế cũ — **không có trong bản GitHub**, xem `AGENT_BRIEF.md` §7 |
+| `report/_archive/` | Báo cáo của khung thiết kế cũ — **không có trong bản GitHub**, brief phản biện cũ 21/8 (`AGENT_BRIEF.md`) cũng nằm ở đây |
 
 **Khi hai file mâu thuẫn:** `report/106` thắng về *phải làm gì* · `report/108` thắng về
 *đã đo được gì* · `report/109` thắng về *đang ở đâu* · `report/112` thắng về *cơ chế hoạt động*.

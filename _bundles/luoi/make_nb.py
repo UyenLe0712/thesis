@@ -26,6 +26,7 @@ B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                 
 T6 = ("spice_kp", "phat_dai")                                                             # thuong_t6.py
 B5 = ("grpo_lon", "rpp")                                                                  # grpo_moi_b5.py (20/11)
 DS = ("dapo_ds",)                                                                         # grpo_dapo_ds.py (20/11)
+GV = ("grpo_vang",)                                                                       # grpo_vang.py (13/12): câu chuẩn trong nhóm
 CO = {"beta": "--beta", "loss": "--loss-type", "scale": "--scale-rewards", "mu": "--mu", "lam": "--lam", "is": "--is-level",
       "eps": "--eps-high", "steps": "--max-steps", "G": "--G",
       "dpob": "--dpo-beta", "mrta": "--mrt-alpha", "spgt": "--spg-tau", "epsl": "--eps-low",
@@ -47,7 +48,8 @@ for r in RUNS:
     al, rw, sd, *x = r.split(":")
     opt = dict(kv.split("=") for kv in x[0].split(",")) if x else {}
     assert set(opt) <= set(CO) | {"tag", "tu"} and (not set(opt) - {"tag"} or "tag" in opt), f"cờ sai hoặc thiếu tag: {r}"
-    assert al in CU + CD + B1 + B2 + B4 + B5 + DS + ("ppo", "a2c", "sft") and int(sd) > 0
+    assert al in CU + CD + B1 + B2 + B4 + B5 + DS + GV + ("ppo", "a2c", "sft") and int(sd) > 0
+    assert al not in GV or (rw == "spice" and not set(opt) - {"tag"}), f"GV giữ nguyên cấu hình ck500: {r}"
     assert "b5p" not in opt or al in B5, f"b5p chỉ đi với grpo_lon/rpp: {r}"
     assert rw in ("spice", "cider", "bleu4", "rougel", "chrf", "meteor", "bertscore", "spider", "bcmr") + B3 + T6
     assert rw not in T6 or (al == "grpo" and not set(opt) - {"tag"}), f"thưởng T6 chỉ đi với grpo mặc định: {r}"
@@ -60,6 +62,7 @@ for r in RUNS:
     for f in ({"ppo": ["grpo_codien.py", "grpo_ppo.py"], "a2c": ["grpo_codien.py", "grpo_ppo.py"], "sft": ["sft_tiep.py"]}.get(al, [])
               or (["grpo_codien.py"] + phu_thuoc("grpo_moi_b5.py") + ["grpo_moi_b5.py"] if al in B5 else [])
               or (["grpo_codien.py"] + phu_thuoc("grpo_dapo_ds.py") + ["grpo_dapo_ds.py"] if al in DS else [])
+              or (["grpo_vang.py"] if al in GV else [])
               or (["grpo_tu_base.py"] if opt.get("tu") == "base" else [])
               or (["grpo_codien.py", "grpo_moi_b1.py", "grpo_moi_b4.py"] if al in B4 else [])
               or (["thuong_t6.py"] if rw in T6 else [])
@@ -162,6 +165,8 @@ if os.path.exists(f"{W}/thuong_t6.py"):
     assert py("thuong_t6.py", "--selftest-t6", "--bundle", BUNDLE) == 0, "DUNG: selftest thuong T6"
 if os.path.exists(f"{W}/grpo_moi_b5.py"):
     assert py("grpo_moi_b5.py", "--selftest-algo") == 0, "DUNG: selftest B5 (grpo_lon/rpp)"
+if os.path.exists(f"{W}/grpo_vang.py"):
+    assert py("grpo_vang.py", "--selftest-algo") == 0, "DUNG: selftest GV"
 if os.path.exists(f"{W}/grpo_dapo_ds.py"):
     assert py("grpo_dapo_ds.py", "--selftest-algo") == 0, "DUNG: selftest DAPO dynamic sampling"
 if os.path.exists(f"{W}/grpo_tu_base.py"):
@@ -181,6 +186,7 @@ B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                 
 T6 = ("spice_kp", "phat_dai")                                                             # thuong_t6.py
 B5 = ("grpo_lon", "rpp")                                                                  # grpo_moi_b5.py (20/11)
 DS = ("dapo_ds",)                                                                         # grpo_dapo_ds.py (20/11)
+GV = ("grpo_vang",)                                                                       # grpo_vang.py (13/12): câu chuẩn trong nhóm
 CO = {"beta": "--beta", "loss": "--loss-type", "scale": "--scale-rewards", "mu": "--mu", "lam": "--lam", "is": "--is-level",
       "eps": "--eps-high", "steps": "--max-steps", "G": "--G",
       "dpob": "--dpo-beta", "mrta": "--mrt-alpha", "spgt": "--spg-tau", "epsl": "--eps-low",
@@ -195,6 +201,7 @@ def tep_cua(r):
     if al == "sft": return "sft_tiep.py"
     if al in B5: return "grpo_moi_b5.py"
     if al in DS: return "grpo_dapo_ds.py"
+    if al in GV: return "grpo_vang.py"
     if ok.get("tu") == "base": return "grpo_tu_base.py"
     if al in B4: return "grpo_moi_b4.py"
     if rw in T6: return "thuong_t6.py"
@@ -239,7 +246,7 @@ def tinh_trang(r, o):
         x = D[-10:]
         msg += (f" · {st.mean(d.get('step_time', 0) for d in x):.0f} s/buoc · thuong {st.mean(d['reward'] for d in x if 'reward' in d) if any('reward' in d for d in x) else float('nan'):.3f}"
                 f" · kl {st.mean(d.get('kl', 0) for d in x):.4f} · |A| {st.mean(d['luoi/adv_abs_mean'] for d in x if 'luoi/adv_abs_mean' in d) if any('luoi/adv_abs_mean' in d for d in x) else float('nan'):.3f}")
-    for k in ("[xong]", "[nạp default]", "[câu nhắc] trùng", "[xuất phát]", "[moi_b4]", "[b5]", "[dapo_ds]", "[đè cấu hình]"):
+    for k in ("[xong]", "[nạp default]", "[câu nhắc] trùng", "[xuất phát]", "[moi_b4]", "[b5]", "[dapo_ds]", "[vang] mỗi nhóm", "[đè cấu hình]"):
         y = [l for l in L if l.startswith(k)]
         if y: msg += "\\n      " + y[-1][:150]
     if any("Traceback" in l or "OutOfMemory" in l or "Killed" in l for l in L[-80:]): msg += "\\n      ⚠️ Traceback/OOM o cuoi log"

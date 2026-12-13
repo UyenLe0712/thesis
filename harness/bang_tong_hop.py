@@ -57,9 +57,13 @@ TEST = [
     ("REINFORCE++ lô 64 + SPICE", "luoi/28_11/luoi-test-u-7/score_rpp_spice_101_p8_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-u-7 28–29/11
     ("CISPO + SPICE (1000 bước)", "luoi/30_11/luoi-test-u-8/score_cispo_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-u-8 30/11–1/12
     ("SAPO + SPICE (1000 bước)", "luoi/30_11/luoi-test-u-8/score_sapo_test_raw.jsonl", "lưới RL"),
+    ("GRPO lô 128 + SPICE", "luoi/10_12/luoi-test-u-9/score_grpo_lon_spice_101_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-u-9 10/12, ck62
+    ("REINFORCE++ lô 128 + SPICE", "luoi/10_12/luoi-test-u-9/score_rpp_spice_101_test_raw.jsonl", "lưới RL"),
     ("xao101 (SPICE ghép ngẫu nhiên)", "xao101/test/score_ck500_xao101_test_raw.jsonl", "lưới RL"),
     ("SA-SPICE-v3 ck400", "sa_spice_v3/test/score_sa_ck400_test_raw.jsonl", "lưới RL"),   # chờ kernel sa3-test-ck400
     ("SPICE-MATCH ck400", "sa_spice_v3/test/match/score_match_ck400_test_raw.jsonl", "lưới RL"),   # kernel sa3-test-match 17/11, Colab L4
+    ("L1 lọc bằng người nghe + SFT tiếp", "l1_loc/test/score_l1_nghe_test_raw.jsonl", "hướng đã thử"),   # kernel l1-test-t2 12/12; KHÔNG ĐẠT
+    ("L1 lọc bằng SPICE + SFT tiếp", "l1_loc/test/score_l1_spice_test_raw.jsonl", "hướng đã thử"),
     ("TAGE", "tage_test/score_tage_gop_raw.jsonl", "hướng đã thử"),
     ("RAFT", "rd314/E/exec_raft/score_raft_gop_raw.jsonl", "hướng đã thử"),
     ("GRPO-point (chặng ba)", "grpo_point/score_grpo_point_seed101_raw.jsonl", "hướng đã thử"),
@@ -98,6 +102,8 @@ TRUC_RL = dict(
           ("REINFORCE++ lô 64 + SPICE", "REINFORCE++ (chuẩn hoá lợi thế toàn lô, lô 64)", 125, "e"),
           ("CISPO + SPICE (1000 bước)", "CISPO (kẹp trọng số quan trọng, μ = 2)", 1000, "d"),
           ("SAPO + SPICE (1000 bước)", "SAPO (cổng mềm thay kẹp, μ = 2)", 1000, "d"),
+          ("GRPO lô 128 + SPICE", "GRPO lô 128 (16 câu nhắc × 8 mẫu)", 62, "f"),
+          ("REINFORCE++ lô 128 + SPICE", "REINFORCE++ lô 128", 62, "f"),
           ("PPO λ=1 (1000 bước)", "PPO, GAE λ = 1", 1000, "a"),
           ("PPO λ=0,95 (1000 bước)", "PPO, GAE λ = 0,95", 1000, "a")],
     moc=[("SFT tiếp (= SFT-cont)", "SFT tiếp (không RL, cùng 1.000 câu nhắc)", 125, ""),
@@ -107,6 +113,7 @@ TRUC_RL = dict(
               "c: DAPO train ck400 trên Kaggle rồi nối tiếp tới ck500 trên Colab T4 (24/11), test Colab T4 24/11, kiểm bộ chấm 9/10, kiểm hoà 16/20. "
               "d: μ = 2 nên 1.000 bước tối ưu = 500 lô sinh, đi hết 1.000 câu nhắc như các lượt khác; test Kaggle T4 28–29/11 (μ = 2, GSPO) và 30/11–1/12 (CISPO, SAPO), kiểm bộ chấm 10/10. "
               "e: lô 64 câu nhắc (8 câu nhắc × 8 mẫu) nên 125 update đi hết 1.000 câu nhắc; test Kaggle T4 28–29/11, kiểm bộ chấm 10/10. "
+              "f: lô 128 (16 câu nhắc × 8 mẫu) nên 62 update đi gần hết 1.000 câu nhắc (992); test Kaggle T4 10/12, kiểm bộ chấm 10/10. "
               "A2C mới probe. Chưa chạy: MIXER, MRT, RAML.",
     so=[(AA, "A/A"), ("ck500 (GRPO + SPICE)", "ck500"), ("SFT tiếp (= SFT-cont)", "SFT tiếp"), ("S1/101", "S1/101"), ("SA-SPICE-v3 ck400", "SA ck400")],
 )
@@ -169,6 +176,8 @@ CHU = {
     "REINFORCE++ lô 64 + SPICE": (51.85, 37.67, 68.26, 427.05, 45.24, 62.59, 66.85, "chu_thuat_toan_29_11.json (29/11)"),
     "CISPO + SPICE (1000 bước)": (52.41, 37.26, 68.21, 424.97, 45.31, 62.02, 67.10, "chu_cispo_1_12.json (1/12)"),
     "SAPO + SPICE (1000 bước)": (51.12, 37.19, 67.54, 415.61, 43.85, 61.88, 66.08, "chu_cispo_1_12.json (1/12)"),
+    "GRPO lô 128 + SPICE": (51.90, 37.27, 67.89, 423.15, 44.86, 61.95, 66.68, "chu_lo128_10_12.json (10/12)"),
+    "REINFORCE++ lô 128 + SPICE": (51.71, 37.33, 67.89, 423.92, 44.90, 62.02, 66.65, "chu_lo128_10_12.json (10/12)"),
     "SA-SPICE-v3 ck400": (51.24, 38.90, 69.31, 429.12, 45.76, 64.40, 67.59, "chu_sa3_test_15_11.json"),
     "SPICE-MATCH ck400": (52.59, 38.74, 69.51, 436.26, 46.41, 64.07, 67.96, "chu_match_17_11.json"),   # kernel chu-match-17-11-cpu
     "xao101 (SPICE ghép ngẫu nhiên)": (51.32, 36.95, 67.36, 418.13, 44.40, 61.52, 66.40, "ktc_chu_27_10.json"),
@@ -197,6 +206,25 @@ NONTAP = {   # report/279 §4g (ctg_nontap_doc.json)
     "SFT-cont (= SFT tiếp)": (84.61, 76.82, 95.64, 80.36, 97.44, 71.11),     # kernel sa3-test-ck400, noharm_sftcont.json
     "SA-SPICE-v3 ck400": (84.05, 80.00, 94.26, 80.16, 98.29, 58.52),         # kernel sa3-test-ck400, noharm_sa_ck400.json
     "SPICE-MATCH ck400": (83.57, 78.94, 95.25, 78.74, 99.15, 56.30),         # kernel sa3-test-match, noharm_match_ck400.json
+    # đợt B5 (kernel trangphngngc/luoi-nt-b5-t-a/-t-b 9/12, KTC: nontap-b5-9-12-cpu → runs/luoi/9_12/nontap-b5-9-12-cpu/nontap_b5_doc.json)
+    "Dr.GRPO": (84.49, 77.22, 95.64, 79.15, 97.44, 71.11),
+    "DPO trực tuyến": (85.45, 79.47, 94.06, 80.16, 96.59, 76.30),
+    "DAPO": (83.85, 75.89, 96.04, 79.15, 97.65, 67.78),
+    "GRPO μ=2": (84.85, 82.91, 93.27, 76.11, 96.16, 70.74),
+    "GSPO": (85.57, 81.85, 93.47, 79.96, 96.80, 71.85),
+    "REINFORCE++ lô 64": (84.45, 77.35, 95.25, 80.16, 97.65, 68.89),
+    "CISPO": (84.29, 76.16, 94.26, 82.19, 97.23, 69.63),
+    "SAPO": (84.17, 75.89, 95.05, 81.38, 97.65, 68.52),
+    "GRPO + chrF": (83.01, 74.83, 95.45, 76.92, 97.23, 68.89),
+    "GRPO + BLEU-4": (83.05, 74.97, 95.25, 77.94, 97.65, 66.67),
+    "GRPO + SPIDEr": (83.97, 78.94, 94.65, 76.92, 97.01, 68.15),
+    "GRPO + BERTScore": (83.41, 75.23, 95.45, 76.72, 97.23, 71.85),
+    # lô 128 (kernel trangphngngc/luoi-nt-b5l-t 10/12, KTC: harness/doc_nontap_lo128_10_12.py → runs/luoi/10_12/nontap_lo128_doc.json)
+    "GRPO lô 128": (85.61, 81.85, 93.27, 80.57, 97.01, 71.11),
+    "REINFORCE++ lô 128": (85.65, 81.46, 93.47, 80.36, 96.80, 72.96),
+    # L1 (kernel uyenle0712/l1-nt-u 11–12/12, KTC: harness/doc_l1_test.py → runs/l1_loc/doc_test_l1.json)
+    "L1 nghe": (85.73, 81.59, 93.66, 80.77, 95.95, 73.70),
+    "L1 spice": (84.33, 78.15, 95.05, 78.54, 96.80, 70.37),
 }
 
 # ---------------- 4. DEV-v3 ----------------
@@ -461,7 +489,12 @@ def main():
         w(f"| {ten} | " + " | ".join(v(x) for x in row) + " |")
     w("")
     w("Phép so có KTC: ck500 − S1 toàn bộ −1,68 (cận dưới −2,76), scroll **−6,23 [−8,30; −4,31]**, back −5,93 (report/261 §6); "
-      "A3 − S1 toàn bộ −1,72 [−2,82; −0,63], scroll −5,30 [−7,19; −3,53] (report/279 §4g).\n")
+      "A3 − S1 toàn bộ −1,72 [−2,82; −0,63], scroll −5,30 [−7,19; −3,53] (report/279 §4g). "
+      "Đợt B5 (12 nhánh): mọi nhánh thấp hơn S1 ở toàn bộ (DPO, GSPO ngang), mọi nhánh giảm scroll (μ=2 ngang); so ck500 chỉ "
+      "BERTScore, BLEU-4, chrF kém hơn có ý nghĩa, DPO và GSPO hơn; KTC đủ ở report/320 §37. "
+      "SFT tiếp đo lại 9/12 (kernel luoi-nt-sfttiep-t): 84,49, − S1 −1,48 [−2,45; −0,55], − ck500 +0,20 [−0,52; +0,92]. "
+      "Lô 128 (10/12, kernel luoi-nt-b5l-t): GRPO lô 128 − S1 −0,36 [−0,99; +0,26], REINFORCE++ lô 128 − S1 −0,32 [−1,00; +0,36] (ngang, scroll vẫn −2,12* / −2,52*); "
+      "− ck500 +1,32 [+0,45; +2,21] / +1,36 [+0,50; +2,22]; report/320 §38b.\n")
 
     # ===== 4. DEV-v3 =====
     w("## 6. DEV-v3 (SA-SPICE-v3) — số dev, cấm trích\n")
@@ -562,6 +595,21 @@ TINH = """## 7. Đổi dụng cụ chấm (test, report/320 §4)
 | S1/101 exec | 59,11 | 54,96 | −4,15 [−5,35; −2,99] |
 | ck500 exec | 60,65 | 56,44 | −4,21 [−5,33; −3,13] |
 | ck500 − S1 | +1,55 [+0,80; +2,33] | +1,48 [+0,54; +2,43] | |
+
+Cổng H0 (12–13/12/2026, `report/ACTION_H0_LICH_SU_12_12_2026.md`, `harness/doc_h0.py` → `runs/h0/doc_h0.json`): chấm lại với lịch sử rỗng và chỉ câu chuẩn cuối (k1). **KHÔNG ĐẠT**: lịch sử rỗng thấp hơn tự sinh 15 điểm ⇒ lịch sử tự sinh dù sai vẫn hơn hẳn không có lịch sử; chưa tách được phần hụt do mất thông tin với do câu sai dẫn lệch.
+
+| S1/101 | exec | − lịch sử chuẩn | − lịch sử tự sinh |
+|---|---|---|---|
+| lịch sử chuẩn (3 câu cuối) | 59,11 | - | +4,15 [+2,99; +5,35] |
+| chỉ câu chuẩn cuối (k1) | 57,47 | −1,64 [−2,45; −0,84] | **+2,51 [+1,35; +3,72]** |
+| lịch sử tự sinh | 54,96 | −4,15 [−5,35; −2,99] | - |
+| lịch sử rỗng | 39,95 | −19,16 [−21,12; −17,14] | **−15,01 [−16,88; −13,08]** |
+
+| ck500 | exec | − lịch sử chuẩn | − lịch sử tự sinh | ck500 − S1 cùng lịch sử |
+|---|---|---|---|---|
+| lịch sử chuẩn | 60,65 | - | +4,21 [+3,13; +5,33] | +1,55 [+0,80; +2,33] |
+| lịch sử tự sinh | 56,44 | −4,21 [−5,33; −3,13] | - | +1,48 [+0,54; +2,43] |
+| lịch sử rỗng | 41,03 | −19,63 [−21,70; −17,56] | −15,42 [−17,38; −13,46] | **+1,08 [+0,33; +1,85]** p = 0,003 |
 
 | | S1 chuẩn | S1 tự sinh | ck500 chuẩn | ck500 tự sinh |
 |---|---|---|---|---|

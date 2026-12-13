@@ -256,3 +256,80 @@ User duyệt: sửa mã trước, chạy Kaggle sau.
 **1/12 07:56:** `luoi-test-u-8` COMPLETE (4,8 h; kiểm bộ chấm trùng từng dòng kernel 28/11). CISPO exec **60,21** · SAPO **58,79**. Phép so: `harness/doc_cispo_sapo_1_12.py` → `runs/luoi/30_11/so_ghep_cap_cispo_sapo.json`; ghi `report/320` §35. Độ đo văn bản: đẩy `trangphngngc/chu-cispo-1-12-cpu` lúc 08:02 (dataset `trangphngngc/chu-cispo-1-12`, dùng lại cache 29/11, bundle `_bundles/chu_cispo_1_12/`). Dataset thừa `uyenle0712/chu-cispo-1-12` (tạo nhầm tài khoản, uyenle không có jar CoreNLP).
 
 **1/12 ~10:00:** `trangphngngc/chu-cispo-1-12-cpu` COMPLETE, tải về `runs/luoi/30_11/chu-cispo-1-12-cpu/`. Log `✅ AndroidControl: 13 nhánh tái lập số đã lưu`. Số ghi `report/320` §35a, `harness/bang_tong_hop.py`. Dataset `uyenle0712/chu-cispo-1-12` đã xoá rồi tạo lại làm bản dự phòng (cùng `trangphuongngoc/chu-cispo-1-12`); jar CoreNLP `corenlp-360-jars` nay có trên cả ba tài khoản.
+
+## 20. 8/12 10:17 — đẩy train lô 128, bỏ probe
+
+- Hạn mức Kaggle đã làm mới. User quyết **bỏ probe** `k_luoi-b5l-pb-u` (T4 miễn phí; notebook train dùng cùng `grpo_moi_b5.py` nên lỗi VRAM sẽ lộ ngay trong vài phút đầu).
+- 10:17 đẩy `uyenle0712/luoi-b5l-u-1` (`grpo_lon:spice:101` + `rpp:spice:101`, P 16 × G 8, trần 10,8 h), trạng thái RUNNING lúc 10:18.
+- Khi xong kiểm: dòng `[b5 ảnh] 128 ảnh → xử lý 16 ảnh duy nhất … float16`, đỉnh VRAM, s/bước, tới ck nào. [suy] 62 bước cần ~2 phiên ⇒ phiên 2 nối tiếp (CAN_CK=1).
+- Kernel chết trong vài phút đầu ⇒ lấy log, xem có phải tràn VRAM không, chưa đẩy lại khi chưa hỏi user.
+
+**8/12 19:13 — `luoi-b5l-u-1` COMPLETE nhưng hỏng:** cả `grpo_lon` lẫn `rpp` **mã thoát −9 (chết RAM)**, không có điểm lưu nào (output: `runs/luoi/8_12/luoi-b5l-u-1/`).
+- Hai tiến trình chạy lúc ~170 s và đã chết trước nhịp sống đầu tiên lúc 470 s. Log dừng ở `[tiếp từ] None` và **không có** dòng `[b5 ảnh] 128 ảnh → xử lý … ảnh duy nhất` ⇒ chết trước, hoặc ngay trong, lần tiền xử lý ảnh đầu tiên. Lô 64 chạy được, lô 128 chết, cùng mốc 5–8 phút như 20/11.
+- Image Kaggle đã đổi: Python 3.13, transformers **5.20.2**, torch 2.11 (máy nhà kiểm 29/11 trên 5.14.1). Chạy lại `--selftest-vl` trên máy nhà với transformers 5.20.2 + TRL 0.29.1: **ĐẠT**, bản vá được gọi (`16 ảnh → xử lý 4 ảnh duy nhất`), cùng số tới chữ số cuối ⇒ đổi phiên bản không làm bản vá mất tác dụng.
+- ⇒ Chẩn đoán §17 (tiền xử lý 128 ảnh hai lần) có thể không phải, hoặc không phải duy nhất, chỗ ăn RAM. Notebook không ghi RSS nên chưa biết tiến trình chết ở pha nào. Muốn chạy lại thì phải có probe ghi RAM.
+- **19:20 đẩy probe `uyenle0712/luoi-b5l-pb-u`** (user duyệt): chỉ `grpo_lon:spice:101`, 2 bước, trần 1,5 h. Notebook thêm bộ đo: mỗi 15 s ghi RAM hệ thống, RSS cây tiến trình, VRAM, dòng cuối `train.log`; mỗi 60 s `py-spy dump` ⇒ `/kaggle/working/ram_probe.log`. Bản notebook gốc trước sửa: không giữ (sinh lại bằng `make_nb.py`).
+
+**19:27 probe v1 COMPLETE — tìm ra chỗ chết** (`runs/luoi/8_12/luoi-b5l-pb-u/ram_probe.log`): sau `[tiếp từ] None`, VRAM đứng 7.409 MiB, RSS một tiến trình tăng đều ~3,3 GB/15 s: 14,1 → 17,3 → 20,7 → 24,0 → 27,4 GB rồi -9. Chưa tới bước tiền xử lý ảnh. `py-spy` bị chặn (Permission denied) trên Kaggle.
+
+**Nguyên nhân (tái hiện trên máy nhà, transformers 5.20.2 + TRL 0.29.1, processor thật Qwen2.5-VL-3B + ảnh màn hình thật, mô hình tí hon; ngăn xếp lúc RSS vượt ngưỡng):** `Trainer._run_epoch` → `get_batch_samples` nạp trước `gradient_accumulation_steps` lô. Dataloader của TRL có lô = generation_batch_size = 128 hàng, RepeatSampler lặp lại cùng lô sinh `steps_per_generation` = 32 lần ⇒ mỗi bước giải mã **32 × 128 = 4.096 ảnh** 1080×2400 (~7,8 MB) ≈ 32 GB. Lô 64: 16 × 64 = 1.024 ảnh ≈ 8 GB nên sống. Chẩn đoán §17 (tiền xử lý 128 ảnh hai lần) đúng nhưng đến sau; chỗ chết thật nằm trước đó.
+
+**Sửa (`harness/grpo_moi_b5.py`, md5 `e81f595f…`):** lớp `DsAnhNho` bọc `train_dataset` trong `B5Trainer.__init__`: ảnh mỗi chỉ số giải mã một lần (giữ 256 chỉ số gần nhất), mỗi hàng trả về là bản sao riêng (deepcopy mọi trường trừ ảnh). Tắt bằng `B5_KHONG_CACHE=1`. Log in `[b5 dữ liệu] …`.
+- Tái hiện lô 128 có sửa: RSS trước tiền xử lý ~1,2 GB (trước sửa ≥ 7 GB và vẫn tăng); dòng `[b5 ảnh] 128 ảnh → xử lý 16 ảnh duy nhất · pixel_values (651264, 1176) torch.bfloat16` = 1,53 GB như §17.
+- `--selftest-vl` có/không `DsAnhNho`: loss, thưởng, lợi thế, std, |lora_B|, bộ đếm **trùng hoàn toàn**. `--selftest-algo`, `--selftest-cpu` đạt.
+- Kit `uyenle0712/luoi-kit` lên bản mới (ready 19:39); md5 trong `k_luoi-b5l-pb-u` và `k_luoi-b5l-u-1` đổi theo. Kit trangphuongngoc/trangphngngc **chưa** cập nhật.
+- **19:39 đẩy probe v2** `luoi-b5l-pb-u` (cùng bộ đo RAM). Đạt khi: thấy `[b5 dữ liệu]`, `[b5 ảnh] 128 ảnh → 16`, 2 bước có `{'loss'`, đỉnh VRAM và s/bước.
+
+**8/12 ~20:20 — probe v2 `luoi-b5l-pb-u` COMPLETE, ĐẠT** (output: `runs/luoi/8_12/luoi-b5l-pb-u-v2/`, md5 `grpo_moi_b5.py` trên Kaggle `e81f595f…` = bản sửa):
+- Log có `[b5 dữ liệu] ảnh mỗi chỉ số giải mã một lần …` và hai lần `[b5 ảnh] 128 ảnh → xử lý 16 ảnh duy nhất · pixel_values (650496, 1176) torch.float16`.
+- 2 bước có `{'loss'`; thưởng SPICE 0,427 → 0,603, `luoi/n_cau_lo` 128, `frac_reward_zero_std` 0,375.
+- `[xong] 2 bước · 36.8 phút · 1103.6 s/bước · đỉnh VRAM 13.06 GiB · thưởng 13.9 s/lần`.
+- RAM (`ram_probe.log`): hệ thống đỉnh 6,0/31 GB, RSS tiến trình 2,6–4,7 GB, không tăng dần (v1: tăng 3,3 GB/15 s tới 27,4 GB rồi -9). VRAM `nvidia-smi` đỉnh 13.845 MiB / 15 GB.
+- [suy] 62 bước × ~18,4 phút ≈ 19 h ⇒ với trần 10,8 h mỗi phiên tới khoảng ck32–34 (save_steps 2), phiên 2 nối tiếp (CAN_CK=1) xong phần còn lại. Hai lượt (`grpo_lon`, `rpp`) chạy song song mỗi lượt một T4; RAM hai tiến trình ≈ 2 × 4,7 GB, dư so với 31 GB.
+- **20:42 đẩy `uyenle0712/luoi-b5l-u-1` version 2** (user duyệt; md5 notebook = kit = harness `e81f595f…`), trần 10,8 h ⇒ dự kiến xong ~07:30 9/12. Xong thì kiểm: không -9, tới ck nào, `[b5 dữ liệu]`; rồi dựng phiên 2 CAN_CK=1.
+
+## 21. 9/12 06:59 — bước không chạm cho 12 nhánh B5 (trang)
+
+- Dataset `trangphngngc/b5-nt-9-12` (12 adapter, thư mục máy nhà `_bundles/luoi/ds_b5_nt_9_12/`, gitignore; md5 trùng adapter đã chấm test; `rpp_spice_101_p8` bỏ `trainer_state.json` vì ck125 ≠ BUOC 1000).
+- Notebook dựng bằng `make_test_nb2.py … nontap` (KIT `trangphngngc/sft-colab-kit`, ảnh `trangphngngc/thesis-nontap-images`, CAT_H 11), sinh 2.495 câu bước không chạm rồi chấm `score_run.py --mode noharm` so S1/101:
+  - `trangphngngc/luoi-nt-b5-t-a` (BUOC 500): drgrpo · dpo · dapo · chrf · bleu4 · spider · bertscore;
+  - `trangphngngc/luoi-nt-b5-t-b` (BUOC 1000): mu2 · gspo · cispo · sapo · rpp64.
+- [suy] ~2,1 h/nhánh (SA 3,07 s/bước) ⇒ a ~8,7 h, b ~6,5 h. Cả hai RUNNING lúc 06:59.
+- Xong thì: tải về `runs/luoi/9_12/`, đọc bằng `harness/grpo_spice_nontap_doc.py --preds …` (toàn bộ, scroll, back so S1/ck500), ghi `report/320`, `334`, `HUONG_DA_THU`.
+
+**9/12 18:14 — ba kernel COMPLETE.**
+- `luoi-nt-b5-t-a` 7/7, `-t-b` 5/5 lượt, mỗi lượt 2.495 câu, kiểm hoà 16/20. Output `runs/luoi/9_12/luoi-nt-b5-t-{a,b}/`.
+- `luoi-b5l-u-1` v2: `grpo_lon` và `rpp` tới **ck36/62**, mã thoát −15 (hết trần giờ, không phải −9), ~1.030 s/bước, KL max 0,0006/0,0010. Output `runs/luoi/8_12/luoi-b5l-u-1-v2/`. Cần phiên 2 nối tiếp từ ck36 (chờ user).
+- KTC bước không chạm: `harness/doc_nontap_b5_9_12.py` (song song theo nhánh, md5 `74d2606e…`), máy nhà chỉ smoke B = 50 (số điểm đúng, KTC không dùng). Bản thật B = 10.000: kernel CPU `trangphngngc/nontap-b5-9-12-cpu` (dataset `trangphngngc/nontap-b5-9-12`, bundle `_bundles/nontap_b5_9_12/`), đẩy 18:25.
+- **18:27 đẩy thêm hai kernel** (user giao trợ lý chọn):
+  - `trangphngngc/luoi-nt-sfttiep-t`: SFT tiếp (`sft_final`, md5 `113e2a3e…`) trên 2.495 bước không chạm, trần 4 h. Mục đích: tách hại bước không chạm do RL hay do train thêm trên cùng câu nhắc.
+  - `uyenle0712/luoi-b5l-u-2`: lô 128 phiên 2, nối tiếp từ ck36 của `luoi-b5l-u-1` (kernel_sources), CAT_H 10,8, GIU_CK 3. Còn 26 bước ≈ 7,5 h [suy]. Khi xong kiểm `[tiếp từ] …checkpoint-36` và `[nạp default] |lora_B| 0 → x>0`.
+
+## 22. 10/12 06:30 — tải output bốn kernel (đều COMPLETE)
+
+- `trangphngngc/nontap-b5-9-12-cpu` → `runs/luoi/9_12/nontap-b5-9-12-cpu/`: KTC bước không chạm 12 nhánh, tự kiểm ck500 − S1 đạt. Số ở report/320 §37.
+- `trangphngngc/luoi-nt-sfttiep-t` → `runs/luoi/9_12/luoi-nt-sfttiep-t/`: 2.495 câu, noharm 84,5% (ĐẠT), kiểm hoà 16/20. KTC so S1/ck500 tính máy nhà (2 phép so, `nontap_sfttiep_doc.json`). ⚠️ adapter này trùng SFT-cont (md5 `113e2a3e…`), đã có số không chạm từ kernel sa3-test-ck400 (84,61); đo lại lệch 0,12.
+- `uyenle0712/luoi-b5l-u-2` → `runs/luoi/9_12/luoi-b5l-u-2/`: `grpo_lon`, `rpp` tới ck62 + `final`, log `[tiếp từ] …checkpoint-36`, `[nạp default] |lora_B| 0 → 2,79 / 2,86`. Chưa chấm test/DEV.
+- `trangphuongngoc/ar-spice-g1-t2-1` → `runs/ar_spice/g1/ar-spice-g1-t2-1/`: AR+B và MATCH tới ck250/500 (điểm lưu 100, 200, 225, 250; gitignore). Log đúng: `[trọng số]` BẬT/tắt, LoRA 14.966.784, chặn NaN; định tuyến TB 4,4/16 câu mỗi lần ở AR+B. ⚠️ `ar/adv_share_navigate_back` TB 0,042, dưới dải kỳ vọng 0,06–0,09. Phiên 2 chưa đẩy (chờ user).
+
+**10/12 06:41 — đẩy test lô 128 `uyenle0712/luoi-test-u-9`** (user duyệt). Dataset `uyenle0712/b5l-ck62` (adapter + trainer_state của `checkpoint-62`; md5 grpo_lon `70a97900…`, rpp `3c059c51…`, trùng `final`; thư mục máy nhà `_bundles/luoi/ds_b5l_ck62/`, gitignore). Dựng bằng `BUOC=62 CAT_H=9.5 DS_THEM=uyenle0712/b5l-ck62 make_test_nb2.py … full` (trần 9,5 h vì uyenle còn 10,0 h GPU tuần này). [suy] ~4,8 h như `luoi-test-u-8`. Xong thì: kiểm bộ chấm 10/10, so ck500/A/A/S1, độ đo văn bản (kernel CPU), bước không chạm, ghi `report/320`, `334`, `HUONG_DA_THU`.
+
+**10/12 19:30 — `uyenle0712/luoi-test-u-9` COMPLETE**, tải về `runs/luoi/10_12/luoi-test-u-9/`. Kiểm bộ chấm 10/10 (so `runs/luoi/12_11/test_t_ppo/kiem_cham_raw.jsonl`), kiểm hoà 16/20, mỗi lượt 4.463 câu. Exec GRPO lô 128 **59,83** · REINFORCE++ lô 128 **59,69**; cả hai thua ck500, ngang A/A (report/320 §38; phép so `harness/doc_lo128_10_12.py` → `runs/luoi/10_12/so_ghep_cap_lo_128.json`).
+
+**10/12 20:57 — đẩy hai kernel trên `trang`:**
+- `trangphngngc/chu-lo128-10-12-cpu` (CPU): độ đo văn bản hai lượt lô 128, so với ck500/A/A/S1/SFT tiếp và 9 lượt B5. Dataset `trangphngngc/chu-lo128-10-12` (bundle `_bundles/chu_lo128_10_12/`, dùng lại `chu_cache.zip` 13 nhánh của `chu-cispo-1-12-cpu`; tự kiểm mức kho nhánh cũ trùng số đã lưu). [suy] ~1 h.
+- `trangphngngc/luoi-nt-b5l-t` (GPU T4 ×2, trần 4 h): bước không chạm 2.495 bước cho hai lượt, mỗi GPU một lượt. Dựng bằng `BUOC=62 CAT_H=4 DS_THEM=trangphngngc/b5l-ck62 make_test_nb2.py trangphngngc luoi-nt-b5l-t nontap …`. Dataset adapter chép sang `trangphngngc/b5l-ck62` (md5 như trên; thư mục máy nhà `_bundles/luoi/ds_b5l_ck62_trang/`, gitignore). Xong thì tính KTC so S1/ck500 như `harness/doc_nontap_b5_9_12.py`.
+
+**10/12 21:13 — đẩy AR-SPICE phiên 2 `trangphuongngoc/ar-spice-g1-t2-2`** (user duyệt). Phiên 1 dừng vì trần 11 h ở bước ~260 (`max_steps` 500), điểm lưu cuối ck250; thưởng train phẳng (AR+B ~0,52, MATCH ~0,46), KL max 0,024 / 0,010. Phiên 2 nối tiếp từ ck250 qua dataset `trangphuongngoc/ar-spice-g1-ck250`, trần 11,5 h. [suy] 250 bước × ~150 s ≈ 10,4 h + 0,2 h hoà ⇒ xong ~08:45 11/12. Xong thì kiểm `[tiếp từ] checkpoint-250`, `[nạp default]`, có ck300/400/500, rồi chấm DEV-v3 (đặc tả §6.3).
+
+**10/12 22:04 — `trangphngngc/chu-lo128-10-12-cpu` COMPLETE**, tải về `runs/luoi/10_12/chu-lo128-10-12-cpu/`. Log `✅ AndroidControl: 15 nhánh tái lập số đã lưu`. GRPO lô 128 thua ck500 5/6 cột, REINFORCE++ lô 128 thua cả 6; số ở report/320 §38a, đã thêm vào `harness/bang_tong_hop.py`. `luoi-nt-b5l-t` và `ar-spice-g1-t2-2` vẫn QUEUED.
+
+**10/12 22:23 — đẩy `trangphngngc/hinh-thuc-10-12-cpu`** (CPU, user: "cái gì chạy Kaggle được thì push", trừ nhiều hạt giống ⇒ **không** chạy SA hạt 401/503). Phần hình thức câu của R1 (report/320 §36 "chưa làm"), cách đo như §14.7: `harness/hinh_thuc_cau.py` (spaCy `en_core_web_sm`, bootstrap theo app B = 1.000, mốc S1/101) cho 26 nhánh thêm: SA-SPICE-v3 ck400, SPICE-MATCH ck400, SFT tiếp, A/A, lưới 2/11 (ROUGE-L, SCST, METEOR, CIDEr-D), REINFORCE, RLOO, PPO ×2, 13 lượt B5, lô 128 ×2. Dataset `trangphngngc/hinh-thuc-10-12` (bundle `_bundles/hinh_thuc_10_12/`, dựng bằng `make.py`, `ds/` gitignore; 34 tệp kiểm md5, mỗi tệp thô 4.463 dòng). Tự kiểm: 7 nhánh của `runs/hinh_thuc_cau/ket_qua.json` phải ra đúng số cũ (dòng `✅ tái lập số cũ`). Xong thì tải về `runs/hinh_thuc_cau/k_10_12/`, ghi report/320 §36a.
+
+**11/12 02:31 — hai kernel COMPLETE, đã tải:**
+- `trangphngngc/luoi-nt-b5l-t` → `runs/luoi/10_12/luoi-nt-b5l-t/`: mỗi lượt 2.495 câu, kiểm hoà 16/20; noharm GRPO lô 128 85,61 · REINFORCE++ lô 128 85,65 (S1 85,97). KTC tại máy (`harness/doc_nontap_lo128_10_12.py`, 37 s, tự kiểm đạt) → `runs/luoi/10_12/nontap_lo128_doc.json`. Ngang S1, hơn ck500 +1,32*/+1,36*; report/320 §38b.
+- `trangphngngc/hinh-thuc-10-12-cpu` → `runs/hinh_thuc_cau/k_10_12/`: `✅ tái lập số cũ 7 nhánh cũ`, 33 nhánh; report/320 §36a.
+- `trangphuongngoc/ar-spice-g1-t2-2` RUNNING (bắt đầu chạy sau 22:10 10/12). `trangphngngc/l0-nghe` (phiên khác đẩy) RUNNING.
+
+**11/12 10:23 — `trangphuongngoc/ar-spice-g1-t2-2` COMPLETE**, tải về `runs/ar_spice/g1/ar-spice-g1-t2-2/`. Cả hai arm tới ck500 (mã thoát 0), `[tiếp từ] checkpoint-250`, `[nạp default] |lora_B| 0 → 6,95 / 6,75`; trọng số ck300/400/500 không có giá trị không hữu hạn; `grad_norm` NaN ở 3–4 bước mỗi arm (loss không NaN); `adv_share_navigate_back` 0,03–0,04 < 0,06–0,09 của đặc tả. Chi tiết `runs/ar_spice/g1/README.md`; thư mục `train/` theo đặc tả §7.
+**Chấm DEV-v3 (đặc tả §6.3):** `trangphngngc/ar-dev-g1-b` (arpb_ck500 · m0t4_ck400) đẩy 10:56; `uyenle0712/ar-dev-g1-a` (arpb_ck300 · arpb_ck400) đẩy 14:01 (vòng chờ dataset bị kẹt, đẩy tay). Dataset `ar-dev-v3` trên cả hai tài khoản, 4 adapter, builder `_bundles/ar_dev/make_k.py` với `CK_AR=runs/ar_spice/g1/ar-spice-g1-t2-2`. [suy] ~3,4 h/kernel.

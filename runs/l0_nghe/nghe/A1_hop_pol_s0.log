@@ -1,0 +1,11 @@
+[cấu hình] backend=qwen · prompt=hop (md5 73283d5b) · pix=pol · model=Qwen/Qwen2.5-VL-3B-Instruct · ra=/kaggle/working/nghe/nghe_qwen_hop_pol_s0.jsonl · câu cần=124 · đã xong=0 · shard=0/2 · chi_gold=True
+[qwen] nạp Qwen/Qwen2.5-VL-3B-Instruct · transformers 5.20.2 · torch.float16 · pix=pol {'min_pixels': 200704, 'max_pixels': 1003520}
+[mô hình] Qwen/Qwen2.5-VL-3B-Instruct · [phiên bản mã] l0-10/12
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[đối chiếu cỡ] ảnh 1440×3120 → mô hình thấy 672×1456 · smart_resize cho (672, 1456) · raw='```json\n[\n\t{"bbox_2d": [41, 258, 79, 293], "label": "click on the other electrical equipments"}\n]\n```'
+  25/124 · 3.97 s/câu · còn ~7 phút
+  50/124 · 3.98 s/câu · còn ~5 phút
+  75/124 · 3.97 s/câu · còn ~3 phút
+  100/124 · 3.98 s/câu · còn ~2 phút
+xong 124 câu mới → /kaggle/working/nghe/nghe_qwen_hop_pol_s0.jsonl · OOM 0

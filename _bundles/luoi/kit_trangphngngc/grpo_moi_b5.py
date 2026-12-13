@@ -173,6 +173,43 @@ def va_anh_trung(ip, dtype=None, log=print):
     return dem
 
 
+class DsAnhNho:
+    """8/12: bọc train_dataset để ảnh của một chỉ số chỉ giải mã MỘT lần.
+    Lý do (report/337 §20, đo bằng probe RAM + tái hiện CPU): transformers 5.20.2 `Trainer.get_batch_samples` nạp trước
+    `gradient_accumulation_steps` lô; TRL cho mỗi lô = generation_batch_size hàng và RepeatSampler lặp lại cùng lô sinh
+    steps_per_generation lần ⇒ lô 128 (accum 32) giải mã 32 × 128 = 4.096 ảnh màn hình (~8 MB mỗi ảnh) ⇒ ~32 GB, chết -9.
+    Mỗi hàng trả về vẫn là bản sao riêng (deepcopy mọi trường trừ ảnh); chỉ đối tượng ảnh PIL được dùng chung."""
+
+    def __init__(self, ds, giu=256):
+        self.ds, self.giu, self.anh, self.thu_tu = ds, giu, {}, []
+        self.dem = {"hang": 0, "giai_ma": 0}
+
+    def __len__(self):
+        return len(self.ds)
+
+    def __getattr__(self, k):                     # column_names, features… chuyển cho dataset gốc
+        if k in ("ds", "giu", "anh", "thu_tu", "dem"):
+            raise AttributeError(k)
+        return getattr(self.ds, k)
+
+    def __getitem__(self, i):
+        import copy
+        i = int(i)
+        self.dem["hang"] += 1
+        if i not in self.anh:
+            r = self.ds[i]                            # giải mã ảnh ở đây
+            self.dem["giai_ma"] += 1
+            self.anh[i] = r
+            self.thu_tu.append(i)
+            if len(self.thu_tu) > self.giu:
+                self.anh.pop(self.thu_tu.pop(0), None)
+        r = self.anh[i]
+        return {k: (v if k == "image" else copy.deepcopy(v)) for k, v in r.items()}
+
+    def __getitems__(self, ii):
+        return [self[i] for i in ii]
+
+
 def dtype_thi_giac(model):
     """dtype của tháp thị giác nếu visual.dtype trùng dtype trọng số patch_embed.proj (đường ép trong mô hình),
     không thì None (không ép)."""
@@ -195,6 +232,10 @@ def lop_trainer():
     class B5Trainer(B):
         def __init__(self, *args, **kw):
             super().__init__(*args, **kw)
+            if os.environ.get("B5_KHONG_CACHE") != "1" and self.train_dataset is not None:   # 8/12: chống chết RAM lô 128
+                self.train_dataset = DsAnhNho(self.train_dataset)
+                print("[b5 dữ liệu] ảnh mỗi chỉ số giải mã một lần (transformers nạp trước gradient_accumulation_steps lô)",
+                      flush=True)
             self._b5_goi = []                             # số câu mỗi lần gọi hàm thưởng trong một lô sinh
             for i, f in enumerate(self.reward_funcs):
                 if isinstance(f, torch.nn.Module):

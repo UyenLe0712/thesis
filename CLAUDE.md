@@ -44,6 +44,7 @@ xuất lại khi có điểm khác cụ thể. Xong hoặc dừng một hướng
 | **⭐ số/việc cần vào luận văn** (nối mục mới, không sửa `thesis/` khi chưa được giao) | **`report/320_VIEC_CAN_CAP_NHAT_LUAN_VAN_23_10.md`** |
 | **⭐ lưới RL + thưởng đang chạy** (thầy đòi so GRPO với họ RL, SPICE với độ đo khác; bảo vệ dời 3/2027) | **`report/337_TINH_TRANG_KAGGLE_21_11.md`** (đọc trước) · thiết kế đợt B5: `slides/ACTION_4_THUAT_TOAN_RL_2025_SO_VOI_GRPO_20_11_2026.md` §12 · `report/326_BAN_GIAO_LUOI_RL_1_11.md` · `report/323` §8–12 · `harness/grpo_luoi.py` · `harness/grpo_codien.py` |
 | việc chưa làm, chờ user chọn | `report/336_VIEC_CAN_LAM_SAU_15_11.md` |
+| hướng đóng góp mô hình mới (deep research 10/12: người nghe làm thưởng, lịch sử tự sinh, ba preprint BiGrounder/ReferClearly/CycleGRPO) | `report/338_DEEP_RESEARCH_DONG_GOP_MO_HINH_10_12.md` · ghi chú `research_notes/Hướng đóng góp mô hình mạnh nhất/` · báo cáo `reports/Hướng đóng góp mô hình mạnh nhất.md` |
 | việc thêm theo phản biện SOICT (xao101, AitZ, 7B, không chạm, lịch sử tự sinh, độ trễ) | `report/322_VIEC_THEM_THEO_PHAN_BIEN_SOICT_25_10.md` |
 | ck500 (GRPO + SPICE) — test, 13 cột, bước không chạm | `report/259` · `report/261` · `report/262` · `report/254` (bàn giao train) · `harness/grpo_spice.py` |
 | ACE / R3 | `report/304` §4–5 · `_scripts/304/kiem/` · `runs/ra304_luat/` |
@@ -112,7 +113,8 @@ bảng log train ở `HUONG_DA_THU.md` §2e):
 - **DPO trực tuyến có số test (Colab T4, 23/11):** exec 59,44, − ck500 **−1,21 [−1,73; −0,71]** (thua), − S1 +0,34 ns, ngang
   A/A (`report/320` §31). Kiểm bộ chấm trên Colab 9/10 (Kaggle 10/10) ⇒ phải khai. Độ đo văn bản: kernel CPU `trangphngngc/chu-dpo-23-11-cpu`.
 - **DAPO có số test (Colab T4, 24/11):** exec 60,03, − ck500 **−0,63 [−1,14; −0,12]** (thua), − S1 +0,92 [+0,09; +1,75], ngang A/A và Dr.GRPO; độ đo văn bản ngang ck500 cả 6 cột (`report/320` §32). Kiểm bộ chấm Colab 9/10.
-- GRPO/REINFORCE++ lô 128 chết RAM: **mã đã sửa 29/11** (`grpo_moi_b5.py` xử lý ảnh trùng một lần + ép fp16, cùng số tới chữ số cuối; `report/337` §17); kit đã đẩy, notebook probe/train dựng sẵn, chờ đẩy Kaggle. Runbook `_bundles/luoi/CHAY_B5.md`.
+- **GRPO/REINFORCE++ lô 128 có số test (Kaggle 10/12, kiểm bộ chấm 10/10):** GRPO lô 128 59,83 (− ck500 −0,83*, − S1 +0,72*) · REINFORCE++ lô 128 59,69 (− ck500 −0,96*, − S1 +0,58*, thua SFT tiếp −0,47*); ngang A/A, KL max < 0,005 (`report/320` §38). Độ đo văn bản (§38a): thua ck500 5/6 và 6/6 cột, hơn S1 4/6 và 5/6. Bước không chạm (§38b): ngang S1, hơn ck500 +1,32*/+1,36*, scroll −2,12*/−2,52*.
+- **Bước không chạm 12 nhánh B5 có KTC (10/12, `report/320` §37):** mọi nhánh kém S1, kể cả SFT tiếp (−1,48*) ⇒ hại scroll do train thêm; so ck500 chrF/BLEU-4/BERTScore kém*, DPO/GSPO hơn*.
 - Có số test thì ghi vào `HUONG_DA_THU.md`, `report/320`, `report/334` cùng lúc.
 
 ---
@@ -342,7 +344,7 @@ grep -c Overfull main.log                                        # phải là 0
 
 **Kaggle** (30 h GPU/tuần/tài khoản, tối đa 2 phiên GPU cùng lúc, hạn mức làm mới 07:00 VN; CLI
 `kg uyenle|trang|trang2|ca`, xem memory). `kernels logs` rỗng khi đang chạy; không có lệnh huỷ ngoài
-`kernels delete` (mất log). trang2 không có dataset `thesis-score` ⇒ test chạy ở uyenle/trang.
+`kernels delete` (mất log). trang2 có `thesis-score` + `sft-colab-kit` từ 27/11 ⇒ test chạy được ở cả ba tài khoản (adapter của tài khoản khác phải up dataset riêng).
 - Log ngập (tqdm) làm treo commit 7 giờ ⇒ tắt thanh tiến trình, tiến trình con ghi ra tệp, nhịp sống mỗi 2 phút;
   không có nhịp sống sau 4 phút thì dừng.
 - Mọi lệnh dài phải in tiến độ định kỳ, cấm `| tail`. Ô cuối zip riêng thư mục kết quả.

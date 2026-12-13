@@ -16,6 +16,8 @@ md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()
 FILES = ["grpo_luoi.py", "grpo_spice.py", "build_branch_data.py", "grpo_codien.py", "grpo_ppo.py",
          "grpo_moi_b1.py", "grpo_moi_b2.py", "thuong_moi.py", "metric_exec.py", "descriptors_ten.jsonl",
          "grpo_moi_b4.py", "thuong_t6.py"]   # 7/11: B4 + T6 (tu=base không kiểm ở đây: nó ép nạp Qwen 3B thật)
+GV = any(r.startswith("grpo_vang:") for r in RUNS)   # 13/12: câu chuẩn trong nhóm, thêm ô kiểm riêng
+FILES += ["grpo_vang.py"] if GV else []
 MD5 = {f: md5(os.path.join(H, "ds", f) if os.path.exists(os.path.join(H, "ds", f)) else os.path.join(H, f"kit_{user}", f)) for f in FILES}
 BASE = ("grpo_luoi.py", "grpo_spice.py", "build_branch_data.py")
 
@@ -100,6 +102,7 @@ def tep_cua(r):   # chép đúng luật chọn script của make_nb.py
     if al in ("ppo", "a2c"): return "grpo_ppo.py"
     assert ok.get("tu") != "base", "tu=base không kiểm được trên CPU"
     if al in B4: return "grpo_moi_b4.py"
+    if al == "grpo_vang": return "grpo_vang.py"
     if rw in T6: return "thuong_t6.py"
     if al in B1: return "grpo_moi_b1.py"
     if al in B2 or rw == "bcmr": return "grpo_moi_b2.py"
@@ -107,7 +110,7 @@ def tep_cua(r):   # chép đúng luật chọn script của make_nb.py
     return "grpo_codien.py" if al in CD or set(ok) - {{"tag"}} or (al != "grpo" and rw != "spice") else "grpo_luoi.py"
 for f, a in (("grpo_luoi.py", "--selftest-algo"), ("grpo_codien.py", "--selftest-algo"), ("grpo_ppo.py", "--selftest-algo"),
              ("grpo_moi_b1.py", "--selftest-algo"), ("grpo_moi_b2.py", "--selftest-algo"), ("grpo_moi_b4.py", "--selftest-algo"),
-             ("thuong_t6.py", "--selftest-t6")):
+             ("thuong_t6.py", "--selftest-t6")) + ((("grpo_vang.py", "--selftest-algo"),) if os.path.exists(f"{{S}}/grpo_vang.py") else ()):
     r = subprocess.run([sys.executable, f, a], cwd=S, capture_output=True, text=True)
     print(f, a, "ma", r.returncode, (r.stdout + r.stderr)[-300:], flush=True); assert r.returncode == 0
 KQ = {{}}
@@ -132,7 +135,7 @@ for r in RUNS:
     KQ[r] = dict(ma=p.returncode, buoc=buoc, giay=round(time.time() - t), dat=dat)
     print(f"{{(time.time()-T0)/60:5.1f}} ph · {{'DAT ' if dat else 'LOI '}} {{r}} · ma {{p.returncode}} · buoc {{buoc}} · {{KQ[r]['giay']}} s", flush=True)
     for l in L:
-        if l.startswith(("[đè cấu hình]", "[cấu hình]", "[PPO]", "[bertscore]", "[cider]", "[moi_b4]", "[dpo_semi]", "[moi_b1]")) or "num_iterations" in l: print("     ", l[:220], flush=True)
+        if l.startswith(("[đè cấu hình]", "[cấu hình]", "[PPO]", "[bertscore]", "[cider]", "[moi_b4]", "[dpo_semi]", "[moi_b1]", "[vang]", "    ★", "      r ")) or "num_iterations" in l: print("     ", l[:220], flush=True)
     if h:
         print("      log cuoi:", {{k: (round(v, 4) if isinstance(v, float) else v) for k, v in h[-1].items()
               if k.startswith(("reward", "luoi", "loss", "kl", "clip", "step", "frac"))}}, flush=True)
@@ -142,7 +145,28 @@ shutil.make_archive(f"{{W}}/thu_cpu", "zip", OUT)
 print("\\nTONG:", sum(v["dat"] for v in KQ.values()), "/", len(KQ), "dat", flush=True)
 assert all(v["dat"] for v in KQ.values()), [k for k, v in KQ.items() if not v["dat"]]
 '''
-cells = [{"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": c.splitlines(True)} for c in (C1, C2)]
+C_GV = '''# GV: (1) mọi câu chuẩn của 1.000 câu nhắc ck500 mã hoá rồi giải mã lại y nguyên bằng bộ mã hoá Qwen2.5-VL thật;
+# (2) mô hình tí hon: log pi(câu chuẩn) tăng sau 3 bước
+sys.path.insert(0, S)
+import grpo_spice as GS
+from transformers import AutoTokenizer
+tk = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-VL-3B-Instruct")
+assert tk.eos_token == "<|im_end|>", tk.eos_token
+rows, bo = GS.dung_hang(B, n=GS.N_PROMPT, dai_nhat=0, seed=GS.SEED)
+k = [p for p in glob.glob("/kaggle/input/**/prompt_keys_ck500.json", recursive=True) if "/notebooks/" not in p]
+assert [r["key"] for r in rows] == json.load(open(k[0])), "DUNG: khac 1.000 cau nhac ck500"
+L = []
+for r in rows:
+    g = r["gold"].strip(); ids = tk(g, add_special_tokens=False)["input_ids"] + [tk.eos_token_id]
+    assert tk.batch_decode([ids], skip_special_tokens=True)[0].strip() == g, repr(g)
+    L.append(len(ids))
+L.sort(); print(f"ma hoa cau chuan: {len(rows)}/{len(rows)} khu hoi · so token trung vi {L[len(L)//2]} · P99 {L[int(.99*len(L))]} · max {L[-1]}", flush=True)
+sp = GS.spice_batch([r["gold"] for r in rows], [r["gold"] for r in rows])
+print("SPICE(chuan, chuan) < 0.999:", sum(x < .999 for x in sp), "/", len(sp), "· vi du", [(r["action_type"], r["gold"]) for r, x in zip(rows, sp) if x < .999][:8], flush=True)
+r = subprocess.run([sys.executable, "grpo_vang.py", "--selftest-cpu", "--out", f"{OUT}/gv_cpu"], cwd=S, capture_output=True, text=True, env={**os.environ, "CUDA_VISIBLE_DEVICES": ""})
+print((r.stdout + r.stderr)[-3500:], flush=True); assert r.returncode == 0, "DUNG: selftest-cpu GV"
+'''
+cells = [{"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": c.splitlines(True)} for c in (C1, *((C_GV,) if GV else ()), C2)]
 nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
       "nbformat": 4, "nbformat_minor": 5}
 d = os.path.join(H, f"k_{name}")
