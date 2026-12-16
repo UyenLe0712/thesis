@@ -20,12 +20,17 @@ R = os.path.join(H, "..", "runs")
 ACU = {t: f"acu/gen/out/score_{f}_acu_raw.jsonl" for t, f in
        (("câu chuẩn", "gold"), ("Base", "base"), ("S1/101", "s1"), ("ck500", "ck500"),
         ("ck500/202", "ck500_s202"), ("ACE", "r3"), ("ra_k4", "ra_k4"))}
+# 13/12: ba nhánh chấm thêm (report/ACTION_ACU_BA_NHANH_13_12_2026.md)
+ACU.update({t: f"acu/ba_nhanh_13_12/out/score_{f}_acu_raw.jsonl" for t, f in
+            (("SFT tiếp", "sft_tiep"), ("A/A", "aa"), ("xao101", "xao101"))})
 CHINH = {"câu chuẩn": "score_ceiling_human_raw.jsonl", "Base": "score_base_raw.jsonl",
          "S1/101": "score_s1_seed101_raw.jsonl", "ck500": "grpo_spice/score_ck500_test_raw.jsonl",
          "ck500/202": "grpo_spice/s202_24_10/score_ck500_s202_test_raw.jsonl",
          "ACE": "ra304_luat/score_R3_test_raw.jsonl"}
 SO = [("ck500", "S1/101"), ("ck500/202", "S1/101"), ("ck500/202", "ck500"), ("ACE", "S1/101"),
-      ("ACE", "ck500"), ("ra_k4", "S1/101"), ("S1/101", "Base"), ("ck500", "Base"), ("câu chuẩn", "S1/101")]
+      ("ACE", "ck500"), ("ra_k4", "S1/101"), ("S1/101", "Base"), ("ck500", "Base"), ("câu chuẩn", "S1/101"),
+      ("ck500", "SFT tiếp"), ("ck500/202", "SFT tiếp"), ("A/A", "SFT tiếp"), ("ck500", "xao101"), ("A/A", "xao101"), ("ck500/202", "xao101"),
+      ("SFT tiếp", "S1/101"), ("A/A", "S1/101"), ("xao101", "S1/101"), ("SFT tiếp", "xao101"), ("ck500", "A/A")]
 
 
 def nap(f, tien_to):
@@ -77,6 +82,19 @@ def main():
             print(f"  {t:10s} exec {v['exec'][0]:6.2f} [{v['exec'][1]:6.2f}; {v['exec'][2]:6.2f}]  AitW-kc {v['aitw'][0]:6.2f}")
         for k, g in o["so"].items():
             print(f"  {k:28s} {g['delta']:+6.2f} [{g['lo']:+6.2f}; {g['hi']:+6.2f}]  cứu {g['cuu']:4d} phá {g['pha']:4d}  p {g['p']:.2g}")
+    # phân rã exec: bước đổi do đúng/sai loại thao tác và bước đổi do trỏ sang phần tử khác (cùng cách research_notes vòng 3, script 21)
+    RW = {t: {(str(r["episode_id"]), str(r["step_id"])): r for r in map(json.loads, open(os.path.join(R, f), encoding="utf-8"))} for t, f in ACU.items()}
+    out["ACU"]["phan_ra"] = {}
+    print("\n== phân rã (bước cứu − phá)")
+    for a, b in SO:
+        x = {"loai": 0, "phan_tu": 0}
+        for k in RW[a]:
+            e = int(RW[a][k].get("executable", 0) or 0) - int(RW[b][k].get("executable", 0) or 0)
+            x["phan_tu" if bool(RW[a][k].get("action_ok")) == bool(RW[b][k].get("action_ok")) else "loai"] += e
+        out["ACU"]["phan_ra"][f"{a} − {b}"] = x
+        print(f"  {a} − {b}: loại {x['loai']:+d} ({100*x['loai']/1484:+.2f}) · phần tử {x['phan_tu']:+d} ({100*x['phan_tu']/1484:+.2f})")
+    out["ACU"]["dung_loai"] = {t: round(100 * sum(bool(r.get("action_ok")) for r in v.values()) / len(v), 2) for t, v in RW.items()}
+    print("đúng loại thao tác", out["ACU"]["dung_loai"])
     # ACE: số bước luật R3 lấy câu ra_k4
     P = {t: {(str(d["episode_id"]), str(d["step_id"])): d.get("pred", d.get("sent"))
              for d in map(json.loads, open(os.path.join(R, f"acu/gen/out/pred_{f}_acu.jsonl"), encoding="utf-8"))}

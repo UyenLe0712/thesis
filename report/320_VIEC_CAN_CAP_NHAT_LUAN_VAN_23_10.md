@@ -1700,3 +1700,56 @@ Nguồn: `report/ACTION_H0_LICH_SU_12_12_2026.md` §5 · `harness/doc_h0.py` →
 | lịch sử rỗng | 41,03 | −19,63 [−21,70; −17,56] | −15,42 [−17,38; −13,46] | **+1,08 [+0,33; +1,85]** p = 0,003 |
 
 - Viết được: *"ck500 hơn S1 có ý nghĩa ở cả ba điều kiện lịch sử (câu chuẩn, tự sinh, rỗng): +1,55, +1,48, +1,08."* Vẫn là một hạt giống, cùng bộ trỏ; không gọi đây là ba lần tái lập độc lập.
+
+## 41. ACU: SFT tiếp, A/A và xao101 (14/12/2026): phải sửa cách diễn giải mức +4,58
+
+Nguồn: `report/ACTION_ACU_BA_NHANH_13_12_2026.md` §4 · `harness/doc_acu.py` → `runs/acu/ket_qua_acu.json`. Kernel `trangphuongngoc/acu-3nhanh`, kiểm bộ chấm 10/10.
+
+| 1.484 bước chạm | exec | − S1/101 | − SFT tiếp |
+|---|---|---|---|
+| ck500 | 56,74 | +4,58 [+3,17; +6,05] | +1,08 [0,00; +2,13] p = 0,068 |
+| A/A | 56,27 | +4,11 [+2,86; +5,43] | +0,61 [−0,34; +1,59] |
+| ck500/202 | 56,20 | +4,04 [+2,66; +5,48] | +0,54 [−0,54; +1,65] |
+| SFT tiếp | 55,66 | **+3,50 [+2,37; +4,68]** | - |
+| xao101 | 51,48 | −0,67 [−1,28; −0,13] | −4,18 [−5,46; −2,94] |
+
+- **Phải thêm hàng SFT tiếp vào bảng ACU ở ch6** và sửa các chỗ dùng +4,58 như bằng chứng cho riêng GRPO-SPICE (trang thông tin, ch1, ch6, ch7). 3,50 trong
+  4,58 điểm có được chỉ bằng huấn luyện tiếp có giám sát trên cùng 1.000 câu nhắc; luật ghi trước không cho viết "RL hơn SFT tiếp ở tác vụ chưa thấy".
+- Viết được: *"Trên các tác vụ S1 chưa gặp, GRPO-SPICE cao hơn nhánh có phần thưởng ghép ngẫu nhiên 5,26 điểm [+3,81; +6,79], cho thấy mức tăng đến từ nội dung
+  phần thưởng. Huấn luyện tiếp có giám sát trên cùng dữ liệu cũng cao hơn S1 3,50 điểm; GRPO-SPICE cao hơn nhánh này 1,08 điểm, chưa có ý nghĩa thống kê."*
+- Phân rã: SFT tiếp sửa loại thao tác +53 bước, phần tử −1. Ba lượt GRPO + SPICE so với SFT tiếp: phần tử +18, +15, +10 bước, loại −2, −6, −2.
+- Gộp 5.947 bước (tính sau khi thấy số): ck500 − SFT tiếp +0,64 [+0,13; +1,15], nhưng A/A −0,17 và ck500/202 −0,03. Nếu nêu thì phải nêu cả ba.
+
+## 42. GV: GRPO + SPICE có câu chuẩn trong nhóm 8 (test 16/12/2026): KHÔNG ĐẠT
+
+Nguồn: `report/ACTION_GV_GRPO_CAU_VANG_13_12_2026.md` §3.A4 (luật ghi trước) · `harness/doc_gv_test.py` → `runs/gv/doc_test_gv.json`. Train ba phiên
+`trangphngngc/luoi-gv-t-1..3` (từ S1, hạt 101, cấu hình ck500, câu thứ 8 của mỗi nhóm thay bằng câu chuẩn có thưởng 1,0), chấm điểm lưu 500
+(md5 `e8342dac…`). Test bước chạm `trangphuongngoc/luoi-test-gv-t2` (kiểm bộ chấm 10/10, kiểm hoà 16/20), bước không chạm `trangphngngc/luoi-nt-gv-t`.
+
+| 4.463 bước chạm | exec | D.3 | AitW đầy đủ | đúng loại |
+|---|---|---|---|---|
+| ck500 | 60,65 | 67,02 | 76,25 | 95,97 |
+| SFT tiếp | 60,16 | 66,64 | 75,71 | 96,15 |
+| A/A | 59,74 | 66,41 | 75,71 | 95,65 |
+| **GV** | **59,74** | 66,21 | 75,26 | 95,25 |
+| S1/101 | 59,11 | 65,49 | 74,37 | 94,35 |
+
+| phép so (exec) | Δ [KTC95] | hơn / kém | p | phân rã: loại · phần tử (bước) |
+|---|---|---|---|---|
+| GV − SFT tiếp | **−0,43 [−0,78; −0,09]** | 24 / 43 | 0,027 | −13 · −6 |
+| GV − ck500 | **−0,92 [−1,46; −0,40]** | 52 / 93 | 0,0008 | −10 · −31 |
+| GV − A/A | +0,00 [−0,53; +0,53] | 72 / 72 | 1 | −2 · +2 |
+| GV − S1/101 | +0,63 [+0,07; +1,21] | 88 / 60 | 0,026 | +19 · +9 |
+
+- **Luật A4 không đạt cả ba điều kiện**: GV thua SFT tiếp có ý nghĩa (cần thắng có ý nghĩa), GV − ck500 âm (cần ≥ 0), phần đổi phần tử so với
+  ck500 −31 bước (cần > 0). Đưa câu chuẩn vào nhóm GRPO không làm mô hình chọn đúng phần tử hơn; kết quả ngang hẳn lượt A/A cùng mã.
+- Exec của GV và A/A trùng đúng 2.666/4.463 bước nhưng 1.154 câu khác nhau, 72 bước hơn và 72 bước kém, D.3 khác (66,21 so với 66,41) ⇒ trùng
+  tổng do tình cờ, không phải chấm nhầm tệp.
+- **Bước không chạm** (2.495 bước, đúng loại thao tác): GV 85,69, ngang S1 (−0,28 [−1,04; +0,48]) nhưng scroll vẫn −2,91 [−4,26; −1,73]; hơn ck500
+  +1,40 [+0,66; +2,15] (scroll +3,31*, back +3,33*) và hơn SFT tiếp +1,20 [+0,61; +1,83] (scroll +4,50*). Câu chuẩn trong nhóm giữ bước không chạm
+  tốt hơn ck500, nhưng không mua được exec ở bước chạm.
+- `report/334` (bang_tong_hop.py) ra GV − SFT tiếp −0,43 [−0,78; −0,07] và đúng loại 95,16 (gom cụm và cách tính đúng loại khác chút); kết luận không đổi.
+- Độ đo văn bản: kernel CPU `trangphngngc/chu-gv-16-12-cpu` (đẩy 16/12 20:50), chưa có số.
+- Viết được (nếu đưa vào phần hướng đã thử): *"Thêm câu chuẩn vào mỗi nhóm 8 mẫu của GRPO (thưởng 1,0) cho exec 59,74, thấp hơn ck500 0,92 điểm
+  [−1,46; −0,40] và thấp hơn SFT tiếp 0,43 điểm [−0,78; −0,09]; bước không chạm được giữ gần mức S1."* Không viết "câu chuẩn giúp giữ bước không
+  chạm" như phát hiện chung khi chỉ có một hạt.

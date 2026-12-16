@@ -333,3 +333,13 @@ User duyệt: sửa mã trước, chạy Kaggle sau.
 
 **11/12 10:23 — `trangphuongngoc/ar-spice-g1-t2-2` COMPLETE**, tải về `runs/ar_spice/g1/ar-spice-g1-t2-2/`. Cả hai arm tới ck500 (mã thoát 0), `[tiếp từ] checkpoint-250`, `[nạp default] |lora_B| 0 → 6,95 / 6,75`; trọng số ck300/400/500 không có giá trị không hữu hạn; `grad_norm` NaN ở 3–4 bước mỗi arm (loss không NaN); `adv_share_navigate_back` 0,03–0,04 < 0,06–0,09 của đặc tả. Chi tiết `runs/ar_spice/g1/README.md`; thư mục `train/` theo đặc tả §7.
 **Chấm DEV-v3 (đặc tả §6.3):** `trangphngngc/ar-dev-g1-b` (arpb_ck500 · m0t4_ck400) đẩy 10:56; `uyenle0712/ar-dev-g1-a` (arpb_ck300 · arpb_ck400) đẩy 14:01 (vòng chờ dataset bị kẹt, đẩy tay). Dataset `ar-dev-v3` trên cả hai tài khoản, 4 adapter, builder `_bundles/ar_dev/make_k.py` với `CK_AR=runs/ar_spice/g1/ar-spice-g1-t2-2`. [suy] ~3,4 h/kernel.
+
+## 23. 16/12 — GV (câu chuẩn trong nhóm GRPO): train xong, đẩy test
+
+- `trangphngngc/luoi-gv-t-3` COMPLETE: đủ 500 bước (`[tiếp từ] …checkpoint-300`, `[nạp default] |lora_B| 0 → 7,30`), 146 s/bước, KL max 0,057; tải `runs/gv/phien3/` (giữ checkpoint-500 không optimizer + final + log). Adapter ck500 md5 `e8342dac…` (= final).
+- **10:32 đẩy** `trangphuongngoc/luoi-test-gv-t2` (full, 4.463 bước chạm, trần 7 h) và `trangphngngc/luoi-nt-gv-t` (nontap, 2.495 bước, trần 4 h); dataset `gv-ck500` trên trang2 và trang. Xong thì áp luật `report/ACTION_GV_GRPO_CAU_VANG_13_12_2026.md` §3.A4.
+- `uyenle0712/h2-train-2` COMPLETE, tải `runs/h2/train2/`: G1 KHÔNG ĐẠT [val] (h2 − tự sinh +0,36 [−0,81; +1,62]); ghi HUONG_DA_THU §2f.
+
+**16/12 20:34 — `luoi-test-gv-t2` và `luoi-nt-gv-t` COMPLETE**, tải `runs/gv/test/`, `runs/gv/nontap/`. Kiểm bộ chấm 10/10, kiểm hoà 16/20, 4.463 + 2.495 câu. Exec GV **59,74**: − SFT tiếp −0,43*, − ck500 −0,92*, phần tử − ck500 −31 ⇒ KHÔNG ĐẠT luật A4 (report/320 §42). Không chạm 85,69. Gen bước chạm 3,63 h + chấm 0,20 h; không chạm 1,90 h.
+
+**16/12 20:50 — đẩy `trangphngngc/chu-gv-16-12-cpu`** (CPU): độ đo văn bản GV so ck500, A/A, S1, SFT tiếp. Dataset `trangphngngc/chu-gv-16-12` (bundle `_bundles/chu_gv_16_12/`, `ds/` gitignore; cache 4 nhánh cũ lấy từ `chu_cache.zip` của chu-lo128-10-12-cpu; tự kiểm mức kho nhánh cũ trùng số đã lưu). [suy] ~30–60 phút.

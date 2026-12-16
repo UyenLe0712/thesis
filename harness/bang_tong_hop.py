@@ -64,6 +64,7 @@ TEST = [
     ("SPICE-MATCH ck400", "sa_spice_v3/test/match/score_match_ck400_test_raw.jsonl", "lưới RL"),   # kernel sa3-test-match 17/11, Colab L4
     ("L1 lọc bằng người nghe + SFT tiếp", "l1_loc/test/score_l1_nghe_test_raw.jsonl", "hướng đã thử"),   # kernel l1-test-t2 12/12; KHÔNG ĐẠT
     ("L1 lọc bằng SPICE + SFT tiếp", "l1_loc/test/score_l1_spice_test_raw.jsonl", "hướng đã thử"),
+    ("GV: GRPO + SPICE có câu chuẩn trong nhóm", "gv/test/score_grpo_vang_spice_101_test_raw.jsonl", "hướng đã thử"),   # kernel luoi-test-gv-t2 16/12, ck500; KHÔNG ĐẠT
     ("TAGE", "tage_test/score_tage_gop_raw.jsonl", "hướng đã thử"),
     ("RAFT", "rd314/E/exec_raft/score_raft_gop_raw.jsonl", "hướng đã thử"),
     ("GRPO-point (chặng ba)", "grpo_point/score_grpo_point_seed101_raw.jsonl", "hướng đã thử"),
@@ -225,6 +226,8 @@ NONTAP = {   # report/279 §4g (ctg_nontap_doc.json)
     # L1 (kernel uyenle0712/l1-nt-u 11–12/12, KTC: harness/doc_l1_test.py → runs/l1_loc/doc_test_l1.json)
     "L1 nghe": (85.73, 81.59, 93.66, 80.77, 95.95, 73.70),
     "L1 spice": (84.33, 78.15, 95.05, 78.54, 96.80, 70.37),
+    # GV (kernel trangphngngc/luoi-nt-gv-t 16/12, KTC: harness/doc_gv_test.py → runs/gv/doc_test_gv.json)
+    "GV": (85.69, 81.06, 94.26, 81.17, 97.44, 70.37),
 }
 
 # ---------------- 4. DEV-v3 ----------------
@@ -646,8 +649,11 @@ ck500 − S1 exec trên AitZ: −0,51 (KTC phủ 0); SPICE +1,10 [+0,53; +1,66].
 | ck500/202 | 56,20 [53,47; 58,91] | 66,37 | 50,07 | 36,08 | 66,30 | 414,32 | 42,15 | 59,40 | 64,59 |
 | ck500 | 56,74 [53,98; 59,49] | 66,91 | 49,85 | 36,64 | 66,38 | 412,72 | 42,25 | 60,06 | 64,64 |
 | ACE | 57,01 [54,21; 59,75] | 66,98 | 50,88 | 37,03 | 67,11 | 425,71 | 43,21 | 60,59 | 65,32 |
+| SFT tiếp (14/12) | 55,66 [52,94; 58,40] | 65,97 | | | | | | | |
+| GRPO + SPICE chạy lại, A/A (14/12) | 56,27 [53,51; 59,02] | 66,58 | | | | | | | |
+| xao101, SPICE ghép ngẫu nhiên (14/12) | 51,48 [48,64; 54,33] | 61,05 | | | | | | | |
 
-ck500 − S1/101 exec trên ACU: **+4,58 [+3,17; +6,05]** p=2,1e−10 · ACE − S1/101 +4,85 · ACE − ck500 +0,27 (phủ 0).
+ck500 − S1/101 exec trên ACU: **+4,58 [+3,17; +6,05]** p=2,1e−10 · ACE − S1/101 +4,85 · ACE − ck500 +0,27 (phủ 0). **SFT tiếp − S1/101 +3,50 [+2,37; +4,68]** · ck500 − SFT tiếp +1,08 [0,00; +2,13] p=0,068 (không loại 0) · A/A − SFT tiếp +0,61 ns · ck500/202 − SFT tiếp +0,54 ns · ck500 − xao101 **+5,26 [+3,81; +6,79]** (report/320 §41).
 
 ## 11. Số dev/val trước đây so với test (cấm trích số dev)
 

@@ -88,3 +88,17 @@ Tự kiểm Kaggle CPU `trangphngngc/luoi-cpu-gv` (13/12): ĐẠT. 1.000/1.000 c
 câu chuẩn ở vị trí 8; log π(câu chuẩn) tăng sau 3 bước trên mô hình tí hon; lượt `grpo` thường chạy cùng mã vẫn đạt.
 
 Smoke A2 `trangphngngc/luoi-gv-t-1` đẩy 07:47 VN 13/12 (trần 1,6 h, chế độ train thật).
+
+### 4.3. A4 (test 16/12/2026): KHÔNG ĐẠT
+
+Train xong ck500 qua ba phiên (`luoi-gv-t-1..3`, phiên 3 nối tiếp từ ck300, `[nạp default] |lora_B| 0 → 7,30`, 146 s/bước, KL max 0,057; thưởng
+0,533 ở bước 1–50 lên 0,559 ở bước 401–500). Test: `trangphuongngoc/luoi-test-gv-t2` (bước chạm, kiểm bộ chấm 10/10, kiểm hoà 16/20) và
+`trangphngngc/luoi-nt-gv-t` (bước không chạm). Đọc bằng `harness/doc_gv_test.py` → `runs/gv/doc_test_gv.json`.
+
+- GV exec **59,74**. GV − SFT tiếp **−0,43 [−0,78; −0,09]** p = 0,027 (luật cần > 0 có ý nghĩa) · GV − ck500 **−0,92 [−1,46; −0,40]** (cần ≥ 0) ·
+  phần đổi phần tử GV − ck500 **−31 bước** (cần > 0) ⇒ không đạt cả ba điều kiện.
+- Báo kèm: GV − A/A +0,00 [−0,53; +0,53] (72 hơn / 72 kém, phần tử +2) · GV − S1 +0,63 [+0,07; +1,21].
+- Bước không chạm: 85,69, ngang S1 (−0,28), hơn ck500 +1,40* và SFT tiếp +1,20*; scroll − S1 −2,91*.
+- Kết luận: câu chuẩn trong nhóm không biến GRPO thành bộ chọn phần tử tốt hơn; kết quả ngang lượt A/A cùng mã. Dừng hướng này, không chạy hạt
+  thứ hai. Muốn thử lại phải có tín hiệu riêng cho phần tử (A0 đã cho thấy lợi thế câu chuẩn ở câu nhắc sai phần tử chỉ cao hơn 14%).
+

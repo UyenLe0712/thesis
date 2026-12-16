@@ -1,6 +1,6 @@
 # 334 — Bảng kết quả tổng hợp (tự sinh)
 
-> **Tệp này do `harness/bang_tong_hop.py` sinh ra — đừng sửa tay.** Cập nhật: thêm nhánh vào danh sách trong script rồi `cd harness && python3 bang_tong_hop.py`. Lần sinh gần nhất: 13/12/2026 00:21 (giờ máy WSL, UTC). Bootstrap B = 10000.
+> **Tệp này do `harness/bang_tong_hop.py` sinh ra — đừng sửa tay.** Cập nhật: thêm nhánh vào danh sách trong script rồi `cd harness && python3 bang_tong_hop.py`. Lần sinh gần nhất: 16/12/2026 13:36 (giờ máy WSL, UTC). Bootstrap B = 10000.
 
 Quy ước: số **test** = tập kiểm AndroidControl của dự án (4.463 bước chạm + 2.495 bước không chạm), trích được. Số **DEV/val** chỉ để chọn nhánh, cấm trích ra bài. Mọi nhánh một hạt giống (101) trừ chỗ ghi khác. KTC95 bootstrap cụm app (test) hoặc cụm episode (DEV-v3); p là McNemar chính xác; * = KTC loại 0.
 
@@ -202,6 +202,7 @@ Tính lại từ tệp thô `*_raw.jsonl` bằng `luat_d3.py` + `luat_aitw_day_d
 | lưới RL | SPICE-MATCH ck400 | 4463 | <u>60,88</u> | <u>67,38</u> | <u>63,54</u> | <u>69,48</u> | <u>69,12</u> | 76,92 | 95,94 |
 | hướng đã thử | L1 lọc bằng người nghe + SFT tiếp | 4463 | 59,42 | 65,83 | 62,04 | 67,65 | 67,29 | 75,15 | 94,67 |
 | hướng đã thử | L1 lọc bằng SPICE + SFT tiếp | 4463 | 60,00 | 66,57 | 62,74 | 68,50 | 68,14 | 76,07 | 96,08 |
+| hướng đã thử | GV: GRPO + SPICE có câu chuẩn trong nhóm | 4463 | 59,74 | 66,21 | 62,40 | 68,05 | 67,67 | 75,26 | 95,16 |
 | hướng đã thử | TAGE | 4463 | 60,23 | 66,44 | 62,69 | 68,74 | 68,43 | 76,07 | 96,53 |
 | hướng đã thử | RAFT | 4463 | 60,23 | 66,52 | 62,81 | 68,54 | 68,23 | 75,87 | 95,56 |
 | hướng đã thử | GRPO-point (chặng ba) | 4463 | 60,07 | 67,04 | 62,96 | 69,37 | 68,90 | **77,30** | <u>98,75</u> |
@@ -256,6 +257,7 @@ Tính lại từ tệp thô `*_raw.jsonl` bằng `luat_d3.py` + `luat_aitw_day_d
 | SPICE-MATCH ck400 | +0,22 [−0,35; +0,81] (85/75) p=0,477 | +1,77* [+1,13; +2,44] (149/70) p=1e-07 | +0,72* [+0,24; +1,20] (77/45) p=0,005 |
 | L1 lọc bằng người nghe + SFT tiếp | −1,23* [−1,78; −0,69] (44/99) p=4,9e-06 | +0,31 [−0,29; +0,92] (93/79) p=0,322 | −0,74* [−1,23; −0,25] (54/87) p=0,007 |
 | L1 lọc bằng SPICE + SFT tiếp | −0,65* [−1,20; −0,09] (61/90) p=0,022 | +0,90* [+0,26; +1,54] (117/77) p=0,005 | −0,16 [−0,61; +0,29] (56/63) p=0,582 |
+| GV: GRPO + SPICE có câu chuẩn trong nhóm | −0,92* [−1,46; −0,40] (52/93) p=0,00083 | +0,63* [+0,07; +1,20] (88/60) p=0,026 | −0,43* [−0,78; −0,07] (24/43) p=0,027 |
 | TAGE | −0,43 [−0,87; +0,02] (48/67) p=0,093 | +1,12* [+0,31; +1,94] (190/140) p=0,007 | +0,07 [−0,61; +0,75] (130/127) p=0,901 |
 | RAFT | −0,43* [−0,82; −0,04] (31/50) p=0,045 | +1,12* [+0,36; +1,88] (158/108) p=0,003 | +0,07 [−0,58; +0,69] (108/105) p=0,891 |
 | GRPO-point (chặng ba) | −0,58 [−1,69; +0,51] (286/312) p=0,307 | +0,96 [−0,16; +2,11] (329/286) p=0,090 | −0,09 [−1,16; +0,95] (292/296) p=0,902 |
@@ -313,6 +315,7 @@ Cùng cách đánh dấu như mục 3.
 | SPICE-MATCH ck400 | 52,59 | <u>38,74</u> | **69,51** | <u>436,26</u> | <u>46,41</u> | 64,07 | **67,96** | chu_match_17_11.json |
 | L1 lọc bằng người nghe + SFT tiếp | chưa có | | | | | | | |
 | L1 lọc bằng SPICE + SFT tiếp | chưa có | | | | | | | |
+| GV: GRPO + SPICE có câu chuẩn trong nhóm | chưa có | | | | | | | |
 | TAGE | - | - | - | - | 45,74 | - | - | report/269 §2 |
 | RAFT | 51,65 | 37,52 | 67,79 | 423,21 | 44,89 | 62,37 | 66,62 | report/314 §2 |
 | GRPO-point (chặng ba) | 49,86 | 37,31 | 68,54 | 402,91 | 42,50 | 61,88 | 66,85 | text_metrics_coco/them.json |
@@ -356,6 +359,7 @@ Phép so ghép cặp có KTC cho độ đo văn bản: report/320 §3.2 (ck500, 
 | REINFORCE++ lô 128 | 85,65 | 81,46 | 93,47 | 80,36 | 96,80 | 72,96 |
 | L1 nghe | 85,73 | 81,59 | 93,66 | 80,77 | 95,95 | 73,70 |
 | L1 spice | 84,33 | 78,15 | 95,05 | 78,54 | 96,80 | 70,37 |
+| GV | 85,69 | 81,06 | 94,26 | 81,17 | 97,44 | 70,37 |
 
 Phép so có KTC: ck500 − S1 toàn bộ −1,68 (cận dưới −2,76), scroll **−6,23 [−8,30; −4,31]**, back −5,93 (report/261 §6); A3 − S1 toàn bộ −1,72 [−2,82; −0,63], scroll −5,30 [−7,19; −3,53] (report/279 §4g). Đợt B5 (12 nhánh): mọi nhánh thấp hơn S1 ở toàn bộ (DPO, GSPO ngang), mọi nhánh giảm scroll (μ=2 ngang); so ck500 chỉ BERTScore, BLEU-4, chrF kém hơn có ý nghĩa, DPO và GSPO hơn; KTC đủ ở report/320 §37. SFT tiếp đo lại 9/12 (kernel luoi-nt-sfttiep-t): 84,49, − S1 −1,48 [−2,45; −0,55], − ck500 +0,20 [−0,52; +0,92]. Lô 128 (10/12, kernel luoi-nt-b5l-t): GRPO lô 128 − S1 −0,36 [−0,99; +0,26], REINFORCE++ lô 128 − S1 −0,32 [−1,00; +0,36] (ngang, scroll vẫn −2,12* / −2,52*); − ck500 +1,32 [+0,45; +2,21] / +1,36 [+0,50; +2,22]; report/320 §38b.
 
@@ -518,8 +522,11 @@ ck500 − S1 exec trên AitZ: −0,51 (KTC phủ 0); SPICE +1,10 [+0,53; +1,66].
 | ck500/202 | 56,20 [53,47; 58,91] | 66,37 | 50,07 | 36,08 | 66,30 | 414,32 | 42,15 | 59,40 | 64,59 |
 | ck500 | 56,74 [53,98; 59,49] | 66,91 | 49,85 | 36,64 | 66,38 | 412,72 | 42,25 | 60,06 | 64,64 |
 | ACE | 57,01 [54,21; 59,75] | 66,98 | 50,88 | 37,03 | 67,11 | 425,71 | 43,21 | 60,59 | 65,32 |
+| SFT tiếp (14/12) | 55,66 [52,94; 58,40] | 65,97 | | | | | | | |
+| GRPO + SPICE chạy lại, A/A (14/12) | 56,27 [53,51; 59,02] | 66,58 | | | | | | | |
+| xao101, SPICE ghép ngẫu nhiên (14/12) | 51,48 [48,64; 54,33] | 61,05 | | | | | | | |
 
-ck500 − S1/101 exec trên ACU: **+4,58 [+3,17; +6,05]** p=2,1e−10 · ACE − S1/101 +4,85 · ACE − ck500 +0,27 (phủ 0).
+ck500 − S1/101 exec trên ACU: **+4,58 [+3,17; +6,05]** p=2,1e−10 · ACE − S1/101 +4,85 · ACE − ck500 +0,27 (phủ 0). **SFT tiếp − S1/101 +3,50 [+2,37; +4,68]** · ck500 − SFT tiếp +1,08 [0,00; +2,13] p=0,068 (không loại 0) · A/A − SFT tiếp +0,61 ns · ck500/202 − SFT tiếp +0,54 ns · ck500 − xao101 **+5,26 [+3,81; +6,79]** (report/320 §41).
 
 ## 11. Số dev/val trước đây so với test (cấm trích số dev)
 
