@@ -230,6 +230,8 @@ Số dưới đây là **log train**, không phải số test. Có số test th�
 | Pixtral-12B người nghe | 8,0 do lỗi định dạng | report/155 |
 | Phi-Ground-4B | đã chạy ở dụng cụ khác (`runs/phiground`) | report/320 §4 |
 
+**Chấm lại lưới thuật toán RL theo 4 nhóm metric (23/12, xong, 0 GPU):** 17 cấu hình, thêm GA (điểm trong hộp, không xét câu chữ) và F1 thao tác. So A/A sau Holm: Exec-Voronoi chỉ GRPO lượt gốc +0,92 và SCST +0,81; GA chỉ SAPO −1,05; Exec-Box không có. Đổi metric không tách được các thuật toán. Đừng chạy lại; `report/RL_4_METRIC.md`, report/320 §43.
+
 ### 2h. Bước không chạm của lưới RL đợt B5 (9–10/12/2026; 2.495 bước, đúng loại thao tác)
 
 Mọi nhánh sau S1 kém S1 (S1 85,97); kể cả SFT tiếp 84,49 (− S1 −1,48 [−2,45; −0,55], scroll −7,42) ⇒ hại scroll chủ yếu do train thêm, không riêng RL. So ck500 (84,29): chrF −1,28*, BLEU-4 −1,24*, BERTScore −0,88* kém hơn; DPO +1,16* và GSPO +1,28* hơn; còn lại ngang. Không nhánh nào bằng S1 ở scroll trừ GRPO μ=2 (−1,06, phủ 0). Lô 128 (11/12, report/320 §38b): ngang S1 ở toàn bộ như DPO/GSPO, hơn ck500 +1,32*/+1,36*, scroll −2,12*/−2,52* ⇒ ít rời S1 thì ít hại, không phải lợi thế của lô lớn. Chi tiết report/320 §37; kiểm hoà sinh lại 16/20 (phải khai). Đừng chạy lại.

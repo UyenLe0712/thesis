@@ -1753,3 +1753,14 @@ Nguồn: `report/ACTION_GV_GRPO_CAU_VANG_13_12_2026.md` §3.A4 (luật ghi trư�
 - Viết được (nếu đưa vào phần hướng đã thử): *"Thêm câu chuẩn vào mỗi nhóm 8 mẫu của GRPO (thưởng 1,0) cho exec 59,74, thấp hơn ck500 0,92 điểm
   [−1,46; −0,40] và thấp hơn SFT tiếp 0,43 điểm [−0,78; −0,09]; bước không chạm được giữ gần mức S1."* Không viết "câu chuẩn giúp giữ bước không
   chạm" như phát hiện chung khi chỉ có một hạt.
+
+## 43. Lưới thuật toán RL chấm theo 4 nhóm metric (23/12/2026)
+
+Bảng đầy đủ, KTC và mã: `report/RL_4_METRIC.md`; chỉ dẫn: `report/ACTION_RL_4_METRIC_23_12_2026.md`. Tính lại từ tệp thô trên Kaggle CPU
+(`trangphngngc/rl-4-metric-23-12-cpu`), không train, không sinh câu. 17 cấu hình, 4.463 bước chạm; Exec-Voronoi khớp `report/334` cả điểm, KTC và p.
+
+- So A/A (59,74), Holm trên 16 phép so: Exec-Voronoi chỉ GRPO lượt gốc (+0,92) và SCST (+0,81) còn ý nghĩa; GA (điểm trong hộp, không xét câu chữ) chỉ
+  SAPO (−1,05); Exec-Box (= D.3) không có cấu hình nào.
+- Exec-Voronoi là metric chính; GA, Exec-Box, F1 thao tác thêm sau khi đã xem kết quả ⇒ chỉ là phân tích thăm dò. Không viết thuật toán nào "tốt nhất".
+- F1 thao tác: bộ phân loại từ khoá chưa kiểm định, Macro-F1 dựa vào 17 bước long_press ⇒ chưa đưa vào luận văn khi chưa duyệt 50 câu ở mục b7.
+- Còn thiếu bước không chạm của A/A, REINFORCE, SCST, RLOO, PPO (hai λ); cần GPU.
