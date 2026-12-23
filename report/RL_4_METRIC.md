@@ -8,7 +8,7 @@ Tập test có 4.463 bước chạm. Mỗi cấu hình trong bảng là một l�
 
 ## Tóm tắt kết quả
 
-(Mục này viết tay sau khi chạy, mọi con số lấy từ các bảng bên dưới. Phần còn lại do script sinh.)
+(Mục này và mục "Bảng so với GRPO lượt gốc" được thêm sau khi chạy, mọi con số lấy từ các bảng bên dưới. Phần còn lại do script sinh.)
 
 Mốc so chính là GRPO chạy lại cùng công thức (A/A), Exec-Voronoi 59,74.
 
@@ -24,6 +24,33 @@ Mốc so chính là GRPO chạy lại cùng công thức (A/A), Exec-Voronoi 59,
 - **Lời văn.** Trong các lượt RL, BLEU-4 từ 50,67 đến 52,97, ROUGE-L từ 67,00 đến 68,70, BERTScore từ 65,90 đến 67,25. Số chép từ `report/334`, không có KTC.
 - **Chưa có số** cho bước Back, scroll, nhập chữ ở 6 cấu hình: GRPO A/A, REINFORCE-EMA, SCST, RLOO, PPO λ = 1, PPO λ = 0,95. Muốn có phải sinh câu bằng GPU.
 - **Lỗi đã thấy của bộ phân loại thao tác:** câu "Long press on the back space key" bị nhận thành navigate_back vì có chữ "back" (bảng b7, dòng 47 đến 49). 50 câu ở b7 còn chờ người dùng duyệt.
+
+## Bảng so với GRPO lượt gốc
+
+Xếp theo Exec-Voronoi. **Đậm** là số cao nhất cột trong 17 cấu hình, không phải so với công trình khác. Trong ngoặc là chênh so với GRPO lượt gốc; `*` là KTC 95% của chênh lệch không chứa 0. p là McNemar chính xác, chưa hiệu chỉnh Holm. Số lấy từ các bảng b1 đến b6.
+
+| Cấu hình | Exec-Voronoi (chính) | Chênh so lượt gốc [KTC 95%] | p | GA | Exec-Box | F1 chạm | BLEU-4 | ROUGE-L | BERTScore |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| GRPO lượt gốc | **60,65** | mốc so | - | **67,94** | **67,02** | 96,91 | 52,36 | 68,36 | 67,07 |
+| SCST | 60,54 | −0,11 [−0,55; +0,33] | 0,694 | 67,76 (−0,18) | 66,88 (−0,13) | 96,82 | 51,97 | **68,70** | **67,25** |
+| CISPO | 60,21 | −0,45 [−1,03; +0,13] | 0,154 | 67,65 (−0,29) | 66,73 (−0,29) | 96,89 | 52,41 | 68,21 | 67,10 |
+| SFT-cont (mốc, không RL) | 60,16 | −0,49 [−1,06; +0,09] | 0,109 | 67,58 (−0,36) | 66,64 (−0,38) | 97,00 | 52,07 | 68,55 | 67,05 |
+| PPO λ=1 | 60,07 | −0,58* [−1,14; −0,02] | 0,058 | 67,76 (−0,18) | 66,77 (−0,25) | 97,04 | 50,70 | 68,25 | 66,78 |
+| DAPO | 60,03 | −0,63* [−1,14; −0,12] | 0,020 | 67,22 (−0,72*) | 66,32 (−0,69*) | **97,16** | 52,45 | 68,49 | 67,00 |
+| REINFORCE-EMA | 60,00 | −0,65* [−1,13; −0,18] | 0,009 | 67,38 (−0,56*) | 66,41 (−0,60*) | 96,65 | 52,52 | 67,97 | 66,76 |
+| Dr.GRPO | 60,00 | −0,65* [−1,12; −0,19] | 0,009 | 67,44 (−0,49*) | 66,48 (−0,54*) | 96,65 | 52,10 | 68,24 | 66,96 |
+| PPO λ=0,95 | 59,98 | −0,67* [−1,23; −0,09] | 0,026 | 67,35 (−0,58) | 66,26 (−0,76*) | 96,70 | 50,67 | 67,96 | 66,54 |
+| REINFORCE++ | 59,89 | −0,76* [−1,25; −0,28] | 0,003 | 67,29 (−0,65*) | 66,30 (−0,72*) | 96,78 | 51,85 | 68,26 | 66,85 |
+| GRPO chạy lại (A/A) | 59,74 | −0,92* [−1,36; −0,48] | 5,5e-05 | 67,42 (−0,52*) | 66,41 (−0,60*) | 96,71 | **52,97** | 68,44 | 67,09 |
+| GRPO μ=2 | 59,71 | −0,94* [−1,50; −0,37] | 0,001 | 67,15 (−0,78*) | 65,74 (−1,28*) | 95,61 | 50,84 | 67,00 | 65,90 |
+| GSPO | 59,49 | −1,17* [−1,66; −0,67] | 5,9e-06 | 66,97 (−0,96*) | 65,83 (−1,19*) | 95,90 | 51,15 | 67,39 | 66,26 |
+| RLOO | 59,44 | −1,21* [−1,74; −0,71] | 4,2e-06 | 67,06 (−0,87*) | 65,81 (−1,21*) | 95,86 | 52,00 | 67,33 | 66,31 |
+| DPO trực tuyến | 59,44 | −1,21* [−1,73; −0,71] | 3,5e-06 | 66,77 (−1,17*) | 65,70 (−1,32*) | 95,99 | 51,93 | 67,78 | 66,61 |
+| S1 (mốc, không RL) | 59,11 | −1,55* [−2,33; −0,80] | 1,5e-05 | 66,79 (−1,14*) | 65,49 (−1,52*) | 95,86 | 51,56 | 67,35 | 66,33 |
+| SAPO | 58,79 | −1,86* [−2,53; −1,19] | 1,1e-07 | 66,37 (−1,57*) | 65,38 (−1,64*) | 96,89 | 51,12 | 67,54 | 66,08 |
+
+- GRPO lượt gốc có số cao nhất ở cả ba metric vị trí. SCST, CISPO và SFT-cont không khác lượt gốc có ý nghĩa ở cả ba metric này.
+- Lượt GRPO chạy lại cùng công thức vẫn thấp hơn lượt gốc 0,92 điểm Exec-Voronoi. Lượt gốc chạy bằng mã và thư viện khác, nên một phần khoảng cách với các thuật toán khác có thể đến từ đó chứ không từ thuật toán.
 
 ## (a) Bảng ngắn
 
