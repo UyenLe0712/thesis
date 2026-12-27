@@ -1,0 +1,895 @@
+[AR-SPICE ar-spice-1] arm AR · seed 101 · xuất phát /tmp/sft_cont_merged
+[trọng số] tắt · tap 1.0000 · wait 1.0000 · scroll 2.1465 · open_app 2.7051 · input_text 3.0000 · navigate_back 3.0000 · số câu nhắc {'input_text': 49, 'navigate_back': 39, 'open_app': 85, 'scroll': 135, 'tap': 622, 'wait': 70}
+[cấu hình] seed 101 · thuật toán grpo · thưởng spice
+trl 0.29.1 · transformers 5.20.2 · peft 0.21.2 · torch 2.11.0+cu130
+[nạp] /tmp/sft_cont_merged · dtype torch.float16 · 4-bit False · Tesla T4
+[LoRA mới] tham số học 14,966,784 · S1 có 14,966,784
+[câu nhắc] 1000 · bỏ {'nguon': 'train_v3.jsonl'} · n_char max 1422
+GRPOConfig: {'num_generations': 8, 'per_device_train_batch_size': 4, 'gradient_accumulation_steps': 4, 'generation_batch_size': 16, 'steps_per_generation': 4, 'num_iterations': 1, 'max_completion_length': 96, 'temperature': 1.0, 'top_p': 1.0, 'top_k': 0, 'beta': 0.04, 'learning_rate': 1e-05, 'loss_type': 'dapo', 'scale_rewards': 'group', 'max_steps': 500, 'bf16': False, 'fp16': True}
+[chặn NaN] remove_invalid_values=True khi sinh
+[sinh theo khúc] bật, mỗi khúc ≤ 8 chuỗi
+[tiếp từ] /kaggle/working/ar_ar_101/checkpoint-275
+[nạp default] 504 tensor · |lora_B| 0.0000 → 7.3078 · khoá lạ 0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[sinh theo khúc] 16 chuỗi → 2 khúc ≤ 8
+PTBTokenizer tokenized 223 tokens at 3276.48 tokens per second.
+PTBTokenizer tokenized 167 tokens at 3090.07 tokens per second.
+  [spice 1] 16 câu · 11 s
+  [khoá jar] ['image_id', 'ref_tuples', 'scores', 'test_tuples'] · mẫu test_tuples: [{"tuple": ["corner"], "truth_value": true}, {"tuple": ["corner", "of", "screen"], "truth_value": true}]
+[AR] lần 1 · 16 câu · 10.9s · thưởng TB 0.447 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2575.08 tokens per second.
+PTBTokenizer tokenized 115 tokens at 2374.33 tokens per second.
+{'loss': '-0.1901', 'grad_norm': '1.362', 'learning_rate': '1e-05', 'num_tokens': '6.566e+06', 'completions/mean_length': '10.56', 'completions/min_length': '3', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.56', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.4467', 'rewards/r_ar/std': '0.3544', 'reward': '0.4467', 'reward_std': '0.3544', 'frac_reward_zero_std': '0', 'kl': '0.04795', 'entropy': '0.4365', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140', 'epoch': '0.552'}
+  [spice 2] 16 câu · 10 s
+[AR] lần 2 · 16 câu · 10.3s · thưởng TB 0.429 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2682.54 tokens per second.
+PTBTokenizer tokenized 146 tokens at 2583.87 tokens per second.
+{'loss': '-0.03904', 'grad_norm': '1.467', 'learning_rate': '1e-05', 'num_tokens': '6.591e+06', 'completions/mean_length': '7.25', 'completions/min_length': '6', 'completions/max_length': '9', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '9', 'rewards/r_ar/mean': '0.4292', 'rewards/r_ar/std': '0.3573', 'reward': '0.4292', 'reward_std': '0.3573', 'frac_reward_zero_std': '0.5', 'kl': '0.02701', 'entropy': '0.4502', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.5', 'epoch': '0.554'}
+  [spice 3] 16 câu · 11 s
+[AR] lần 3 · 16 câu · 10.8s · thưởng TB 0.193 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3236.85 tokens per second.
+PTBTokenizer tokenized 124 tokens at 2741.46 tokens per second.
+{'loss': '0.02465', 'grad_norm': '0.6941', 'learning_rate': '1e-05', 'num_tokens': '6.614e+06', 'completions/mean_length': '9.188', 'completions/min_length': '5', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.188', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.1931', 'rewards/r_ar/std': '0.09643', 'reward': '0.1931', 'reward_std': '0.09643', 'frac_reward_zero_std': '0.5', 'kl': '0.005535', 'entropy': '0.3201', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.2', 'epoch': '0.556'}
+  [spice 4] 16 câu · 11 s
+[AR] lần 4 · 16 câu · 11.5s · thưởng TB 0.178 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3120.72 tokens per second.
+PTBTokenizer tokenized 187 tokens at 3542.15 tokens per second.
+{'loss': '0.03121', 'grad_norm': '1.488', 'learning_rate': '1e-05', 'num_tokens': '6.637e+06', 'completions/mean_length': '7.875', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.875', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.1782', 'rewards/r_ar/std': '0.169', 'reward': '0.1782', 'reward_std': '0.169', 'frac_reward_zero_std': '0', 'kl': '0.02523', 'entropy': '0.679', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.1', 'epoch': '0.558'}
+  [spice 5] 16 câu · 15 s
+[AR] lần 5 · 16 câu · 15.6s · thưởng TB 0.801 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 10.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2112.85 tokens per second.
+PTBTokenizer tokenized 123 tokens at 2648.09 tokens per second.
+{'loss': '-1.211e-05', 'grad_norm': '1.157', 'learning_rate': '1e-05', 'num_tokens': '6.66e+06', 'completions/mean_length': '12.25', 'completions/min_length': '7', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.25', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '20', 'rewards/r_ar/mean': '0.8013', 'rewards/r_ar/std': '0.1755', 'reward': '0.8013', 'reward_std': '0.1755', 'frac_reward_zero_std': '0.5', 'kl': '0.009975', 'entropy': '0.2475', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.1', 'epoch': '0.56'}
+  [spice 6] 16 câu · 11 s
+[AR] lần 6 · 16 câu · 11.1s · thưởng TB 0.684 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 90 tokens at 1977.05 tokens per second.
+PTBTokenizer tokenized 128 tokens at 2419.80 tokens per second.
+{'loss': '0.2283', 'grad_norm': '1.943', 'learning_rate': '1e-05', 'num_tokens': '6.685e+06', 'completions/mean_length': '7.812', 'completions/min_length': '6', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.812', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.684', 'rewards/r_ar/std': '0.283', 'reward': '0.684', 'reward_std': '0.283', 'frac_reward_zero_std': '0', 'kl': '0.02067', 'entropy': '0.4103', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.9', 'epoch': '0.562'}
+  [spice 7] 15 câu · 11 s
+[AR] lần 7 · 16 câu · 11.3s · thưởng TB 0.419 · {SPICE: 0, định tuyến: 15, rỗng: 1} · số từ TB 7.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 2065.40 tokens per second.
+PTBTokenizer tokenized 141 tokens at 2855.77 tokens per second.
+{'loss': '0.05338', 'grad_norm': '1.237', 'learning_rate': '1e-05', 'num_tokens': '6.709e+06', 'completions/mean_length': '8.25', 'completions/min_length': '1', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.25', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.4189', 'rewards/r_ar/std': '0.4103', 'reward': '0.4189', 'reward_std': '0.4103', 'frac_reward_zero_std': '0', 'kl': '0.01557', 'entropy': '0.5263', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.3', 'epoch': '0.564'}
+  [spice 8] 16 câu · 11 s
+[AR] lần 8 · 16 câu · 10.8s · thưởng TB 0.687 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2109.95 tokens per second.
+PTBTokenizer tokenized 125 tokens at 2452.76 tokens per second.
+{'loss': '0.1243', 'grad_norm': '1.223', 'learning_rate': '1e-05', 'num_tokens': '6.733e+06', 'completions/mean_length': '8.875', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.875', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.6868', 'rewards/r_ar/std': '0.2047', 'reward': '0.6868', 'reward_std': '0.2047', 'frac_reward_zero_std': '0', 'kl': '0.02236', 'entropy': '0.3032', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.9', 'epoch': '0.566'}
+  [spice 9] 16 câu · 12 s
+[AR] lần 9 · 16 câu · 12.4s · thưởng TB 0.646 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 6.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2277.53 tokens per second.
+PTBTokenizer tokenized 128 tokens at 2267.86 tokens per second.
+{'loss': '0.3293', 'grad_norm': '2.923', 'learning_rate': '1e-05', 'num_tokens': '6.756e+06', 'completions/mean_length': '7.938', 'completions/min_length': '4', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.938', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.6458', 'rewards/r_ar/std': '0.3319', 'reward': '0.6458', 'reward_std': '0.3319', 'frac_reward_zero_std': '0', 'kl': '0.07447', 'entropy': '0.5859', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.7', 'epoch': '0.568'}
+  [spice 10] 16 câu · 11 s
+[AR] lần 10 · 16 câu · 11.0s · thưởng TB 0.483 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3233.85 tokens per second.
+PTBTokenizer tokenized 131 tokens at 2220.78 tokens per second.
+{'loss': '0.1975', 'grad_norm': '1.084', 'learning_rate': '1e-05', 'num_tokens': '6.781e+06', 'completions/mean_length': '9.375', 'completions/min_length': '6', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.375', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.4833', 'rewards/r_ar/std': '0.4422', 'reward': '0.4833', 'reward_std': '0.4422', 'frac_reward_zero_std': '0', 'kl': '0.01783', 'entropy': '0.5295', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.1', 'epoch': '0.57'}
+  [spice 11] 16 câu · 11 s
+[AR] lần 11 · 16 câu · 11.4s · thưởng TB 0.209 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 2790.94 tokens per second.
+PTBTokenizer tokenized 156 tokens at 3272.91 tokens per second.
+{'loss': '-0.1931', 'grad_norm': '1.596', 'learning_rate': '1e-05', 'num_tokens': '6.804e+06', 'completions/mean_length': '8.5', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.5', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.2092', 'rewards/r_ar/std': '0.1985', 'reward': '0.2092', 'reward_std': '0.1985', 'frac_reward_zero_std': '0', 'kl': '0.02414', 'entropy': '0.6403', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.5', 'epoch': '0.572'}
+  [spice 12] 16 câu · 11 s
+[AR] lần 12 · 16 câu · 11.4s · thưởng TB 0.181 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2275.21 tokens per second.
+PTBTokenizer tokenized 130 tokens at 2759.50 tokens per second.
+{'loss': '0.05322', 'grad_norm': '1.397', 'learning_rate': '1e-05', 'num_tokens': '6.828e+06', 'completions/mean_length': '10.25', 'completions/min_length': '5', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.25', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.1813', 'rewards/r_ar/std': '0.2816', 'reward': '0.1813', 'reward_std': '0.2816', 'frac_reward_zero_std': '0', 'kl': '0.02937', 'entropy': '0.5466', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.1', 'epoch': '0.574'}
+  [spice 13] 16 câu · 10 s
+[AR] lần 13 · 16 câu · 10.4s · thưởng TB 0.373 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 159 tokens at 3290.98 tokens per second.
+PTBTokenizer tokenized 152 tokens at 2277.73 tokens per second.
+{'loss': '-0.02665', 'grad_norm': '0.7467', 'learning_rate': '1e-05', 'num_tokens': '6.852e+06', 'completions/mean_length': '10.69', 'completions/min_length': '9', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.69', 'completions/min_terminated_length': '9', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.3729', 'rewards/r_ar/std': '0.3001', 'reward': '0.3729', 'reward_std': '0.3001', 'frac_reward_zero_std': '0.5', 'kl': '0.005196', 'entropy': '0.1725', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.1', 'epoch': '0.576'}
+  [spice 14] 16 câu · 11 s
+[AR] lần 14 · 16 câu · 10.8s · thưởng TB 0.739 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2468.82 tokens per second.
+PTBTokenizer tokenized 137 tokens at 2823.53 tokens per second.
+{'loss': '-0.01379', 'grad_norm': '1.31', 'learning_rate': '1e-05', 'num_tokens': '6.875e+06', 'completions/mean_length': '9.562', 'completions/min_length': '6', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.562', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.739', 'rewards/r_ar/std': '0.3405', 'reward': '0.739', 'reward_std': '0.3405', 'frac_reward_zero_std': '0', 'kl': '0.02112', 'entropy': '0.2658', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '139.4', 'epoch': '0.578'}
+  [spice 15] 16 câu · 11 s
+[AR] lần 15 · 16 câu · 11.4s · thưởng TB 0.708 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2995.07 tokens per second.
+PTBTokenizer tokenized 142 tokens at 3023.67 tokens per second.
+{'loss': '0.01719', 'grad_norm': '0.5284', 'learning_rate': '1e-05', 'num_tokens': '6.898e+06', 'completions/mean_length': '8.625', 'completions/min_length': '5', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.625', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.7076', 'rewards/r_ar/std': '0.2027', 'reward': '0.7076', 'reward_std': '0.2027', 'frac_reward_zero_std': '0.5', 'kl': '0.009824', 'entropy': '0.2625', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.7', 'epoch': '0.58'}
+  [spice 16] 16 câu · 11 s
+[AR] lần 16 · 16 câu · 11.4s · thưởng TB 0.401 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1807.26 tokens per second.
+PTBTokenizer tokenized 87 tokens at 1771.33 tokens per second.
+{'loss': '-0.01085', 'grad_norm': '1.666', 'learning_rate': '1e-05', 'num_tokens': '6.922e+06', 'completions/mean_length': '9.438', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.438', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.4009', 'rewards/r_ar/std': '0.3217', 'reward': '0.4009', 'reward_std': '0.3217', 'frac_reward_zero_std': '0', 'kl': '0.02838', 'entropy': '0.6663', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.1', 'epoch': '0.582'}
+  [spice 17] 16 câu · 10 s
+[AR] lần 17 · 16 câu · 9.9s · thưởng TB 0.789 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 3.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2704.32 tokens per second.
+PTBTokenizer tokenized 112 tokens at 2185.18 tokens per second.
+{'loss': '0.0001879', 'grad_norm': '0.02255', 'learning_rate': '1e-05', 'num_tokens': '6.945e+06', 'completions/mean_length': '5.5', 'completions/min_length': '3', 'completions/max_length': '8', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5.5', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '8', 'rewards/r_ar/mean': '0.7891', 'rewards/r_ar/std': '0.1145', 'reward': '0.7891', 'reward_std': '0.1145', 'frac_reward_zero_std': '1', 'kl': '0.004552', 'entropy': '0.08305', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '136.4', 'epoch': '0.584'}
+  [spice 18] 16 câu · 10 s
+[AR] lần 18 · 16 câu · 10.8s · thưởng TB 0.574 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3843.49 tokens per second.
+PTBTokenizer tokenized 155 tokens at 2993.00 tokens per second.
+{'loss': '0.03234', 'grad_norm': '1.041', 'learning_rate': '1e-05', 'num_tokens': '6.969e+06', 'completions/mean_length': '7.125', 'completions/min_length': '5', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.125', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.5738', 'rewards/r_ar/std': '0.4509', 'reward': '0.5738', 'reward_std': '0.4509', 'frac_reward_zero_std': '0.5', 'kl': '0.02769', 'entropy': '0.5108', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.4', 'epoch': '0.586'}
+  [spice 19] 16 câu · 12 s
+[AR] lần 19 · 16 câu · 11.9s · thưởng TB 0.444 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2302.77 tokens per second.
+PTBTokenizer tokenized 151 tokens at 2913.51 tokens per second.
+{'loss': '-0.106', 'grad_norm': '1.431', 'learning_rate': '1e-05', 'num_tokens': '6.993e+06', 'completions/mean_length': '9.75', 'completions/min_length': '3', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.75', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '20', 'rewards/r_ar/mean': '0.4441', 'rewards/r_ar/std': '0.3303', 'reward': '0.4441', 'reward_std': '0.3303', 'frac_reward_zero_std': '0', 'kl': '0.03813', 'entropy': '0.6573', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.3', 'epoch': '0.588'}
+  [spice 20] 16 câu · 11 s
+[AR] lần 20 · 16 câu · 10.9s · thưởng TB 0.166 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2628.32 tokens per second.
+PTBTokenizer tokenized 159 tokens at 3241.99 tokens per second.
+{'loss': '0.006386', 'grad_norm': '1.159', 'learning_rate': '1e-05', 'num_tokens': '7.017e+06', 'completions/mean_length': '10.62', 'completions/min_length': '7', 'completions/max_length': '23', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.62', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '23', 'rewards/r_ar/mean': '0.1659', 'rewards/r_ar/std': '0.237', 'reward': '0.1659', 'reward_std': '0.237', 'frac_reward_zero_std': '0', 'kl': '0.01696', 'entropy': '0.5458', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '149.1', 'epoch': '0.59'}
+  [spice 21] 16 câu · 11 s
+[AR] lần 21 · 16 câu · 10.8s · thưởng TB 0.291 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2766.38 tokens per second.
+PTBTokenizer tokenized 161 tokens at 3209.47 tokens per second.
+{'loss': '0.1021', 'grad_norm': '0.6462', 'learning_rate': '1e-05', 'num_tokens': '7.04e+06', 'completions/mean_length': '10', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.2907', 'rewards/r_ar/std': '0.3225', 'reward': '0.2907', 'reward_std': '0.3225', 'frac_reward_zero_std': '0.5', 'kl': '0.009976', 'entropy': '0.3218', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.6', 'epoch': '0.592'}
+  [spice 22] 16 câu · 12 s
+[AR] lần 22 · 16 câu · 11.8s · thưởng TB 0.361 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2900.30 tokens per second.
+PTBTokenizer tokenized 166 tokens at 3280.77 tokens per second.
+{'loss': '0.05493', 'grad_norm': '1.431', 'learning_rate': '1e-05', 'num_tokens': '7.064e+06', 'completions/mean_length': '10.81', 'completions/min_length': '4', 'completions/max_length': '26', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.81', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '26', 'rewards/r_ar/mean': '0.3606', 'rewards/r_ar/std': '0.1947', 'reward': '0.3606', 'reward_std': '0.1947', 'frac_reward_zero_std': '0', 'kl': '0.02675', 'entropy': '0.7457', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '150.2', 'epoch': '0.594'}
+  [spice 23] 16 câu · 11 s
+[AR] lần 23 · 16 câu · 10.9s · thưởng TB 0.748 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1974.16 tokens per second.
+PTBTokenizer tokenized 138 tokens at 2622.51 tokens per second.
+{'loss': '0.1006', 'grad_norm': '1.159', 'learning_rate': '1e-05', 'num_tokens': '7.088e+06', 'completions/mean_length': '10.5', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.5', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.7484', 'rewards/r_ar/std': '0.2263', 'reward': '0.7484', 'reward_std': '0.2263', 'frac_reward_zero_std': '0', 'kl': '0.01051', 'entropy': '0.2328', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.2', 'epoch': '0.596'}
+  [spice 24] 16 câu · 13 s
+[AR] lần 24 · 16 câu · 13.7s · thưởng TB 0.481 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2135.72 tokens per second.
+PTBTokenizer tokenized 108 tokens at 2188.37 tokens per second.
+{'loss': '0.1275', 'grad_norm': '1.032', 'learning_rate': '1e-05', 'num_tokens': '7.112e+06', 'completions/mean_length': '8.812', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.812', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.4812', 'rewards/r_ar/std': '0.4328', 'reward': '0.4812', 'reward_std': '0.4328', 'frac_reward_zero_std': '0.5', 'kl': '0.03843', 'entropy': '0.2036', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.3', 'epoch': '0.598'}
+  [spice 25] 16 câu · 10 s
+[AR] lần 25 · 16 câu · 10.4s · thưởng TB 0.433 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2344.29 tokens per second.
+PTBTokenizer tokenized 151 tokens at 3171.79 tokens per second.
+{'loss': '0.03607', 'grad_norm': '1.67', 'learning_rate': '1e-05', 'num_tokens': '7.135e+06', 'completions/mean_length': '6.75', 'completions/min_length': '6', 'completions/max_length': '8', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.75', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '8', 'rewards/r_ar/mean': '0.4333', 'rewards/r_ar/std': '0.3955', 'reward': '0.4333', 'reward_std': '0.3955', 'frac_reward_zero_std': '0.5', 'kl': '0.03516', 'entropy': '0.3653', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.8', 'epoch': '0.6'}
+  [spice 26] 16 câu · 11 s
+[AR] lần 26 · 16 câu · 11.3s · thưởng TB 0.084 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2565.04 tokens per second.
+PTBTokenizer tokenized 162 tokens at 3358.45 tokens per second.
+{'loss': '0.2147', 'grad_norm': '1.032', 'learning_rate': '1e-05', 'num_tokens': '7.159e+06', 'completions/mean_length': '9.562', 'completions/min_length': '5', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.562', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.08438', 'rewards/r_ar/std': '0.01965', 'reward': '0.08438', 'reward_std': '0.01965', 'frac_reward_zero_std': '0', 'kl': '0.01405', 'entropy': '0.5738', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.6', 'epoch': '0.602'}
+  [spice 27] 16 câu · 10 s
+[AR] lần 27 · 16 câu · 10.4s · thưởng TB 0.391 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 199 tokens at 4216.46 tokens per second.
+PTBTokenizer tokenized 205 tokens at 4402.92 tokens per second.
+{'loss': '-0.07647', 'grad_norm': '1.104', 'learning_rate': '1e-05', 'num_tokens': '7.182e+06', 'completions/mean_length': '10', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.3907', 'rewards/r_ar/std': '0.3591', 'reward': '0.3907', 'reward_std': '0.3591', 'frac_reward_zero_std': '0', 'kl': '0.01276', 'entropy': '0.3417', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.5', 'epoch': '0.604'}
+  [spice 28] 16 câu · 13 s
+[AR] lần 28 · 16 câu · 13.7s · thưởng TB 0.490 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 11.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3498.52 tokens per second.
+PTBTokenizer tokenized 195 tokens at 3824.81 tokens per second.
+{'loss': '0.04235', 'grad_norm': '0.7467', 'learning_rate': '1e-05', 'num_tokens': '7.207e+06', 'completions/mean_length': '13.88', 'completions/min_length': '6', 'completions/max_length': '25', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '13.88', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '25', 'rewards/r_ar/mean': '0.49', 'rewards/r_ar/std': '0.3771', 'reward': '0.49', 'reward_std': '0.3771', 'frac_reward_zero_std': '0', 'kl': '0.004895', 'entropy': '0.3405', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '152', 'epoch': '0.606'}
+  [spice 29] 16 câu · 11 s
+[AR] lần 29 · 16 câu · 11.6s · thưởng TB 0.710 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 9.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 159 tokens at 3461.37 tokens per second.
+PTBTokenizer tokenized 166 tokens at 3397.21 tokens per second.
+{'loss': '0.0006725', 'grad_norm': '0.6753', 'learning_rate': '1e-05', 'num_tokens': '7.231e+06', 'completions/mean_length': '14.94', 'completions/min_length': '3', 'completions/max_length': '24', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '14.94', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '24', 'rewards/r_ar/mean': '0.7102', 'rewards/r_ar/std': '0.183', 'reward': '0.7102', 'reward_std': '0.183', 'frac_reward_zero_std': '0', 'kl': '0.009883', 'entropy': '0.4842', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '150.4', 'epoch': '0.608'}
+  [spice 30] 16 câu · 10 s
+[AR] lần 30 · 16 câu · 10.7s · thưởng TB 0.825 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 9.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 3154.97 tokens per second.
+PTBTokenizer tokenized 141 tokens at 3206.60 tokens per second.
+{'loss': '0.06798', 'grad_norm': '0.7297', 'learning_rate': '1e-05', 'num_tokens': '7.254e+06', 'completions/mean_length': '10.44', 'completions/min_length': '7', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.44', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.825', 'rewards/r_ar/std': '0.3256', 'reward': '0.825', 'reward_std': '0.3256', 'frac_reward_zero_std': '0.5', 'kl': '0.002301', 'entropy': '0.09772', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141', 'epoch': '0.61'}
+  [spice 31] 16 câu · 10 s
+[AR] lần 31 · 16 câu · 10.1s · thưởng TB 0.792 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3670.46 tokens per second.
+PTBTokenizer tokenized 165 tokens at 3424.54 tokens per second.
+{'loss': '0.1223', 'grad_norm': '1.778', 'learning_rate': '1e-05', 'num_tokens': '7.277e+06', 'completions/mean_length': '8.938', 'completions/min_length': '5', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.938', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.7918', 'rewards/r_ar/std': '0.2176', 'reward': '0.7918', 'reward_std': '0.2176', 'frac_reward_zero_std': '0', 'kl': '0.02586', 'entropy': '0.1933', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.9', 'epoch': '0.612'}
+  [spice 32] 16 câu · 10 s
+[AR] lần 32 · 16 câu · 10.7s · thưởng TB 0.589 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2153.19 tokens per second.
+PTBTokenizer tokenized 100 tokens at 2146.14 tokens per second.
+{'loss': '-0.1803', 'grad_norm': '1.224', 'learning_rate': '1e-05', 'num_tokens': '7.301e+06', 'completions/mean_length': '10.38', 'completions/min_length': '3', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.38', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.589', 'rewards/r_ar/std': '0.3524', 'reward': '0.589', 'reward_std': '0.3524', 'frac_reward_zero_std': '0', 'kl': '0.02003', 'entropy': '0.4222', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.5', 'epoch': '0.614'}
+  [spice 33] 16 câu · 10 s
+[AR] lần 33 · 16 câu · 10.4s · thưởng TB 0.709 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 1732.15 tokens per second.
+PTBTokenizer tokenized 94 tokens at 970.02 tokens per second.
+{'loss': '0.1589', 'grad_norm': '1.165', 'learning_rate': '1e-05', 'num_tokens': '7.325e+06', 'completions/mean_length': '6.5', 'completions/min_length': '3', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.5', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.7088', 'rewards/r_ar/std': '0.3416', 'reward': '0.7088', 'reward_std': '0.3416', 'frac_reward_zero_std': '0.5', 'kl': '0.009669', 'entropy': '0.4843', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142', 'epoch': '0.616'}
+  [spice 34] 16 câu · 13 s
+[AR] lần 34 · 16 câu · 13.2s · thưởng TB 0.433 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2764.72 tokens per second.
+PTBTokenizer tokenized 105 tokens at 2492.16 tokens per second.
+{'loss': '0.06053', 'grad_norm': '0.8991', 'learning_rate': '1e-05', 'num_tokens': '7.349e+06', 'completions/mean_length': '8.25', 'completions/min_length': '5', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.25', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.4333', 'rewards/r_ar/std': '0.3955', 'reward': '0.4333', 'reward_std': '0.3955', 'frac_reward_zero_std': '0', 'kl': '0.01966', 'entropy': '0.382', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '152.6', 'epoch': '0.618'}
+  [spice 35] 16 câu · 12 s
+[AR] lần 35 · 16 câu · 11.8s · thưởng TB 0.165 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1735.51 tokens per second.
+PTBTokenizer tokenized 88 tokens at 1305.82 tokens per second.
+{'loss': '0.2026', 'grad_norm': '1.876', 'learning_rate': '1e-05', 'num_tokens': '7.371e+06', 'completions/mean_length': '7.438', 'completions/min_length': '5', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.438', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.1654', 'rewards/r_ar/std': '0.1827', 'reward': '0.1654', 'reward_std': '0.1827', 'frac_reward_zero_std': '0', 'kl': '0.03901', 'entropy': '0.4413', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.6', 'epoch': '0.62'}
+  [spice 36] 16 câu · 10 s
+[AR] lần 36 · 16 câu · 9.9s · thưởng TB 0.423 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1943.03 tokens per second.
+PTBTokenizer tokenized 98 tokens at 2042.29 tokens per second.
+{'loss': '0.03868', 'grad_norm': '2.67', 'learning_rate': '1e-05', 'num_tokens': '7.396e+06', 'completions/mean_length': '6.062', 'completions/min_length': '5', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.062', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.4229', 'rewards/r_ar/std': '0.4585', 'reward': '0.4229', 'reward_std': '0.4585', 'frac_reward_zero_std': '0.5', 'kl': '0.008452', 'entropy': '0.3833', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.3', 'epoch': '0.622'}
+  [spice 37] 16 câu · 10 s
+[AR] lần 37 · 16 câu · 10.7s · thưởng TB 0.856 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 2169.92 tokens per second.
+PTBTokenizer tokenized 120 tokens at 2549.95 tokens per second.
+{'loss': '0.07373', 'grad_norm': '1.093', 'learning_rate': '1e-05', 'num_tokens': '7.419e+06', 'completions/mean_length': '6.188', 'completions/min_length': '5', 'completions/max_length': '8', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.188', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '8', 'rewards/r_ar/mean': '0.8557', 'rewards/r_ar/std': '0.2326', 'reward': '0.8557', 'reward_std': '0.2326', 'frac_reward_zero_std': '0.5', 'kl': '0.002395', 'entropy': '0.2979', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.9', 'epoch': '0.624'}
+  [spice 38] 16 câu · 10 s
+[AR] lần 38 · 16 câu · 10.1s · thưởng TB 0.558 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2599.00 tokens per second.
+PTBTokenizer tokenized 102 tokens at 2107.11 tokens per second.
+{'loss': '0.1071', 'grad_norm': '1.213', 'learning_rate': '1e-05', 'num_tokens': '7.444e+06', 'completions/mean_length': '7.562', 'completions/min_length': '5', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.562', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.5584', 'rewards/r_ar/std': '0.3447', 'reward': '0.5584', 'reward_std': '0.3447', 'frac_reward_zero_std': '0', 'kl': '0.01669', 'entropy': '0.6364', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.6', 'epoch': '0.626'}
+  [spice 39] 16 câu · 12 s
+[AR] lần 39 · 16 câu · 12.5s · thưởng TB 0.802 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2838.07 tokens per second.
+PTBTokenizer tokenized 157 tokens at 3008.96 tokens per second.
+{'loss': '-0.01741', 'grad_norm': '1.422', 'learning_rate': '1e-05', 'num_tokens': '7.468e+06', 'completions/mean_length': '6.438', 'completions/min_length': '6', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.438', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.802', 'rewards/r_ar/std': '0.1047', 'reward': '0.802', 'reward_std': '0.1047', 'frac_reward_zero_std': '0.5', 'kl': '0.006036', 'entropy': '0.2348', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.8', 'epoch': '0.628'}
+  [spice 40] 16 câu · 11 s
+[AR] lần 40 · 16 câu · 11.5s · thưởng TB 0.476 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 223 tokens at 4478.23 tokens per second.
+PTBTokenizer tokenized 130 tokens at 2742.46 tokens per second.
+{'loss': '0.01178', 'grad_norm': '0.8241', 'learning_rate': '1e-05', 'num_tokens': '7.491e+06', 'completions/mean_length': '10.06', 'completions/min_length': '4', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.06', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.4755', 'rewards/r_ar/std': '0.2983', 'reward': '0.4755', 'reward_std': '0.2983', 'frac_reward_zero_std': '0', 'kl': '0.01264', 'entropy': '0.3797', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.9', 'epoch': '0.63'}
+  [spice 41] 16 câu · 12 s
+[AR] lần 41 · 16 câu · 12.2s · thưởng TB 0.382 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 223 tokens at 4378.56 tokens per second.
+PTBTokenizer tokenized 148 tokens at 2785.34 tokens per second.
+{'loss': '-0.1721', 'grad_norm': '1.785', 'learning_rate': '1e-05', 'num_tokens': '7.516e+06', 'completions/mean_length': '8.875', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.875', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.3821', 'rewards/r_ar/std': '0.258', 'reward': '0.3821', 'reward_std': '0.258', 'frac_reward_zero_std': '0', 'kl': '0.01343', 'entropy': '0.4865', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.2', 'epoch': '0.632'}
+  [spice 42] 16 câu · 12 s
+[AR] lần 42 · 16 câu · 12.1s · thưởng TB 0.509 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 79 tokens at 1569.53 tokens per second.
+PTBTokenizer tokenized 88 tokens at 1939.75 tokens per second.
+{'loss': '-0.2906', 'grad_norm': '1.629', 'learning_rate': '1e-05', 'num_tokens': '7.54e+06', 'completions/mean_length': '9.438', 'completions/min_length': '3', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.438', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '19', 'rewards/r_ar/mean': '0.5087', 'rewards/r_ar/std': '0.3379', 'reward': '0.5087', 'reward_std': '0.3379', 'frac_reward_zero_std': '0', 'kl': '0.09935', 'entropy': '0.674', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.5', 'epoch': '0.634'}
+  [spice 43] 16 câu · 10 s
+[AR] lần 43 · 16 câu · 10.4s · thưởng TB 0.667 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1484.18 tokens per second.
+PTBTokenizer tokenized 99 tokens at 1990.90 tokens per second.
+{'loss': '-0.02381', 'grad_norm': '2.193', 'learning_rate': '1e-05', 'num_tokens': '7.565e+06', 'completions/mean_length': '5.875', 'completions/min_length': '4', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5.875', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.6671', 'rewards/r_ar/std': '0.2361', 'reward': '0.6671', 'reward_std': '0.2361', 'frac_reward_zero_std': '0', 'kl': '0.02804', 'entropy': '0.2433', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '152.6', 'epoch': '0.636'}
+  [spice 44] 16 câu · 10 s
+[AR] lần 44 · 16 câu · 10.7s · thưởng TB 0.646 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3687.41 tokens per second.
+PTBTokenizer tokenized 210 tokens at 3563.88 tokens per second.
+{'loss': '0.07694', 'grad_norm': '1.01', 'learning_rate': '1e-05', 'num_tokens': '7.588e+06', 'completions/mean_length': '7.25', 'completions/min_length': '6', 'completions/max_length': '10', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '10', 'rewards/r_ar/mean': '0.6463', 'rewards/r_ar/std': '0.3888', 'reward': '0.6463', 'reward_std': '0.3888', 'frac_reward_zero_std': '0.5', 'kl': '0.001089', 'entropy': '0.1886', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '137.3', 'epoch': '0.638'}
+  [spice 45] 16 câu · 12 s
+[AR] lần 45 · 16 câu · 12.4s · thưởng TB 0.826 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 11.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 159 tokens at 3443.18 tokens per second.
+PTBTokenizer tokenized 172 tokens at 2772.28 tokens per second.
+{'loss': '-0.007414', 'grad_norm': '0.3796', 'learning_rate': '1e-05', 'num_tokens': '7.611e+06', 'completions/mean_length': '13.38', 'completions/min_length': '9', 'completions/max_length': '31', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '13.38', 'completions/min_terminated_length': '9', 'completions/max_terminated_length': '31', 'rewards/r_ar/mean': '0.8261', 'rewards/r_ar/std': '0.2075', 'reward': '0.8261', 'reward_std': '0.2075', 'frac_reward_zero_std': '0.5', 'kl': '0.006935', 'entropy': '0.2002', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.1', 'epoch': '0.64'}
+  [spice 46] 16 câu · 11 s
+[AR] lần 46 · 16 câu · 11.3s · thưởng TB 0.707 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3539.12 tokens per second.
+PTBTokenizer tokenized 174 tokens at 3627.48 tokens per second.
+{'loss': '-0.08109', 'grad_norm': '1.299', 'learning_rate': '1e-05', 'num_tokens': '7.635e+06', 'completions/mean_length': '11.69', 'completions/min_length': '7', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.69', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.707', 'rewards/r_ar/std': '0.1547', 'reward': '0.707', 'reward_std': '0.1547', 'frac_reward_zero_std': '0', 'kl': '0.007103', 'entropy': '0.2649', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142', 'epoch': '0.642'}
+  [spice 47] 16 câu · 11 s
+[AR] lần 47 · 16 câu · 11.2s · thưởng TB 0.500 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 183 tokens at 1373.77 tokens per second.
+PTBTokenizer tokenized 147 tokens at 1464.19 tokens per second.
+{'loss': '0.0005279', 'grad_norm': '0.03052', 'learning_rate': '1e-05', 'num_tokens': '7.66e+06', 'completions/mean_length': '10.94', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.94', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.5', 'rewards/r_ar/std': '0.4131', 'reward': '0.5', 'reward_std': '0.4131', 'frac_reward_zero_std': '1', 'kl': '0.01348', 'entropy': '0.2429', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.6', 'epoch': '0.644'}
+  [spice 48] 16 câu · 12 s
+[AR] lần 48 · 16 câu · 12.2s · thưởng TB 0.447 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 159 tokens at 2865.64 tokens per second.
+PTBTokenizer tokenized 149 tokens at 2610.31 tokens per second.
+{'loss': '-0.1047', 'grad_norm': '0.8881', 'learning_rate': '1e-05', 'num_tokens': '7.684e+06', 'completions/mean_length': '12.38', 'completions/min_length': '6', 'completions/max_length': '20', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.38', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '20', 'rewards/r_ar/mean': '0.4468', 'rewards/r_ar/std': '0.3665', 'reward': '0.4468', 'reward_std': '0.3665', 'frac_reward_zero_std': '0', 'kl': '0.02497', 'entropy': '0.4345', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147', 'epoch': '0.646'}
+  [spice 49] 16 câu · 13 s
+[AR] lần 49 · 16 câu · 13.5s · thưởng TB 0.684 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 71 tokens at 1515.66 tokens per second.
+PTBTokenizer tokenized 95 tokens at 2004.62 tokens per second.
+{'loss': '-0.0487', 'grad_norm': '0.8371', 'learning_rate': '1e-05', 'num_tokens': '7.707e+06', 'completions/mean_length': '10', 'completions/min_length': '7', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.6845', 'rewards/r_ar/std': '0.3459', 'reward': '0.6845', 'reward_std': '0.3459', 'frac_reward_zero_std': '0', 'kl': '0.0116', 'entropy': '0.3319', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.1', 'epoch': '0.648'}
+  [spice 50] 16 câu · 9 s
+[AR] lần 50 · 16 câu · 9.6s · thưởng TB 0.868 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2135.11 tokens per second.
+PTBTokenizer tokenized 119 tokens at 2296.65 tokens per second.
+{'loss': '0.01648', 'grad_norm': '0.7447', 'learning_rate': '1e-05', 'num_tokens': '7.73e+06', 'completions/mean_length': '6.062', 'completions/min_length': '5', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.062', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.868', 'rewards/r_ar/std': '0.04598', 'reward': '0.868', 'reward_std': '0.04598', 'frac_reward_zero_std': '0.5', 'kl': '0.00969', 'entropy': '0.2243', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '136', 'epoch': '0.65'}
+  [spice 51] 16 câu · 11 s
+[AR] lần 51 · 16 câu · 11.2s · thưởng TB 0.393 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 199 tokens at 3623.05 tokens per second.
+PTBTokenizer tokenized 164 tokens at 3498.21 tokens per second.
+{'loss': '0.309', 'grad_norm': '2.11', 'learning_rate': '1e-05', 'num_tokens': '7.754e+06', 'completions/mean_length': '7.625', 'completions/min_length': '4', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.625', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.3931', 'rewards/r_ar/std': '0.4058', 'reward': '0.3931', 'reward_std': '0.4058', 'frac_reward_zero_std': '0', 'kl': '0.01882', 'entropy': '0.6044', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.6', 'epoch': '0.652'}
+  [spice 52] 16 câu · 11 s
+[AR] lần 52 · 16 câu · 11.2s · thưởng TB 0.178 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 255 tokens at 4620.04 tokens per second.
+PTBTokenizer tokenized 217 tokens at 3966.39 tokens per second.
+{'loss': '-0.0424', 'grad_norm': '0.4987', 'learning_rate': '1e-05', 'num_tokens': '7.779e+06', 'completions/mean_length': '10.31', 'completions/min_length': '6', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.31', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.1777', 'rewards/r_ar/std': '0.2099', 'reward': '0.1777', 'reward_std': '0.2099', 'frac_reward_zero_std': '0.5', 'kl': '0.01407', 'entropy': '0.483', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.9', 'epoch': '0.654'}
+  [spice 53] 16 câu · 12 s
+[AR] lần 53 · 16 câu · 12.6s · thưởng TB 0.612 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 12.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 2334.17 tokens per second.
+PTBTokenizer tokenized 152 tokens at 2709.51 tokens per second.
+{'loss': '-0.01136', 'grad_norm': '0.7777', 'learning_rate': '1e-05', 'num_tokens': '7.802e+06', 'completions/mean_length': '13.62', 'completions/min_length': '12', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '13.62', 'completions/min_terminated_length': '12', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.6122', 'rewards/r_ar/std': '0.2663', 'reward': '0.6122', 'reward_std': '0.2663', 'frac_reward_zero_std': '0', 'kl': '0.02266', 'entropy': '0.2281', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.5', 'epoch': '0.656'}
+  [spice 54] 16 câu · 10 s
+[AR] lần 54 · 16 câu · 10.7s · thưởng TB 0.423 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3382.58 tokens per second.
+PTBTokenizer tokenized 183 tokens at 3573.46 tokens per second.
+{'loss': '0.01133', 'grad_norm': '0.9964', 'learning_rate': '1e-05', 'num_tokens': '7.826e+06', 'completions/mean_length': '9.812', 'completions/min_length': '5', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.812', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.4228', 'rewards/r_ar/std': '0.3917', 'reward': '0.4228', 'reward_std': '0.3917', 'frac_reward_zero_std': '0', 'kl': '0.02532', 'entropy': '0.4052', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.1', 'epoch': '0.658'}
+  [spice 55] 16 câu · 13 s
+[AR] lần 55 · 16 câu · 13.1s · thưởng TB 0.733 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 10.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 2947.38 tokens per second.
+PTBTokenizer tokenized 112 tokens at 2239.76 tokens per second.
+{'loss': '0.09981', 'grad_norm': '1.004', 'learning_rate': '1e-05', 'num_tokens': '7.85e+06', 'completions/mean_length': '11.56', 'completions/min_length': '7', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.56', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.7333', 'rewards/r_ar/std': '0.3705', 'reward': '0.7333', 'reward_std': '0.3705', 'frac_reward_zero_std': '0', 'kl': '0.001932', 'entropy': '0.2133', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.5', 'epoch': '0.66'}
+  [spice 56] 16 câu · 11 s
+[AR] lần 56 · 16 câu · 10.9s · thưởng TB 0.760 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 239 tokens at 5135.83 tokens per second.
+PTBTokenizer tokenized 162 tokens at 3022.28 tokens per second.
+{'loss': '0.08226', 'grad_norm': '1.535', 'learning_rate': '1e-05', 'num_tokens': '7.875e+06', 'completions/mean_length': '7.125', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.125', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.76', 'rewards/r_ar/std': '0.2176', 'reward': '0.76', 'reward_std': '0.2176', 'frac_reward_zero_std': '0', 'kl': '0.01714', 'entropy': '0.3613', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.2', 'epoch': '0.662'}
+  [spice 57] 16 câu · 12 s
+[AR] lần 57 · 16 câu · 12.1s · thưởng TB 0.690 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1822.71 tokens per second.
+PTBTokenizer tokenized 88 tokens at 1776.84 tokens per second.
+{'loss': '-0.2502', 'grad_norm': '1.459', 'learning_rate': '1e-05', 'num_tokens': '7.897e+06', 'completions/mean_length': '12.19', 'completions/min_length': '5', 'completions/max_length': '25', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.19', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '25', 'rewards/r_ar/mean': '0.69', 'rewards/r_ar/std': '0.3425', 'reward': '0.69', 'reward_std': '0.3425', 'frac_reward_zero_std': '0', 'kl': '0.008076', 'entropy': '0.3796', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.3', 'epoch': '0.664'}
+  [spice 58] 16 câu · 10 s
+[AR] lần 58 · 16 câu · 10.4s · thưởng TB 0.770 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 247 tokens at 4934.92 tokens per second.
+PTBTokenizer tokenized 224 tokens at 5378.01 tokens per second.
+{'loss': '0.004827', 'grad_norm': '1.048', 'learning_rate': '1e-05', 'num_tokens': '7.921e+06', 'completions/mean_length': '6.562', 'completions/min_length': '6', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.562', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.77', 'rewards/r_ar/std': '0.2966', 'reward': '0.77', 'reward_std': '0.2966', 'frac_reward_zero_std': '0.5', 'kl': '0.01088', 'entropy': '0.2514', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.1', 'epoch': '0.666'}
+  [spice 59] 16 câu · 13 s
+[AR] lần 59 · 16 câu · 12.9s · thưởng TB 0.430 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 12.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 2808.46 tokens per second.
+PTBTokenizer tokenized 155 tokens at 3186.20 tokens per second.
+{'loss': '-0.3126', 'grad_norm': '0.7344', 'learning_rate': '1e-05', 'num_tokens': '7.945e+06', 'completions/mean_length': '18.69', 'completions/min_length': '6', 'completions/max_length': '44', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '18.69', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '44', 'rewards/r_ar/mean': '0.4297', 'rewards/r_ar/std': '0.1842', 'reward': '0.4297', 'reward_std': '0.1842', 'frac_reward_zero_std': '0', 'kl': '0.01408', 'entropy': '0.2592', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '150.9', 'epoch': '0.668'}
+  [spice 60] 16 câu · 11 s
+[AR] lần 60 · 16 câu · 11.0s · thưởng TB 0.210 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3764.16 tokens per second.
+PTBTokenizer tokenized 144 tokens at 3033.91 tokens per second.
+{'loss': '-0.02281', 'grad_norm': '1.233', 'learning_rate': '1e-05', 'num_tokens': '7.969e+06', 'completions/mean_length': '9.75', 'completions/min_length': '5', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.75', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.2096', 'rewards/r_ar/std': '0.1628', 'reward': '0.2096', 'reward_std': '0.1628', 'frac_reward_zero_std': '0', 'kl': '0.0322', 'entropy': '0.5323', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.2', 'epoch': '0.67'}
+  [spice 61] 16 câu · 10 s
+[AR] lần 61 · 16 câu · 10.7s · thưởng TB 0.483 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2244.04 tokens per second.
+PTBTokenizer tokenized 103 tokens at 2048.44 tokens per second.
+{'loss': '-0.2552', 'grad_norm': '1.013', 'learning_rate': '1e-05', 'num_tokens': '7.993e+06', 'completions/mean_length': '9.062', 'completions/min_length': '5', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.062', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.483', 'rewards/r_ar/std': '0.3771', 'reward': '0.483', 'reward_std': '0.3771', 'frac_reward_zero_std': '0', 'kl': '0.01773', 'entropy': '0.3296', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.9', 'epoch': '0.672'}
+  [spice 62] 16 câu · 10 s
+[AR] lần 62 · 16 câu · 10.6s · thưởng TB 0.250 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 1091.88 tokens per second.
+PTBTokenizer tokenized 134 tokens at 1271.73 tokens per second.
+{'loss': '0.0003478', 'grad_norm': '0.9193', 'learning_rate': '1e-05', 'num_tokens': '8.016e+06', 'completions/mean_length': '6.938', 'completions/min_length': '6', 'completions/max_length': '8', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.938', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '8', 'rewards/r_ar/mean': '0.25', 'rewards/r_ar/std': '0.3899', 'reward': '0.25', 'reward_std': '0.3899', 'frac_reward_zero_std': '0.5', 'kl': '0.008566', 'entropy': '0.2409', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '138.6', 'epoch': '0.674'}
+  [spice 63] 16 câu · 11 s
+[AR] lần 63 · 16 câu · 11.8s · thưởng TB 0.386 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 68 tokens at 1435.40 tokens per second.
+PTBTokenizer tokenized 88 tokens at 1767.72 tokens per second.
+{'loss': '-0.05799', 'grad_norm': '0.9067', 'learning_rate': '1e-05', 'num_tokens': '8.04e+06', 'completions/mean_length': '8.438', 'completions/min_length': '6', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.438', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.3856', 'rewards/r_ar/std': '0.3301', 'reward': '0.3856', 'reward_std': '0.3301', 'frac_reward_zero_std': '0', 'kl': '0.01702', 'entropy': '0.4887', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.5', 'epoch': '0.676'}
+  [spice 64] 15 câu · 12 s
+[AR] lần 64 · 16 câu · 12.3s · thưởng TB 0.619 · {SPICE: 8, định tuyến: 7, rỗng: 1} · số từ TB 4.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2676.03 tokens per second.
+PTBTokenizer tokenized 79 tokens at 1632.68 tokens per second.
+{'loss': '-0.02479', 'grad_norm': '2.482', 'learning_rate': '1e-05', 'num_tokens': '8.064e+06', 'completions/mean_length': '5.75', 'completions/min_length': '1', 'completions/max_length': '9', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5.75', 'completions/min_terminated_length': '1', 'completions/max_terminated_length': '9', 'rewards/r_ar/mean': '0.6187', 'rewards/r_ar/std': '0.4383', 'reward': '0.6187', 'reward_std': '0.4383', 'frac_reward_zero_std': '0', 'kl': '0.07688', 'entropy': '0.58', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.1', 'epoch': '0.678'}
+  [spice 65] 16 câu · 11 s
+[AR] lần 65 · 16 câu · 10.9s · thưởng TB 0.538 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2112.82 tokens per second.
+PTBTokenizer tokenized 111 tokens at 2287.02 tokens per second.
+{'loss': '0.0005763', 'grad_norm': '1.292', 'learning_rate': '1e-05', 'num_tokens': '8.088e+06', 'completions/mean_length': '5.5', 'completions/min_length': '5', 'completions/max_length': '6', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5.5', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '6', 'rewards/r_ar/mean': '0.5379', 'rewards/r_ar/std': '0.4533', 'reward': '0.5379', 'reward_std': '0.4533', 'frac_reward_zero_std': '0.5', 'kl': '0.01443', 'entropy': '0.1212', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.3', 'epoch': '0.68'}
+  [spice 66] 16 câu · 11 s
+[AR] lần 66 · 16 câu · 10.9s · thưởng TB 0.665 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2696.70 tokens per second.
+PTBTokenizer tokenized 130 tokens at 2710.24 tokens per second.
+{'loss': '0.01505', 'grad_norm': '1.38', 'learning_rate': '1e-05', 'num_tokens': '8.112e+06', 'completions/mean_length': '8.438', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.438', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.665', 'rewards/r_ar/std': '0.3532', 'reward': '0.665', 'reward_std': '0.3532', 'frac_reward_zero_std': '0.5', 'kl': '0.0201', 'entropy': '0.3101', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.3', 'epoch': '0.682'}
+  [spice 67] 16 câu · 11 s
+[AR] lần 67 · 16 câu · 10.9s · thưởng TB 0.421 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 6.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1600.34 tokens per second.
+PTBTokenizer tokenized 99 tokens at 1853.29 tokens per second.
+{'loss': '0.03989', 'grad_norm': '1.181', 'learning_rate': '1e-05', 'num_tokens': '8.136e+06', 'completions/mean_length': '8.25', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.25', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.4212', 'rewards/r_ar/std': '0.279', 'reward': '0.4212', 'reward_std': '0.279', 'frac_reward_zero_std': '0', 'kl': '0.0377', 'entropy': '0.5309', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.1', 'epoch': '0.684'}
+  [spice 68] 16 câu · 10 s
+[AR] lần 68 · 16 câu · 10.3s · thưởng TB 0.872 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 5.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2144.68 tokens per second.
+PTBTokenizer tokenized 127 tokens at 2545.75 tokens per second.
+{'loss': '0.2205', 'grad_norm': '2.274', 'learning_rate': '1e-05', 'num_tokens': '8.159e+06', 'completions/mean_length': '6.5', 'completions/min_length': '4', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.5', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.8715', 'rewards/r_ar/std': '0.112', 'reward': '0.8715', 'reward_std': '0.112', 'frac_reward_zero_std': '0', 'kl': '0.008665', 'entropy': '0.474', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '136.8', 'epoch': '0.686'}
+  [spice 69] 16 câu · 11 s
+[AR] lần 69 · 16 câu · 11.1s · thưởng TB 0.529 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 4099.18 tokens per second.
+PTBTokenizer tokenized 161 tokens at 3272.07 tokens per second.
+{'loss': '0.01936', 'grad_norm': '1.179', 'learning_rate': '1e-05', 'num_tokens': '8.182e+06', 'completions/mean_length': '8.938', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.938', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.5286', 'rewards/r_ar/std': '0.309', 'reward': '0.5286', 'reward_std': '0.309', 'frac_reward_zero_std': '0', 'kl': '0.01129', 'entropy': '0.3496', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.1', 'epoch': '0.688'}
+  [spice 70] 16 câu · 11 s
+[AR] lần 70 · 16 câu · 10.9s · thưởng TB 0.544 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3490.61 tokens per second.
+PTBTokenizer tokenized 141 tokens at 3035.57 tokens per second.
+{'loss': '-0.1573', 'grad_norm': '1.301', 'learning_rate': '1e-05', 'num_tokens': '8.206e+06', 'completions/mean_length': '10.12', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.12', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.5442', 'rewards/r_ar/std': '0.4216', 'reward': '0.5442', 'reward_std': '0.4216', 'frac_reward_zero_std': '0', 'kl': '0.02663', 'entropy': '0.3576', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.8', 'epoch': '0.69'}
+  [spice 71] 16 câu · 10 s
+[AR] lần 71 · 16 câu · 10.7s · thưởng TB 0.702 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 71 tokens at 1523.04 tokens per second.
+PTBTokenizer tokenized 68 tokens at 1452.02 tokens per second.
+{'loss': '-0.1346', 'grad_norm': '0.9199', 'learning_rate': '1e-05', 'num_tokens': '8.229e+06', 'completions/mean_length': '8.875', 'completions/min_length': '7', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.875', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.7022', 'rewards/r_ar/std': '0.3928', 'reward': '0.7022', 'reward_std': '0.3928', 'frac_reward_zero_std': '0.5', 'kl': '0.005685', 'entropy': '0.2219', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.6', 'epoch': '0.692'}
+  [spice 72] 16 câu · 10 s
+[AR] lần 72 · 16 câu · 9.8s · thưởng TB 0.650 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 3.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2178.42 tokens per second.
+PTBTokenizer tokenized 114 tokens at 2406.22 tokens per second.
+{'loss': '9.301e-05', 'grad_norm': '1.943', 'learning_rate': '1e-05', 'num_tokens': '8.253e+06', 'completions/mean_length': '5', 'completions/min_length': '5', 'completions/max_length': '5', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '5', 'rewards/r_ar/mean': '0.65', 'rewards/r_ar/std': '0.354', 'reward': '0.65', 'reward_std': '0.354', 'frac_reward_zero_std': '0.5', 'kl': '0.002325', 'entropy': '0.3392', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.4', 'epoch': '0.694'}
+  [spice 73] 16 câu · 10 s
+[AR] lần 73 · 16 câu · 10.3s · thưởng TB 0.824 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1412.99 tokens per second.
+PTBTokenizer tokenized 95 tokens at 1976.32 tokens per second.
+{'loss': '0.01014', 'grad_norm': '0.5101', 'learning_rate': '1e-05', 'num_tokens': '8.276e+06', 'completions/mean_length': '9.25', 'completions/min_length': '6', 'completions/max_length': '11', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '11', 'rewards/r_ar/mean': '0.8236', 'rewards/r_ar/std': '0.09161', 'reward': '0.8236', 'reward_std': '0.09161', 'frac_reward_zero_std': '0.5', 'kl': '0.00774', 'entropy': '0.2983', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.8', 'epoch': '0.696'}
+  [spice 74] 16 câu · 13 s
+[AR] lần 74 · 16 câu · 12.9s · thưởng TB 0.363 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 4.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 159 tokens at 3147.86 tokens per second.
+PTBTokenizer tokenized 175 tokens at 3432.81 tokens per second.
+{'loss': '0.2091', 'grad_norm': '2.823', 'learning_rate': '1e-05', 'num_tokens': '8.3e+06', 'completions/mean_length': '7.25', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.25', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.3629', 'rewards/r_ar/std': '0.3543', 'reward': '0.3629', 'reward_std': '0.3543', 'frac_reward_zero_std': '0', 'kl': '0.006972', 'entropy': '0.3612', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145', 'epoch': '0.698'}
+  [spice 75] 16 câu · 11 s
+[AR] lần 75 · 16 câu · 10.9s · thưởng TB 0.605 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 10.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2441.14 tokens per second.
+PTBTokenizer tokenized 97 tokens at 2177.37 tokens per second.
+{'loss': '0.06895', 'grad_norm': '0.6521', 'learning_rate': '1e-05', 'num_tokens': '8.324e+06', 'completions/mean_length': '11.06', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.06', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.6049', 'rewards/r_ar/std': '0.3367', 'reward': '0.6049', 'reward_std': '0.3367', 'frac_reward_zero_std': '0.5', 'kl': '0.009754', 'entropy': '0.2572', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.8', 'epoch': '0.7'}
+  [spice 76] 16 câu · 11 s
+[AR] lần 76 · 16 câu · 10.9s · thưởng TB 0.250 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 4.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1739.99 tokens per second.
+PTBTokenizer tokenized 129 tokens at 2746.79 tokens per second.
+{'loss': '0.01801', 'grad_norm': '1.036', 'learning_rate': '1e-05', 'num_tokens': '8.348e+06', 'completions/mean_length': '6.625', 'completions/min_length': '6', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.625', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.25', 'rewards/r_ar/std': '0.3899', 'reward': '0.25', 'reward_std': '0.3899', 'frac_reward_zero_std': '0.5', 'kl': '0.008675', 'entropy': '0.2593', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.5', 'epoch': '0.702'}
+  [spice 77] 16 câu · 10 s
+[AR] lần 77 · 16 câu · 10.5s · thưởng TB 0.272 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3536.26 tokens per second.
+PTBTokenizer tokenized 169 tokens at 3426.69 tokens per second.
+{'loss': '0.08134', 'grad_norm': '1.117', 'learning_rate': '1e-05', 'num_tokens': '8.37e+06', 'completions/mean_length': '9.062', 'completions/min_length': '5', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.062', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.2719', 'rewards/r_ar/std': '0.2186', 'reward': '0.2719', 'reward_std': '0.2186', 'frac_reward_zero_std': '0.5', 'kl': '0.03184', 'entropy': '0.2006', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.3', 'epoch': '0.704'}
+  [spice 78] 16 câu · 10 s
+[AR] lần 78 · 16 câu · 10.5s · thưởng TB 0.466 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2377.42 tokens per second.
+PTBTokenizer tokenized 141 tokens at 2483.36 tokens per second.
+{'loss': '0.04375', 'grad_norm': '1.605', 'learning_rate': '1e-05', 'num_tokens': '8.394e+06', 'completions/mean_length': '10.62', 'completions/min_length': '7', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.62', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.466', 'rewards/r_ar/std': '0.4105', 'reward': '0.466', 'reward_std': '0.4105', 'frac_reward_zero_std': '0', 'kl': '0.0273', 'entropy': '0.3222', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.9', 'epoch': '0.706'}
+  [spice 79] 16 câu · 11 s
+[AR] lần 79 · 16 câu · 11.7s · thưởng TB 0.367 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 79 tokens at 1651.62 tokens per second.
+PTBTokenizer tokenized 79 tokens at 1494.02 tokens per second.
+{'loss': '-0.1031', 'grad_norm': '0.6649', 'learning_rate': '1e-05', 'num_tokens': '8.418e+06', 'completions/mean_length': '11.25', 'completions/min_length': '6', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.3667', 'rewards/r_ar/std': '0.4176', 'reward': '0.3667', 'reward_std': '0.4176', 'frac_reward_zero_std': '0.5', 'kl': '0.04035', 'entropy': '0.5288', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '149.3', 'epoch': '0.708'}
+  [spice 80] 16 câu · 10 s
+[AR] lần 80 · 16 câu · 10.0s · thưởng TB 1.000 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 4.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 2788.29 tokens per second.
+PTBTokenizer tokenized 143 tokens at 2750.23 tokens per second.
+{'loss': '8.935e-05', 'grad_norm': '0.003165', 'learning_rate': '1e-05', 'num_tokens': '8.442e+06', 'completions/mean_length': '6', 'completions/min_length': '5', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '1', 'rewards/r_ar/std': '0', 'reward': '1', 'reward_std': '0', 'frac_reward_zero_std': '1', 'kl': '0.002234', 'entropy': '0.08134', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.7', 'epoch': '0.71'}
+  [spice 81] 16 câu · 10 s
+[AR] lần 81 · 16 câu · 10.6s · thưởng TB 0.715 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2175.66 tokens per second.
+PTBTokenizer tokenized 135 tokens at 2778.37 tokens per second.
+{'loss': '-0.1836', 'grad_norm': '1.221', 'learning_rate': '1e-05', 'num_tokens': '8.467e+06', 'completions/mean_length': '9', 'completions/min_length': '3', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.7146', 'rewards/r_ar/std': '0.2387', 'reward': '0.7146', 'reward_std': '0.2387', 'frac_reward_zero_std': '0', 'kl': '0.009979', 'entropy': '0.2946', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '150.1', 'epoch': '0.712'}
+  [spice 82] 16 câu · 10 s
+[AR] lần 82 · 16 câu · 10.7s · thưởng TB 0.528 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2717.84 tokens per second.
+PTBTokenizer tokenized 152 tokens at 3432.74 tokens per second.
+{'loss': '0.1679', 'grad_norm': 'nan', 'learning_rate': '1e-05', 'num_tokens': '8.491e+06', 'completions/mean_length': '8.875', 'completions/min_length': '5', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.875', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.5284', 'rewards/r_ar/std': '0.4356', 'reward': '0.5284', 'reward_std': '0.4356', 'frac_reward_zero_std': '0', 'kl': '0.02216', 'entropy': '0.5845', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.8', 'epoch': '0.714'}
+  [spice 83] 16 câu · 11 s
+[AR] lần 83 · 16 câu · 11.0s · thưởng TB 0.407 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2494.29 tokens per second.
+PTBTokenizer tokenized 127 tokens at 2680.57 tokens per second.
+{'loss': '-0.03142', 'grad_norm': '0.7554', 'learning_rate': '1e-05', 'num_tokens': '8.516e+06', 'completions/mean_length': '9.562', 'completions/min_length': '6', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.562', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.4065', 'rewards/r_ar/std': '0.3436', 'reward': '0.4065', 'reward_std': '0.3436', 'frac_reward_zero_std': '0.5', 'kl': '0.01601', 'entropy': '0.3968', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.7', 'epoch': '0.716'}
+  [spice 84] 16 câu · 11 s
+[AR] lần 84 · 16 câu · 11.2s · thưởng TB 0.939 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 207 tokens at 3341.53 tokens per second.
+PTBTokenizer tokenized 199 tokens at 2252.13 tokens per second.
+{'loss': '8.656e-05', 'grad_norm': '0.4028', 'learning_rate': '1e-05', 'num_tokens': '8.539e+06', 'completions/mean_length': '8', 'completions/min_length': '6', 'completions/max_length': '10', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '10', 'rewards/r_ar/mean': '0.9394', 'rewards/r_ar/std': '0.05782', 'reward': '0.9394', 'reward_std': '0.05782', 'frac_reward_zero_std': '0.5', 'kl': '0.002186', 'entropy': '0.06189', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '141.1', 'epoch': '0.718'}
+  [spice 85] 16 câu · 15 s
+[AR] lần 85 · 16 câu · 15.7s · thưởng TB 0.780 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 11.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 79 tokens at 1558.50 tokens per second.
+PTBTokenizer tokenized 94 tokens at 1741.95 tokens per second.
+{'loss': '-0.05576', 'grad_norm': '1.032', 'learning_rate': '1e-05', 'num_tokens': '8.562e+06', 'completions/mean_length': '12.56', 'completions/min_length': '5', 'completions/max_length': '21', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.56', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '21', 'rewards/r_ar/mean': '0.7796', 'rewards/r_ar/std': '0.2411', 'reward': '0.7796', 'reward_std': '0.2411', 'frac_reward_zero_std': '0', 'kl': '0.01977', 'entropy': '0.2136', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '154.1', 'epoch': '0.72'}
+  [spice 86] 16 câu · 10 s
+[AR] lần 86 · 16 câu · 10.1s · thưởng TB 0.734 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 4.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3168.81 tokens per second.
+PTBTokenizer tokenized 159 tokens at 2996.74 tokens per second.
+{'loss': '0.06485', 'grad_norm': '1.52', 'learning_rate': '1e-05', 'num_tokens': '8.585e+06', 'completions/mean_length': '6.438', 'completions/min_length': '5', 'completions/max_length': '9', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.438', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '9', 'rewards/r_ar/mean': '0.7342', 'rewards/r_ar/std': '0.3817', 'reward': '0.7342', 'reward_std': '0.3817', 'frac_reward_zero_std': '0.5', 'kl': '0.01766', 'entropy': '0.2936', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.4', 'epoch': '0.722'}
+  [spice 87] 16 câu · 12 s
+[AR] lần 87 · 16 câu · 12.4s · thưởng TB 0.759 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 2521.37 tokens per second.
+PTBTokenizer tokenized 102 tokens at 2028.33 tokens per second.
+{'loss': '-0.03616', 'grad_norm': '1.762', 'learning_rate': '1e-05', 'num_tokens': '8.609e+06', 'completions/mean_length': '10', 'completions/min_length': '8', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '8', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.7587', 'rewards/r_ar/std': '0.3102', 'reward': '0.7587', 'reward_std': '0.3102', 'frac_reward_zero_std': '0.5', 'kl': '0.01575', 'entropy': '0.2797', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.9', 'epoch': '0.724'}
+  [spice 88] 16 câu · 11 s
+[AR] lần 88 · 16 câu · 11.2s · thưởng TB 0.524 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2535.91 tokens per second.
+PTBTokenizer tokenized 144 tokens at 2827.54 tokens per second.
+{'loss': '0.08845', 'grad_norm': '2.81', 'learning_rate': '1e-05', 'num_tokens': '8.632e+06', 'completions/mean_length': '6.625', 'completions/min_length': '5', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.625', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.5235', 'rewards/r_ar/std': '0.2588', 'reward': '0.5235', 'reward_std': '0.2588', 'frac_reward_zero_std': '0.5', 'kl': '0.01559', 'entropy': '0.275', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143', 'epoch': '0.726'}
+  [spice 89] 16 câu · 12 s
+[AR] lần 89 · 16 câu · 12.0s · thưởng TB 0.361 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1781.36 tokens per second.
+PTBTokenizer tokenized 113 tokens at 2262.11 tokens per second.
+{'loss': '-0.02049', 'grad_norm': '1.543', 'learning_rate': '1e-05', 'num_tokens': '8.655e+06', 'completions/mean_length': '9.875', 'completions/min_length': '4', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.875', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.3608', 'rewards/r_ar/std': '0.1915', 'reward': '0.3608', 'reward_std': '0.1915', 'frac_reward_zero_std': '0', 'kl': '0.01771', 'entropy': '0.5129', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.4', 'epoch': '0.728'}
+  [spice 90] 16 câu · 11 s
+[AR] lần 90 · 16 câu · 11.0s · thưởng TB 0.765 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3146.70 tokens per second.
+PTBTokenizer tokenized 155 tokens at 3068.95 tokens per second.
+{'loss': '0.1562', 'grad_norm': '1.521', 'learning_rate': '1e-05', 'num_tokens': '8.679e+06', 'completions/mean_length': '7.125', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.125', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.7647', 'rewards/r_ar/std': '0.2151', 'reward': '0.7647', 'reward_std': '0.2151', 'frac_reward_zero_std': '0.5', 'kl': '0.02116', 'entropy': '0.2541', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.9', 'epoch': '0.73'}
+  [spice 91] 16 câu · 11 s
+[AR] lần 91 · 16 câu · 10.9s · thưởng TB 0.455 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3394.71 tokens per second.
+PTBTokenizer tokenized 137 tokens at 2721.06 tokens per second.
+{'loss': '-0.1067', 'grad_norm': '1.175', 'learning_rate': '1e-05', 'num_tokens': '8.702e+06', 'completions/mean_length': '10', 'completions/min_length': '6', 'completions/max_length': '14', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '14', 'rewards/r_ar/mean': '0.4554', 'rewards/r_ar/std': '0.3435', 'reward': '0.4554', 'reward_std': '0.3435', 'frac_reward_zero_std': '0', 'kl': '0.009621', 'entropy': '0.3182', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.6', 'epoch': '0.732'}
+  [spice 92] 16 câu · 11 s
+[AR] lần 92 · 16 câu · 10.9s · thưởng TB 0.249 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 7.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 167 tokens at 3166.81 tokens per second.
+PTBTokenizer tokenized 156 tokens at 3097.70 tokens per second.
+{'loss': '-0.1396', 'grad_norm': '1.568', 'learning_rate': '1e-05', 'num_tokens': '8.726e+06', 'completions/mean_length': '8.812', 'completions/min_length': '3', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.812', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.2492', 'rewards/r_ar/std': '0.2768', 'reward': '0.2492', 'reward_std': '0.2768', 'frac_reward_zero_std': '0.5', 'kl': '0.01955', 'entropy': '0.5835', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.6', 'epoch': '0.734'}
+  [spice 93] 16 câu · 12 s
+[AR] lần 93 · 16 câu · 11.9s · thưởng TB 0.163 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 79 tokens at 1020.12 tokens per second.
+PTBTokenizer tokenized 99 tokens at 1649.36 tokens per second.
+{'loss': '0.02354', 'grad_norm': '1.034', 'learning_rate': '1e-05', 'num_tokens': '8.749e+06', 'completions/mean_length': '12.31', 'completions/min_length': '5', 'completions/max_length': '17', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.31', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '17', 'rewards/r_ar/mean': '0.1635', 'rewards/r_ar/std': '0.1011', 'reward': '0.1635', 'reward_std': '0.1011', 'frac_reward_zero_std': '0', 'kl': '0.01632', 'entropy': '0.4154', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.7', 'epoch': '0.736'}
+  [spice 94] 16 câu · 14 s
+[AR] lần 94 · 16 câu · 14.1s · thưởng TB 0.476 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 183 tokens at 3657.61 tokens per second.
+PTBTokenizer tokenized 155 tokens at 3039.29 tokens per second.
+{'loss': '0.01833', 'grad_norm': '0.7252', 'learning_rate': '1e-05', 'num_tokens': '8.773e+06', 'completions/mean_length': '7.75', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.75', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.4762', 'rewards/r_ar/std': '0.3511', 'reward': '0.4762', 'reward_std': '0.3511', 'frac_reward_zero_std': '0.5', 'kl': '0.01799', 'entropy': '0.2973', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.1', 'epoch': '0.738'}
+  [spice 95] 16 câu · 11 s
+[AR] lần 95 · 16 câu · 11.4s · thưởng TB 0.489 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 8.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2324.21 tokens per second.
+PTBTokenizer tokenized 132 tokens at 2797.57 tokens per second.
+{'loss': '0.107', 'grad_norm': '1.616', 'learning_rate': '1e-05', 'num_tokens': '8.797e+06', 'completions/mean_length': '10.25', 'completions/min_length': '6', 'completions/max_length': '21', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '21', 'rewards/r_ar/mean': '0.4895', 'rewards/r_ar/std': '0.4083', 'reward': '0.4895', 'reward_std': '0.4083', 'frac_reward_zero_std': '0', 'kl': '0.07546', 'entropy': '0.4633', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.8', 'epoch': '0.74'}
+  [spice 96] 16 câu · 11 s
+[AR] lần 96 · 16 câu · 11.2s · thưởng TB 0.795 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3548.42 tokens per second.
+PTBTokenizer tokenized 183 tokens at 4001.25 tokens per second.
+{'loss': '-0.002188', 'grad_norm': '0.5387', 'learning_rate': '1e-05', 'num_tokens': '8.821e+06', 'completions/mean_length': '9.812', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.812', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.7954', 'rewards/r_ar/std': '0.3207', 'reward': '0.7954', 'reward_std': '0.3207', 'frac_reward_zero_std': '0.5', 'kl': '0.005133', 'entropy': '0.2058', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.1', 'epoch': '0.742'}
+  [spice 97] 16 câu · 11 s
+[AR] lần 97 · 16 câu · 11.0s · thưởng TB 0.547 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 10.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2183.97 tokens per second.
+PTBTokenizer tokenized 109 tokens at 2367.57 tokens per second.
+{'loss': '0.02095', 'grad_norm': '0.4569', 'learning_rate': '1e-05', 'num_tokens': '8.846e+06', 'completions/mean_length': '12.56', 'completions/min_length': '6', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '12.56', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.5469', 'rewards/r_ar/std': '0.4137', 'reward': '0.5469', 'reward_std': '0.4137', 'frac_reward_zero_std': '0.5', 'kl': '0.005235', 'entropy': '0.1679', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '150.2', 'epoch': '0.744'}
+  [spice 98] 16 câu · 10 s
+[AR] lần 98 · 16 câu · 10.5s · thưởng TB 0.449 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2007.56 tokens per second.
+PTBTokenizer tokenized 101 tokens at 2083.59 tokens per second.
+{'loss': '0.01522', 'grad_norm': '1.315', 'learning_rate': '1e-05', 'num_tokens': '8.87e+06', 'completions/mean_length': '6.938', 'completions/min_length': '5', 'completions/max_length': '10', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.938', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '10', 'rewards/r_ar/mean': '0.4488', 'rewards/r_ar/std': '0.411', 'reward': '0.4488', 'reward_std': '0.411', 'frac_reward_zero_std': '0', 'kl': '0.03143', 'entropy': '0.515', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.1', 'epoch': '0.746'}
+  [spice 99] 16 câu · 12 s
+[AR] lần 99 · 16 câu · 12.3s · thưởng TB 0.648 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3778.20 tokens per second.
+PTBTokenizer tokenized 163 tokens at 3354.49 tokens per second.
+{'loss': '0.0452', 'grad_norm': '2.274', 'learning_rate': '1e-05', 'num_tokens': '8.894e+06', 'completions/mean_length': '6.625', 'completions/min_length': '3', 'completions/max_length': '9', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.625', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '9', 'rewards/r_ar/mean': '0.6476', 'rewards/r_ar/std': '0.3191', 'reward': '0.6476', 'reward_std': '0.3191', 'frac_reward_zero_std': '0', 'kl': '0.03544', 'entropy': '0.7253', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.6', 'epoch': '0.748'}
+  [spice 100] 16 câu · 12 s
+[AR] lần 100 · 16 câu · 12.5s · thưởng TB 0.375 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2317.57 tokens per second.
+PTBTokenizer tokenized 168 tokens at 3149.12 tokens per second.
+{'loss': '-0.1512', 'grad_norm': '1.386', 'learning_rate': '1e-05', 'num_tokens': '8.917e+06', 'completions/mean_length': '10.62', 'completions/min_length': '6', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.62', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.3751', 'rewards/r_ar/std': '0.202', 'reward': '0.3751', 'reward_std': '0.202', 'frac_reward_zero_std': '0', 'kl': '0.01877', 'entropy': '0.407', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.4', 'epoch': '0.75'}
+  [spice 101] 16 câu · 11 s
+[AR] lần 101 · 16 câu · 11.7s · thưởng TB 0.041 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 9.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 223 tokens at 3309.58 tokens per second.
+PTBTokenizer tokenized 178 tokens at 3726.56 tokens per second.
+{'loss': '0.1701', 'grad_norm': '1.033', 'learning_rate': '1e-05', 'num_tokens': '8.941e+06', 'completions/mean_length': '10.75', 'completions/min_length': '7', 'completions/max_length': '25', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.75', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '25', 'rewards/r_ar/mean': '0.04125', 'rewards/r_ar/std': '0.04515', 'reward': '0.04125', 'reward_std': '0.04515', 'frac_reward_zero_std': '0.5', 'kl': '0.01939', 'entropy': '0.5522', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146', 'epoch': '0.752'}
+  [spice 102] 16 câu · 12 s
+[AR] lần 102 · 16 câu · 12.5s · thưởng TB 0.291 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 10.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 183 tokens at 4033.67 tokens per second.
+PTBTokenizer tokenized 126 tokens at 2637.73 tokens per second.
+{'loss': '-0.04021', 'grad_norm': '1.069', 'learning_rate': '1e-05', 'num_tokens': '8.966e+06', 'completions/mean_length': '11.19', 'completions/min_length': '6', 'completions/max_length': '22', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '11.19', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '22', 'rewards/r_ar/mean': '0.2909', 'rewards/r_ar/std': '0.242', 'reward': '0.2909', 'reward_std': '0.242', 'frac_reward_zero_std': '0', 'kl': '0.03155', 'entropy': '0.4029', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '152.9', 'epoch': '0.754'}
+  [spice 103] 16 câu · 10 s
+[AR] lần 103 · 16 câu · 10.7s · thưởng TB 0.570 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 6.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 199 tokens at 3800.16 tokens per second.
+PTBTokenizer tokenized 162 tokens at 3367.26 tokens per second.
+{'loss': '-0.01064', 'grad_norm': '0.9347', 'learning_rate': '1e-05', 'num_tokens': '8.991e+06', 'completions/mean_length': '8.812', 'completions/min_length': '7', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.812', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.5702', 'rewards/r_ar/std': '0.4469', 'reward': '0.5702', 'reward_std': '0.4469', 'frac_reward_zero_std': '0.5', 'kl': '0.01847', 'entropy': '0.2776', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.8', 'epoch': '0.756'}
+  [spice 104] 16 câu · 11 s
+[AR] lần 104 · 16 câu · 11.0s · thưởng TB 0.614 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.7
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1880.59 tokens per second.
+PTBTokenizer tokenized 103 tokens at 2133.96 tokens per second.
+{'loss': '-0.02549', 'grad_norm': '0.5558', 'learning_rate': '1e-05', 'num_tokens': '9.015e+06', 'completions/mean_length': '10.19', 'completions/min_length': '7', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.19', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.6138', 'rewards/r_ar/std': '0.3208', 'reward': '0.6138', 'reward_std': '0.3208', 'frac_reward_zero_std': '0.5', 'kl': '0.01785', 'entropy': '0.3174', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.4', 'epoch': '0.758'}
+  [spice 105] 16 câu · 10 s
+[AR] lần 105 · 16 câu · 10.3s · thưởng TB 0.847 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.0
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 71 tokens at 1418.86 tokens per second.
+PTBTokenizer tokenized 71 tokens at 1427.00 tokens per second.
+{'loss': '0.0006589', 'grad_norm': '1.222', 'learning_rate': '1e-05', 'num_tokens': '9.038e+06', 'completions/mean_length': '6.5', 'completions/min_length': '6', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.5', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.8469', 'rewards/r_ar/std': '0.06124', 'reward': '0.8469', 'reward_std': '0.06124', 'frac_reward_zero_std': '0.5', 'kl': '0.01692', 'entropy': '0.09655', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '143.7', 'epoch': '0.76'}
+  [spice 106] 16 câu · 10 s
+[AR] lần 106 · 16 câu · 9.8s · thưởng TB 0.947 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 3.5
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 79 tokens at 1569.28 tokens per second.
+PTBTokenizer tokenized 81 tokens at 1918.65 tokens per second.
+{'loss': '3.739e-05', 'grad_norm': '1.925', 'learning_rate': '1e-05', 'num_tokens': '9.06e+06', 'completions/mean_length': '6', 'completions/min_length': '5', 'completions/max_length': '7', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '7', 'rewards/r_ar/mean': '0.9472', 'rewards/r_ar/std': '0.04994', 'reward': '0.9472', 'reward_std': '0.04994', 'frac_reward_zero_std': '0.5', 'kl': '0.0009433', 'entropy': '0.03993', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '135.8', 'epoch': '0.762'}
+  [spice 107] 16 câu · 12 s
+[AR] lần 107 · 16 câu · 11.9s · thưởng TB 0.985 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 4.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 103 tokens at 2076.27 tokens per second.
+PTBTokenizer tokenized 120 tokens at 2360.08 tokens per second.
+{'loss': '0.0315', 'grad_norm': '1.521', 'learning_rate': '1e-05', 'num_tokens': '9.084e+06', 'completions/mean_length': '5.188', 'completions/min_length': '5', 'completions/max_length': '6', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '5.188', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '6', 'rewards/r_ar/mean': '0.9847', 'rewards/r_ar/std': '0.03301', 'reward': '0.9847', 'reward_std': '0.03301', 'frac_reward_zero_std': '0.5', 'kl': '0.008424', 'entropy': '0.1744', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.2', 'epoch': '0.764'}
+  [spice 108] 16 câu · 9 s
+[AR] lần 108 · 16 câu · 9.7s · thưởng TB 0.826 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 6.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3380.01 tokens per second.
+PTBTokenizer tokenized 170 tokens at 3545.44 tokens per second.
+{'loss': '0.0965', 'grad_norm': '0.8953', 'learning_rate': '1e-05', 'num_tokens': '9.107e+06', 'completions/mean_length': '7.562', 'completions/min_length': '3', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.562', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.826', 'rewards/r_ar/std': '0.1802', 'reward': '0.826', 'reward_std': '0.1802', 'frac_reward_zero_std': '0.5', 'kl': '0.025', 'entropy': '0.2473', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '139.7', 'epoch': '0.766'}
+  [spice 109] 16 câu · 11 s
+[AR] lần 109 · 16 câu · 11.4s · thưởng TB 0.335 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1803.17 tokens per second.
+PTBTokenizer tokenized 110 tokens at 2309.58 tokens per second.
+{'loss': '-0.07788', 'grad_norm': '1.343', 'learning_rate': '1e-05', 'num_tokens': '9.131e+06', 'completions/mean_length': '10.81', 'completions/min_length': '6', 'completions/max_length': '15', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.81', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '15', 'rewards/r_ar/mean': '0.3354', 'rewards/r_ar/std': '0.2527', 'reward': '0.3354', 'reward_std': '0.2527', 'frac_reward_zero_std': '0', 'kl': '0.02037', 'entropy': '0.3906', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.4', 'epoch': '0.768'}
+  [spice 110] 16 câu · 10 s
+[AR] lần 110 · 16 câu · 10.3s · thưởng TB 0.611 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 135 tokens at 2840.36 tokens per second.
+PTBTokenizer tokenized 138 tokens at 2688.82 tokens per second.
+{'loss': '0.1338', 'grad_norm': '1.305', 'learning_rate': '1e-05', 'num_tokens': '9.155e+06', 'completions/mean_length': '6.938', 'completions/min_length': '5', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '6.938', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.6115', 'rewards/r_ar/std': '0.2906', 'reward': '0.6115', 'reward_std': '0.2906', 'frac_reward_zero_std': '0', 'kl': '0.02329', 'entropy': '0.5253', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.2', 'epoch': '0.77'}
+  [spice 111] 16 câu · 11 s
+[AR] lần 111 · 16 câu · 10.8s · thưởng TB 0.565 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.3
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 143 tokens at 3023.58 tokens per second.
+PTBTokenizer tokenized 125 tokens at 2674.70 tokens per second.
+{'loss': '0.1741', 'grad_norm': '1.518', 'learning_rate': '1e-05', 'num_tokens': '9.179e+06', 'completions/mean_length': '8.875', 'completions/min_length': '3', 'completions/max_length': '25', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.875', 'completions/min_terminated_length': '3', 'completions/max_terminated_length': '25', 'rewards/r_ar/mean': '0.5655', 'rewards/r_ar/std': '0.2797', 'reward': '0.5655', 'reward_std': '0.2797', 'frac_reward_zero_std': '0', 'kl': '0.01793', 'entropy': '0.3574', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.2', 'epoch': '0.772'}
+  [spice 112] 16 câu · 12 s
+[AR] lần 112 · 16 câu · 12.0s · thưởng TB 0.686 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 6.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2383.99 tokens per second.
+PTBTokenizer tokenized 120 tokens at 2370.47 tokens per second.
+{'loss': '0.06595', 'grad_norm': '1.334', 'learning_rate': '1e-05', 'num_tokens': '9.202e+06', 'completions/mean_length': '9.188', 'completions/min_length': '6', 'completions/max_length': '19', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.188', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '19', 'rewards/r_ar/mean': '0.686', 'rewards/r_ar/std': '0.2747', 'reward': '0.686', 'reward_std': '0.2747', 'frac_reward_zero_std': '0', 'kl': '0.04643', 'entropy': '0.2146', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.9', 'epoch': '0.774'}
+  [spice 113] 16 câu · 10 s
+[AR] lần 113 · 16 câu · 9.9s · thưởng TB 0.455 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 6.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 175 tokens at 3652.81 tokens per second.
+PTBTokenizer tokenized 147 tokens at 2976.91 tokens per second.
+{'loss': '0.1638', 'grad_norm': '2.289', 'learning_rate': '1e-05', 'num_tokens': '9.226e+06', 'completions/mean_length': '7.875', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.875', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.455', 'rewards/r_ar/std': '0.5011', 'reward': '0.455', 'reward_std': '0.5011', 'frac_reward_zero_std': '0', 'kl': '0.02527', 'entropy': '0.2061', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.1', 'epoch': '0.776'}
+  [spice 114] 16 câu · 11 s
+[AR] lần 114 · 16 câu · 11.4s · thưởng TB 0.276 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2736.57 tokens per second.
+PTBTokenizer tokenized 142 tokens at 2871.62 tokens per second.
+{'loss': '-0.0376', 'grad_norm': '0.8772', 'learning_rate': '1e-05', 'num_tokens': '9.25e+06', 'completions/mean_length': '9.25', 'completions/min_length': '6', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.25', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.2758', 'rewards/r_ar/std': '0.1108', 'reward': '0.2758', 'reward_std': '0.1108', 'frac_reward_zero_std': '0', 'kl': '0.01298', 'entropy': '0.345', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.4', 'epoch': '0.778'}
+  [spice 115] 16 câu · 10 s
+[AR] lần 115 · 16 câu · 10.5s · thưởng TB 0.544 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3676.38 tokens per second.
+PTBTokenizer tokenized 162 tokens at 3059.07 tokens per second.
+{'loss': '0.1243', 'grad_norm': '0.7377', 'learning_rate': '1e-05', 'num_tokens': '9.273e+06', 'completions/mean_length': '8.938', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.938', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.5438', 'rewards/r_ar/std': '0.4715', 'reward': '0.5438', 'reward_std': '0.4715', 'frac_reward_zero_std': '0.5', 'kl': '0.005339', 'entropy': '0.2433', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.9', 'epoch': '0.78'}
+  [spice 116] 16 câu · 11 s
+[AR] lần 116 · 16 câu · 11.3s · thưởng TB 0.407 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 9.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 127 tokens at 2698.61 tokens per second.
+PTBTokenizer tokenized 107 tokens at 2275.19 tokens per second.
+{'loss': '0.04141', 'grad_norm': '0.9245', 'learning_rate': '1e-05', 'num_tokens': '9.297e+06', 'completions/mean_length': '10.75', 'completions/min_length': '7', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.75', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.4074', 'rewards/r_ar/std': '0.3196', 'reward': '0.4074', 'reward_std': '0.3196', 'frac_reward_zero_std': '0', 'kl': '0.02947', 'entropy': '0.4858', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.9', 'epoch': '0.782'}
+  [spice 117] 16 câu · 10 s
+[AR] lần 117 · 16 câu · 10.6s · thưởng TB 0.674 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 5.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2327.12 tokens per second.
+PTBTokenizer tokenized 114 tokens at 2569.50 tokens per second.
+{'loss': '0.008532', 'grad_norm': '1.066', 'learning_rate': '1e-05', 'num_tokens': '9.32e+06', 'completions/mean_length': '7.75', 'completions/min_length': '5', 'completions/max_length': '10', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '7.75', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '10', 'rewards/r_ar/mean': '0.6744', 'rewards/r_ar/std': '0.2486', 'reward': '0.6744', 'reward_std': '0.2486', 'frac_reward_zero_std': '0.5', 'kl': '0.01104', 'entropy': '0.1928', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '140.3', 'epoch': '0.784'}
+  [spice 118] 16 câu · 11 s
+[AR] lần 118 · 16 câu · 11.1s · thưởng TB 0.343 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 6.1
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 295 tokens at 5852.45 tokens per second.
+PTBTokenizer tokenized 245 tokens at 4892.60 tokens per second.
+{'loss': '0.03306', 'grad_norm': '1.005', 'learning_rate': '1e-05', 'num_tokens': '9.343e+06', 'completions/mean_length': '8', 'completions/min_length': '4', 'completions/max_length': '13', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8', 'completions/min_terminated_length': '4', 'completions/max_terminated_length': '13', 'rewards/r_ar/mean': '0.3433', 'rewards/r_ar/std': '0.2696', 'reward': '0.3433', 'reward_std': '0.2696', 'frac_reward_zero_std': '0.5', 'kl': '0.01771', 'entropy': '0.6917', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '144.8', 'epoch': '0.786'}
+  [spice 119] 16 câu · 13 s
+[AR] lần 119 · 16 câu · 13.6s · thưởng TB 0.204 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 13.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 199 tokens at 4209.19 tokens per second.
+PTBTokenizer tokenized 155 tokens at 3299.22 tokens per second.
+{'loss': '0.02133', 'grad_norm': '1.234', 'learning_rate': '1e-05', 'num_tokens': '9.368e+06', 'completions/mean_length': '15.44', 'completions/min_length': '5', 'completions/max_length': '26', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '15.44', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '26', 'rewards/r_ar/mean': '0.204', 'rewards/r_ar/std': '0.1127', 'reward': '0.204', 'reward_std': '0.1127', 'frac_reward_zero_std': '0', 'kl': '0.01344', 'entropy': '0.5188', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '151.6', 'epoch': '0.788'}
+  [spice 120] 16 câu · 11 s
+[AR] lần 120 · 16 câu · 11.5s · thưởng TB 0.263 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.2
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 191 tokens at 3684.00 tokens per second.
+PTBTokenizer tokenized 171 tokens at 3588.85 tokens per second.
+{'loss': '-0.1834', 'grad_norm': '0.9362', 'learning_rate': '1e-05', 'num_tokens': '9.392e+06', 'completions/mean_length': '10.06', 'completions/min_length': '5', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.06', 'completions/min_terminated_length': '5', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.263', 'rewards/r_ar/std': '0.1814', 'reward': '0.263', 'reward_std': '0.1814', 'frac_reward_zero_std': '0', 'kl': '0.02588', 'entropy': '0.3018', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '146.7', 'epoch': '0.79'}
+  [spice 121] 16 câu · 11 s
+[AR] lần 121 · 16 câu · 11.3s · thưởng TB 0.436 · {SPICE: 16, định tuyến: 0, rỗng: 0} · số từ TB 8.6
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 215 tokens at 3982.84 tokens per second.
+PTBTokenizer tokenized 213 tokens at 4077.88 tokens per second.
+{'loss': '-0.1948', 'grad_norm': '0.9525', 'learning_rate': '1e-05', 'num_tokens': '9.416e+06', 'completions/mean_length': '10.94', 'completions/min_length': '6', 'completions/max_length': '18', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.94', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '18', 'rewards/r_ar/mean': '0.4355', 'rewards/r_ar/std': '0.3169', 'reward': '0.4355', 'reward_std': '0.3169', 'frac_reward_zero_std': '0', 'kl': '0.01043', 'entropy': '0.4052', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '147.5', 'epoch': '0.792'}
+  [spice 122] 16 câu · 11 s
+[AR] lần 122 · 16 câu · 11.1s · thưởng TB 0.750 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 11.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 111 tokens at 2379.40 tokens per second.
+PTBTokenizer tokenized 109 tokens at 2330.68 tokens per second.
+{'loss': '-0.02469', 'grad_norm': '0.592', 'learning_rate': '1e-05', 'num_tokens': '9.441e+06', 'completions/mean_length': '14.12', 'completions/min_length': '11', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '14.12', 'completions/min_terminated_length': '11', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.75', 'rewards/r_ar/std': '0.3899', 'reward': '0.75', 'reward_std': '0.3899', 'frac_reward_zero_std': '0.5', 'kl': '0.003691', 'entropy': '0.1134', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '148.9', 'epoch': '0.794'}
+  [spice 123] 16 câu · 9 s
+[AR] lần 123 · 16 câu · 9.7s · thưởng TB 0.900 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 5.4
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 119 tokens at 2626.41 tokens per second.
+PTBTokenizer tokenized 136 tokens at 2982.45 tokens per second.
+{'loss': '-0.09635', 'grad_norm': '0.7113', 'learning_rate': '1e-05', 'num_tokens': '9.465e+06', 'completions/mean_length': '9.625', 'completions/min_length': '6', 'completions/max_length': '12', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '9.625', 'completions/min_terminated_length': '6', 'completions/max_terminated_length': '12', 'rewards/r_ar/mean': '0.9', 'rewards/r_ar/std': '0.2191', 'reward': '0.9', 'reward_std': '0.2191', 'frac_reward_zero_std': '0.5', 'kl': '0.001083', 'entropy': '0.07041', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '145.5', 'epoch': '0.796'}
+  [spice 124] 16 câu · 12 s
+[AR] lần 124 · 16 câu · 12.6s · thưởng TB 0.783 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 6.8
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 87 tokens at 1879.18 tokens per second.
+PTBTokenizer tokenized 150 tokens at 2962.43 tokens per second.
+{'loss': '-0.01651', 'grad_norm': '0.8949', 'learning_rate': '1e-05', 'num_tokens': '9.489e+06', 'completions/mean_length': '8.625', 'completions/min_length': '7', 'completions/max_length': '11', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '8.625', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '11', 'rewards/r_ar/mean': '0.7831', 'rewards/r_ar/std': '0.1283', 'reward': '0.7831', 'reward_std': '0.1283', 'frac_reward_zero_std': '0.5', 'kl': '0.0222', 'entropy': '0.5786', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.5', 'epoch': '0.798'}
+  [spice 125] 16 câu · 10 s
+[AR] lần 125 · 16 câu · 10.6s · thưởng TB 0.224 · {SPICE: 8, định tuyến: 8, rỗng: 0} · số từ TB 7.9
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+PTBTokenizer tokenized 95 tokens at 1984.13 tokens per second.
+PTBTokenizer tokenized 93 tokens at 1909.40 tokens per second.
+{'loss': '0.03513', 'grad_norm': '0.6755', 'learning_rate': '1e-05', 'num_tokens': '9.512e+06', 'completions/mean_length': '10.12', 'completions/min_length': '7', 'completions/max_length': '16', 'completions/clipped_ratio': '0', 'completions/mean_terminated_length': '10.12', 'completions/min_terminated_length': '7', 'completions/max_terminated_length': '16', 'rewards/r_ar/mean': '0.2242', 'rewards/r_ar/std': '0.3577', 'reward': '0.2242', 'reward_std': '0.3577', 'frac_reward_zero_std': '0.5', 'kl': '0.03119', 'entropy': '0.6621', 'clip_ratio/low_mean': '0', 'clip_ratio/low_min': '0', 'clip_ratio/high_mean': '0', 'clip_ratio/high_max': '0', 'clip_ratio/region_mean': '0', 'step_time': '142.8', 'epoch': '0.8'}
+  [spice 126] 16 câu · 10 s
+[AR] lần 126 · 16 câu · 9.9s · thưởng TB 0.913 · {SPICE: 0, định tuyến: 16, rỗng: 0} · số từ TB 4.2

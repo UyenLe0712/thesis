@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Sinh report/334_BANG_KET_QUA_TONG_HOP.md — MỘT report chứa mọi bảng kết quả (15/11/2026). 0 GPU.
 
-    cd harness && python3 bang_tong_hop.py            # ~5–10 phút (bootstrap B = 10.000)
+    cd harness && python3 bang_tong_hop.py            # ~1 phút (bootstrap B = 10.000)
     cd harness && python3 bang_tong_hop.py --nhanh    # B = 1.000, để thử
 
 Cập nhật khi có kết quả mới:
@@ -13,8 +13,9 @@ Cập nhật khi có kết quả mới:
 Tiêu chí vị trí tính đúng bằng luat_d3.py + luat_aitw_day_du.py; so ghép cặp dùng score_run.cluster_bootstrap (cụm app)
 + McNemar chính xác, cùng hàm với doc_luoi.py. Tự kiểm: ck500 − S1/101 exec phải ra +1,55 [+0,80; +2,33].
 """
-import json, os, sys, math, time
+import json, os, random, sys, math, time
 
+import numpy as np
 from scipy.stats import binomtest
 
 import luat_d3 as L
@@ -236,7 +237,12 @@ DEV = [("SFT-cont", "sa_spice_v3/dev/a/score/score_dev_sftcont_raw.jsonl"),
        ("SA-SPICE-v3 ck400", "sa_spice_v3/dev/b/score/score_dev_sa_ck400_raw.jsonl"),
        ("chrF ck400", "sa_spice_v3/dev/b/score/score_dev_chrf_ck400_raw.jsonl"),
        ("SPICE-MATCH ck400", "sa_spice_v3/dev/match/score/score_dev_match_ck400_raw.jsonl"),   # Colab L4 fp16 16/11
-       ("SPICE-MATCH ck500", "sa_spice_v3/dev/match/score/score_dev_match_ck500_raw.jsonl")]
+       ("SPICE-MATCH ck500", "sa_spice_v3/dev/match/score/score_dev_match_ck500_raw.jsonl"),
+       # 2×2 AR × B từ SFT-cont, Kaggle T4, report/320 §44
+       ("MATCH ck400 (T4)", "ar_spice/g1/dev/score/score_dev_m0t4_ck400_raw.jsonl"),
+       ("MATCH+B ck400", "ar_spice/g2/dev/score/score_dev_matchpb_ck400_raw.jsonl"),
+       ("AR ck400", "ar_spice/g2/dev/score/score_dev_ar_ck400_raw.jsonl"),
+       ("AR+B ck400", "ar_spice/g1/dev/ar-dev-g1-a/score/score_dev_arpb_ck400_raw.jsonl")]
 DEV_CHU = os.path.join(R, "sa_spice_v3/dev/chu/chu_sa3_dev_15_11.json")
 DEV_DOC = os.path.join(R, "sa_spice_v3/dev/doc_dev.json")
 DESC_TR = os.path.join(L.HERE, "dg1_cache", "train_ac", "descriptors.jsonl")
@@ -257,11 +263,30 @@ def tb(X, c):
     return 100 * sum(x[c] for x in X.values()) / len(X)
 
 
+_RUT = {}
+
+
+def boot_nhanh(units, key, val, B, seed):
+    """Như score_run.cluster_bootstrap, đúng từng số: cùng dãy random.Random(seed), nhưng dãy rút chỉ phụ thuộc số cụm nên dùng lại."""
+    cl = {}
+    for u in units:
+        cl.setdefault(key(u), []).append(val(u))
+    tong = np.array([sum(g) for g in cl.values()]); co = np.array([len(g) for g in cl.values()])
+    assert tong.dtype.kind == "i", "điểm phải là số nguyên thì tổng mới không phụ thuộc thứ tự cộng"
+    G = len(co)
+    if (G, B, seed) not in _RUT:
+        rnd = random.Random(seed)
+        _RUT[(G, B, seed)] = np.fromiter((rnd.randrange(G) for _ in range(B * G)), np.int32, B * G).reshape(B, G)
+    x = _RUT[(G, B, seed)]
+    b = np.sort(tong[x].sum(1) / co[x].sum(1))
+    return tong.sum() / co.sum(), (b[int(.025 * B)], b[int(.975 * B)])
+
+
 def so(A, Bn, c="vor"):
     K = [k for k in A if k in Bn]
     cum = {k: Bn[k]["cum"] for k in K}
-    pt, (lo, hi), _, _ = S.cluster_bootstrap([(k, A[k][c] - Bn[k][c]) for k in K], lambda u: cum[u[0]],
-                                             lambda u: u[1], B=B, seed=S.SEED)
+    pt, (lo, hi) = boot_nhanh([(k, A[k][c] - Bn[k][c]) for k in K], lambda u: cum[u[0]],
+                             lambda u: u[1], B=B, seed=S.SEED)
     cu = sum(A[k][c] > Bn[k][c] for k in K); ph = sum(A[k][c] < Bn[k][c] for k in K)
     return dict(d=100 * pt, lo=100 * lo, hi=100 * hi, cu=cu, ph=ph, n=len(K),
                 p=binomtest(cu, cu + ph).pvalue if cu + ph else 1.0)
@@ -524,7 +549,9 @@ def main():
     for a, b in (("SA-SPICE-v3 ck500", "SFT-cont"), ("SA-SPICE-v3 ck400", "SFT-cont"), ("chrF ck400", "SFT-cont"),
                  ("SA-SPICE-v3 ck400", "chrF ck400"), ("SA-SPICE-v3 ck500", "SA-SPICE-v3 ck400"),
                  ("SPICE-MATCH ck400", "SFT-cont"), ("SPICE-MATCH ck500", "SFT-cont"),
-                 ("SA-SPICE-v3 ck400", "SPICE-MATCH ck400"), ("SA-SPICE-v3 ck500", "SPICE-MATCH ck500")):
+                 ("SA-SPICE-v3 ck400", "SPICE-MATCH ck400"), ("SA-SPICE-v3 ck500", "SPICE-MATCH ck500"),
+                 ("MATCH ck400 (T4)", "SFT-cont"), ("MATCH+B ck400", "SFT-cont"), ("AR ck400", "SFT-cont"), ("AR+B ck400", "SFT-cont"),
+                 ("AR+B ck400", "MATCH+B ck400"), ("AR ck400", "MATCH ck400 (T4)"), ("AR+B ck400", "AR ck400"), ("MATCH+B ck400", "MATCH ck400 (T4)")):
         if a in DV and b in DV:
             o = []
             for c in ("vor", "d3", "aitwf"):
@@ -533,6 +560,8 @@ def main():
                 o.append(f"{sg(r['d'])}{st} [{sg(r['lo'])}; {sg(r['hi'])}] p={fp(r['p'])}")
             w(f"| {a} − {b} | " + " | ".join(o) + " |")
     w("")
+    w("Bốn nhánh MATCH (T4), MATCH+B, AR, AR+B là thiết kế 2×2 (AR = thưởng theo loại thao tác, B = trọng số lớp nhân vào advantage). "
+      "F1 thao tác và KTC theo package: `report/OUTPUT_AR_MATCH_B_2X2_DEV.md`, report/320 §44.\n")
     if os.path.exists(DEV_DOC):
         dd = json.load(open(DEV_DOC))
         w("### 6c. Bước không chạm DEV-v3 (667 bước có gold tin được, verifier v3)\n")

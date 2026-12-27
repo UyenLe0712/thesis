@@ -1,6 +1,6 @@
 # 334 — Bảng kết quả tổng hợp (tự sinh)
 
-> **Tệp này do `harness/bang_tong_hop.py` sinh ra — đừng sửa tay.** Cập nhật: thêm nhánh vào danh sách trong script rồi `cd harness && python3 bang_tong_hop.py`. Lần sinh gần nhất: 16/12/2026 13:36 (giờ máy WSL, UTC). Bootstrap B = 10000.
+> **Tệp này do `harness/bang_tong_hop.py` sinh ra — đừng sửa tay.** Cập nhật: thêm nhánh vào danh sách trong script rồi `cd harness && python3 bang_tong_hop.py`. Lần sinh gần nhất: 27/12/2026 00:59 (giờ máy WSL, UTC). Bootstrap B = 10000.
 
 Quy ước: số **test** = tập kiểm AndroidControl của dự án (4.463 bước chạm + 2.495 bước không chạm), trích được. Số **DEV/val** chỉ để chọn nhánh, cấm trích ra bài. Mọi nhánh một hạt giống (101) trừ chỗ ghi khác. KTC95 bootstrap cụm app (test) hoặc cụm episode (DEV-v3); p là McNemar chính xác; * = KTC loại 0.
 
@@ -377,6 +377,10 @@ Phép so có KTC: ck500 − S1 toàn bộ −1,68 (cận dưới −2,76), scrol
 | chrF ck400 | 63,98 | 71,30 | 67,71 | 73,54 | 73,39 | 81,39 | 97,46 |
 | SPICE-MATCH ck400 | 64,65 | 71,90 | 68,39 | 74,36 | 74,22 | 81,99 | 97,16 |
 | SPICE-MATCH ck500 | 64,28 | 71,38 | 67,86 | 73,77 | 73,62 | 81,61 | 96,94 |
+| MATCH ck400 (T4) | 63,60 | 71,00 | 67,26 | 73,24 | 73,09 | 81,09 | 96,86 |
+| MATCH+B ck400 | 63,23 | 70,40 | 66,82 | 72,94 | 72,80 | 80,64 | 96,49 |
+| AR ck400 | 62,41 | 69,66 | 65,99 | 72,05 | 71,90 | 79,90 | 95,52 |
+| AR+B ck400 | 61,43 | 68,68 | 65,17 | 71,15 | 70,93 | 78,92 | 95,14 |
 
 ### 6b. So ghép cặp DEV-v3 (exec, cụm episode, B như trên)
 
@@ -391,6 +395,16 @@ Phép so có KTC: ck500 − S1 toàn bộ −1,68 (cận dưới −2,76), scrol
 | SPICE-MATCH ck500 − SFT-cont | +1,35* [+0,37; +2,40] p=0,013 | +1,05 [0,00; +2,11] p=0,065 | +1,35* [+0,44; +2,33] p=0,010 |
 | SA-SPICE-v3 ck400 − SPICE-MATCH ck400 | −0,37 [−1,18; +0,39] p=0,458 | −0,37 [−1,17; +0,44] p=0,473 | −0,30 [−0,97; +0,36] p=0,503 |
 | SA-SPICE-v3 ck500 − SPICE-MATCH ck500 | +0,07 [−0,81; +0,95] p=1,000 | +0,37 [−0,53; +1,29] p=0,522 | 0,00 [−0,92; +0,92] p=1,000 |
+| MATCH ck400 (T4) − SFT-cont | +0,67 [−0,23; +1,66] p=0,211 | +0,67 [−0,30; +1,69] p=0,222 | +0,82 [−0,07; +1,72] p=0,099 |
+| MATCH+B ck400 − SFT-cont | +0,30 [−0,54; +1,18] p=0,597 | +0,07 [−0,75; +0,95] p=1,000 | +0,37 [−0,37; +1,15] p=0,442 |
+| AR ck400 − SFT-cont | −0,52 [−1,57; +0,53] p=0,392 | −0,67 [−1,74; +0,44] p=0,262 | −0,37 [−1,35; +0,60] p=0,551 |
+| AR+B ck400 − SFT-cont | −1,49* [−2,64; −0,36] p=0,015 | −1,64* [−2,83; −0,45] p=0,008 | −1,35* [−2,45; −0,23] p=0,025 |
+| AR+B ck400 − MATCH+B ck400 | −1,79* [−2,72; −0,90] p=0,00027 | −1,72* [−2,77; −0,73] p=0,001 | −1,72* [−2,64; −0,84] p=0,00043 |
+| AR ck400 − MATCH ck400 (T4) | −1,20* [−2,08; −0,35] p=0,009 | −1,35* [−2,22; −0,51] p=0,003 | −1,20* [−1,99; −0,44] p=0,005 |
+| AR+B ck400 − AR ck400 | −0,97* [−1,81; −0,15] p=0,029 | −0,97* [−1,90; −0,08] p=0,041 | −0,97* [−1,74; −0,23] p=0,019 |
+| MATCH+B ck400 − MATCH ck400 (T4) | −0,37 [−1,05; +0,30] p=0,383 | −0,60 [−1,31; +0,08] p=0,152 | −0,45 [−1,03; +0,15] p=0,210 |
+
+Bốn nhánh MATCH (T4), MATCH+B, AR, AR+B là thiết kế 2×2 (AR = thưởng theo loại thao tác, B = trọng số lớp nhân vào advantage). F1 thao tác và KTC theo package: `report/OUTPUT_AR_MATCH_B_2X2_DEV.md`, report/320 §44.
 
 ### 6c. Bước không chạm DEV-v3 (667 bước có gold tin được, verifier v3)
 

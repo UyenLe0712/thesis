@@ -1764,3 +1764,32 @@ Bảng đầy đủ, KTC và mã: `report/RL_4_METRIC.md`; chỉ dẫn: `report/
 - Exec-Voronoi là metric chính; GA, Exec-Box, F1 thao tác thêm sau khi đã xem kết quả ⇒ chỉ là phân tích thăm dò. Không viết thuật toán nào "tốt nhất".
 - F1 thao tác: bộ phân loại từ khoá chưa kiểm định, Macro-F1 dựa vào 17 bước long_press ⇒ chưa đưa vào luận văn khi chưa duyệt 50 câu ở mục b7.
 - Còn thiếu bước không chạm của A/A, REINFORCE, SCST, RLOO, PPO (hai λ); cần GPU.
+
+## 44. Thiết kế 2×2: thưởng theo loại thao tác (AR) và trọng số lớp (B), DEV-v3 (24/12/2026): [val], cấm trích
+
+Nguồn: `report/OUTPUT_AR_MATCH_B_2X2_DEV.md` (bảng đầy đủ) · `report/334` §6 · dữ liệu thô `runs/ar_spice/g1/dev`, `runs/ar_spice/g2/dev`. Bốn nhánh GRPO
+đều xuất phát từ SFT-cont, seed 101, ck400, Kaggle T4. Hai nhánh `MATCH+B` và `AR` mới train 23–24/12; hai nhánh kia lấy từ lượt 9–11/12.
+
+| nhánh | thưởng | B | F1 Back | F1 cuộn | exec | D.3 | bước chạm bị viết thành cuộn |
+|---|---|---|---|---|---|---|---|
+| SFT-cont | - | - | 75,98 | 83,58 | 62,93 | 70,33 | 21 |
+| MATCH | SPICE | không | 71,43 | 83,54 | 63,60 | 71,00 | 23 |
+| MATCH+B | SPICE | có | 74,44 | 84,15 | 63,23 | 70,40 | 28 |
+| AR | AR-SPICE | không | 73,04 | 83,70 | 62,41 | 69,66 | 42 |
+| AR+B | AR-SPICE | có | 73,55 | 83,50 | 61,43 | 68,68 | 47 |
+
+| phép so (KTC95 theo 275 package) | F1 Back | exec |
+|---|---|---|
+| AR+B − MATCH+B (phép so ưu tiên) | −0,89 [−5,11; +4,17] | **−1,79 [−2,70; −0,92]** |
+| AR − MATCH | +1,61 [−2,37; +6,04] | **−1,20 [−1,99; −0,44]** |
+| MATCH+B − MATCH | +3,01 [−0,54; +7,10] | −0,37 [−1,04; +0,28] |
+| AR+B − AR | +0,51 [−3,25; +5,22] | **−0,97 [−1,69; −0,31]** |
+| tương tác | −2,50 [−8,00; +3,31] | −0,60 [−1,53; +0,33] |
+
+- Trên DEV, thưởng AR làm giảm exec dù có hay không có B, và chưa thấy lợi ở F1 Back: độ nhạy Back tăng nhưng độ chính xác giảm.
+- §2f của `HUONG_DA_THU.md` từng quy phần mất exec của AR+B cho trọng số B tràn sang bước chạm. Bảng này cho thấy AR một mình đã đẩy số bước chạm bị viết
+  thành cuộn từ 23 lên 42, B một mình chỉ lên 28 ⇒ phần lớn hiện tượng đi theo thưởng AR.
+- Không nhánh GRPO nào có F1 Back cao hơn SFT-cont; MATCH và AR thấp hơn với KTC không chứa 0.
+- Giới hạn: một seed; hai lượt MATCH cùng công thức (T4 và L4) lệch 8,04 điểm F1 Back và 1,05 điểm exec; bộ nhận loại thao tác chưa kiểm bằng người. KTC chứa 0
+  không có nghĩa là ngang nhau.
+- Chưa chấm test. Chưa có gì để đưa vào luận văn; nếu nhắc tới thì chỉ nêu là hướng đã thử, không kèm số DEV.
