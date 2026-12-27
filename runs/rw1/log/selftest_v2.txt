@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 48/56 [00:00<00:00, 478.57it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 539.44it/s]
+[transformers] [1mQwen2_5_VLForConditionalGeneration LOAD REPORT[0m from: /mnt/d/Ubuntu_data/huggingface/hub/models--trl-internal-testing--tiny-Qwen2_5_VLForConditionalGeneration/snapshots/62f13fe1c31492fb4195c72ec52cbb736f72fefb
+Key            | Status  | 
+---------------+---------+-
+lm_head.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+PASS [toán] ví dụ số của A8 (0.0s)
+     [[0.4375, 0.5625, 'ID 2'], [0.55, 0.45, 'ID 1'], [0.6625, 0.3375, 'ID 1']] · M=0.800 → [0.35, 0.45, 0.2]
+PASS [toán] 1.200 ca ngẫu nhiên so đáp án FP64 độc lập, seed 101 (1.9s)
+     sai số max 9.54e-08 · |tổng−1| 1.19e-07 · |tỉ số−1| max 0.249834 · hoán vị ô 5.96e-08 · g=0 120 · rho=0 120 · lệch 312 · ô vô hiệu 240 · hàng A giống nhau 120 · chạm giới hạn 836
+PASS [toán] logit ngoài C không đổi, C rỗng/một ID, hoà điểm, lỗi số, mặt nạ (0.0s)
+     lỗi được ghi và trả nền: ['A không hữu hạn', 'π không hữu hạn', 'g không hữu hạn', 'M bằng 0 hoặc ứng viên bị mặt nạ'] · 3 dạng logit nền hỏng bị dừng · FP16 bị từ chối
+PASS [toán] biên đổi ID ln(5/3): giữ ca đúng ngưỡng, không ca nào vượt biên đổi được (4.3s)
+     436/4000 ca đổi ID, 0 ca có khoảng cách > 0.510825624
+PASS [toán] vùng ô theo hộp, tâm ô (0.0s)
+     4 hộp hợp lệ, 4 hộp hỏng bị loại, raster theo hàng
+PASS [tách thông tin] đổi goal: A không đổi, P đổi; A không có tham số h/goal/π (0.0s)
+     |ΔA| 0 · max|Δlog π| 1.557 · g 0.303 → 0.661 · tham số A ['state', 'E_cand', 'V', 'xy'] · trạng thái không bị ứng viên cập nhật
+PASS [tách thông tin] nhãn bẫy trong bản ghi không đổi đường sinh; không chèn <TARGET> (0.1s)
+     9/9 trace trùng tuyệt đối
+PASS [đường sinh giả] tắt mô-đun khớp ID nền; g=0 khớp nền (0.1s)
+     9 câu, 44 ID trùng
+PASS [đường sinh giả] ép đổi đúng một lần, token sau theo tiền tố mới, reset giữa hai câu (0.0s)
+     ['Click on the Notifications tab tab tab', 'Click on the Notifications tab tab tab', 'Click on the Notifications tab tab tab', 'Click on the Security tab', 'Click on the Security tab']
+PASS [tokenizer giả] các ca biên của cửa sổ và ứng viên (0.0s)
+     12 ca loại/nhận, 7 ca cửa sổ, không bù hạng 17
+PASS [tokenizer giả] cặp G/D mức chữ và token, nhãn L_read (0.0s)
+     swap 'Click on the Notifications tab' · loại ['hộp', 'từ riêng', 'từ riêng', 'vị trí 3–4'] · nhãn đọc [(' Sec', 'G'), ('urity', 'G'), (' Notifications', 'D')]
+/mnt/d/Master/_region_word_2712/rw1_test.py:360: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  assert float(d2) < 0 and float(l2) > float(l)                   # đảo vùng thì Δ đổi dấu, loss tăng
+PASS [gradient] L_swap chưa chạm giới hạn: giảm khi Δ tăng, A có gradient, π nhãn không có (0.0s)
+     Δ 0.3207, loss 0.5456, |grad A| max 0.4644; đảo vùng Δ -0.3207; (Δ, loss) [(0.08, 0.654), (0.24, 0.58), (0.401, 0.512)]; sai phân -0.914149 ≈ -0.914149
+PASS [gradient] bão hoà: hai ứng viên, cả G và D chạm rho thì gradient bằng 0 dù Δ khác 0 (0.0s)
+     (số ứng viên, chạm giới hạn, Δ, |grad| max) [(2, True, 0.8473, 2.4936649967166602e-18), (3, True, 0.8473, 0.026785714285714295)]
+PASS [gradient] loss tổng tới P và A; L_swap không tới P; nền không nhận; batch thiếu nhãn ra N/A (0.0s)
+     grad tổng (P, A) = (95.293, 64.844) · chỉ L_swap = (0, 28.8107) · N/A {'không hộp': ['L_plan'], 'không cặp': ['L_swap'], 'không chạm': ['L_plan', 'L_read', 'L_swap']} · trọng số không đổi
+PASS [gradient] nhánh so sánh d_simple: Σ b·d = 0 (0.0s)
+     d = [-0.0687, 0.0841, 0.0455]
+PASS [lỗi giả lập] dữ liệu: khoá trùng, shard giao, hash lệch, sent lệch, thiếu executable, ghi vào repo (0.0s)
+     6 lỗi bị chặn (symlink trỏ vào repo cũng bị chặn)
+PASS [lỗi giả lập] trace: nối tiếp đúng, manifest lệch, dòng dở, thiếu khoá, lẫn teacher/greedy, lệch cache (0.1s)
+     6 lỗi bị chặn · nối tiếp 5 cũ + 4 mới ra tệp trùng từng byte · lệch một dấu cách → INVALID_BASELINE
+PASS [lỗi giả lập] bảng B3 trên fixture so đáp án tính tay; logit hỏng; chưa duyệt (0.0s)
+     bảng 6×6 khớp · U=1 · cặp [2, 2, 2, 1, 1]
+PASS [lỗi giả lập] logit nền NaN giữa câu: mặc định dừng; --ghi-hong thì đánh dấu, giữ ID nền, không vào U; quá 5 bước thì dừng (0.1s)
+     1 bước hỏng được đánh dấu, U 1 → 0; 6 bước hỏng thì dừng
+PASS [Qwen tí hon] greedy thường = greedy có trace; argmax(scores) = ID; teacher = greedy tại cùng tiền tố (5.4s)
+     96 ID trùng · lưới [1, 106, 48] · teacher lệch max 1.4e-07 · điểm khác logit thô 0.011
+PASS [Qwen tí hon] can thiệp qua LogitsProcessor: tắt thì trùng ID, ép một lần thì token sau theo tiền tố mới (4.7s)
+     đổi ID tại vị trí 2: 78454 → 146597; 3 token sau khớp lượt tính lại từ tiền tố mới
+PASS [Qwen tí hon] h, V: số ô, chiều ẩn, thứ tự raster sau merge (4.4s)
+     V (1272, 16) · lưới ô 53×24 · 5/5 ô sửa đúng vị trí raster
+PASS [Qwen tí hon] region() trùng patch_target của harness/pata_model.py (0.2s)
+     500/500 hộp ngẫu nhiên
+
+TỔNG theo nhóm (đạt, trượt): {'toán': [5, 0], 'tách thông tin': [2, 0], 'đường sinh giả': [2, 0], 'tokenizer giả': [2, 0], 'gradient': [4, 0], 'lỗi giả lập': [4, 0], 'Qwen tí hon': [4, 0]}
+CHƯA THỬ: Qwen2.5-VL-3B thật, SFT-cont, GPU, FP16; tokenizer thật ở lệnh tokenizer-check

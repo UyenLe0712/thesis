@@ -1,0 +1,22 @@
+$ /home/uyenle/.venvs/thesis/bin/python -B rw1.py audit --repo /mnt/d/Master/Thesis --out audit
+PASS               bước / episode / package: kỳ vọng (1000, 1000, 369) · thực (1000, 1000, 369)
+PASS               số bước từng loại: kỳ vọng {'click': 616, 'long_press': 6, 'scroll': 135, 'input_text': 49, 'open_app': 85, 'navigate_back': 39, 'wait': 70} · thực {'wait': 70, 'click': 616, 'open_app': 85, 'scroll': 135, 'long_press': 6, 'input_text': 49, 'navigate_back': 39}
+PASS               hai shard câu: kỳ vọng (500, 500, 1000) · thực (500, 500, 1000)
+PASS               khoá câu = khoá TRAIN-v3: kỳ vọng True · thực True
+PASS               khoá mỗi tệp điểm = khoá chạm: kỳ vọng [622, 622, 622, 622, 622, 622, 622, 622, 622] · thực [622, 622, 622, 622, 622, 622, 622, 622, 622]
+PASS               câu chuẩn trong tệp câu = TRAIN-v3: kỳ vọng True · thực True
+PASS               câu chấm = câu sinh từng ký tự (hoặc bo_qua): kỳ vọng 5598 · thực 5598
+PASS               greedy đạt / ≥1 mẫu trong 8 đạt: kỳ vọng (382, 456) · thực (382, 456)
+PASS               dòng bo_qua trong 9×622: kỳ vọng 19 · thực 19
+PASS               có descriptor: kỳ vọng 618 · thực 618
+PASS               greedy mở bằng click/tap/select/press, ≥2 từ: kỳ vọng 572 · thực 572
+PASS               có mẫu khác, cùng hai từ đầu: kỳ vọng 557 · thực 557
+PASS               greedy sai có mẫu đúng / đúng có mẫu sai: kỳ vọng (52, 130) · thực (52, 130)
+PASS               như trên và khác ở từ 3 hoặc 4: kỳ vọng (46, 118) · thực (46, 118)
+BLOCKED_TERMS      cặp cùng vai trò có từ riêng: kỳ vọng 286 · thực CHƯA ĐO
+BLOCKED_TERMS      câu chuẩn nhắc từ riêng G, không nhắc D: kỳ vọng 216 · thực CHƯA ĐO
+BLOCKED_TERMS      có từ riêng G ở vị trí 3 hoặc 4: kỳ vọng 176 · thực CHƯA ĐO
+BLOCKED_TERMS      giao 52/130 với nhãn sớm: kỳ vọng (7, 32) · thực CHƯA ĐO
+fold (bước / chạm / package): [174, 216, 233, 202, 175] [105, 142, 136, 134, 105] [74, 74, 74, 74, 73]
+TỔNG: {'PASS': 14, 'BLOCKED_TERMS': 4}
+exit 0

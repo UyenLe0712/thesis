@@ -1,0 +1,14 @@
+1) Bước chạm sai, lý do không đổi được (một bước một nhóm):
+   {'câu không mở như chạm': 35, 'cách biệt vượt ln(5/3)': 136, 'ĐỔI ĐƯỢC': 66, 'không đủ ứng viên': 2, 'logit nền hỏng': 1}
+2) Độ nhạy theo rho (K=16 giữ nguyên; chỉ để thiết kế lại, ACTION cấm tự nới):
+   rho 0.1  biên 0.201: sai 23 · đúng 44 · không chạm 8 · tỉ lệ sai trong nhóm chạm đổi được 0.343
+   rho 0.25 biên 0.511: sai 66 · đúng 104 · không chạm 13 · tỉ lệ sai trong nhóm chạm đổi được 0.388
+   rho 0.4  biên 0.847: sai 98 · đúng 158 · không chạm 20 · tỉ lệ sai trong nhóm chạm đổi được 0.383
+   rho 0.5  biên 1.099: sai 114 · đúng 197 · không chạm 23 · tỉ lệ sai trong nhóm chạm đổi được 0.367
+   rho 0.6  biên 1.386: sai 133 · đúng 226 · không chạm 30 · tỉ lệ sai trong nhóm chạm đổi được 0.370
+   rho 0.75 biên 1.946: sai 161 · đúng 267 · không chạm 35 · tỉ lệ sai trong nhóm chạm đổi được 0.376
+   rho 0.9  biên 2.944: sai 196 · đúng 331 · không chạm 43 · tỉ lệ sai trong nhóm chạm đổi được 0.372
+   (tỉ lệ sai trong nhóm mở như chạm: 0.354)
+3) Tại chỗ đổi được (biên ln(5/3)), so từ nền và từ đối thủ với câu chuẩn:
+   đang sai {'bước': 66, 'có đối thủ là từ nội dung': 64, 'có đối thủ nội dung trong câu chuẩn, nền thì không': 19, 'mọi chỗ đổi: nền trong câu chuẩn, đối thủ thì không': 8}
+   đang đúng {'bước': 104, 'có đối thủ là từ nội dung': 99, 'có đối thủ nội dung trong câu chuẩn, nền thì không': 4, 'mọi chỗ đổi: nền trong câu chuẩn, đối thủ thì không': 18}

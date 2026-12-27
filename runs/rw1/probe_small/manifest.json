@@ -1,0 +1,163 @@
+{
+ "cfg": {
+  "K": 16,
+  "rho": 0.25,
+  "width": 32,
+  "eps_mix": 1e-06,
+  "seed": 101,
+  "max_new_tokens": 96
+ },
+ "gen": {
+  "max_new_tokens": 96,
+  "do_sample": false,
+  "temperature": null,
+  "top_p": null,
+  "top_k": null,
+  "use_cache": true
+ },
+ "generation_config": {
+  "max_length": null,
+  "max_new_tokens": null,
+  "min_length": null,
+  "min_new_tokens": null,
+  "early_stopping": null,
+  "max_time": null,
+  "stop_strings": null,
+  "do_sample": true,
+  "num_beams": null,
+  "use_mtp": null,
+  "use_cache": null,
+  "cache_implementation": null,
+  "cache_config": null,
+  "max_cache_len": null,
+  "temperature": 1e-06,
+  "top_k": null,
+  "top_p": null,
+  "min_p": null,
+  "top_h": null,
+  "typical_p": null,
+  "epsilon_cutoff": null,
+  "eta_cutoff": null,
+  "repetition_penalty": 1.05,
+  "encoder_repetition_penalty": null,
+  "length_penalty": null,
+  "no_repeat_ngram_size": null,
+  "bad_words_ids": null,
+  "renormalize_logits": null,
+  "forced_bos_token_id": null,
+  "forced_eos_token_id": null,
+  "remove_invalid_values": null,
+  "exponential_decay_length_penalty": null,
+  "suppress_tokens": null,
+  "begin_suppress_tokens": null,
+  "sequence_bias": null,
+  "token_healing": null,
+  "guidance_scale": null,
+  "watermarking_config": null,
+  "num_return_sequences": null,
+  "output_attentions": null,
+  "output_hidden_states": null,
+  "output_scores": null,
+  "output_logits": null,
+  "return_dict_in_generate": null,
+  "pad_token_id": 151643,
+  "bos_token_id": 151643,
+  "eos_token_id": [
+   151645,
+   151643
+  ],
+  "encoder_no_repeat_ngram_size": null,
+  "decoder_start_token_id": null,
+  "is_assistant": null,
+  "num_assistant_tokens": null,
+  "num_assistant_tokens_schedule": null,
+  "assistant_confidence_threshold": null,
+  "prompt_lookup_num_tokens": null,
+  "max_matching_ngram_size": null,
+  "assistant_early_exit": null,
+  "assistant_lookbehind": null,
+  "target_lookbehind": null,
+  "assistant_ensemble_weight": null,
+  "speculation_type": null,
+  "compile_config": null,
+  "disable_compile": null,
+  "continuous_batching_config": null,
+  "low_memory": null,
+  "penalty_alpha": null,
+  "dola_layers": null,
+  "diversity_penalty": null,
+  "num_beam_groups": null,
+  "constraints": null,
+  "force_words_ids": null,
+  "prefill_chunk_size": null,
+  "_from_model_config": null,
+  "transformers_version": "5.20.2"
+ },
+ "fixture": false,
+ "terms": "BLOCKED_TERMS",
+ "code": {
+  "rw1.py": "409b77f95ce3ffc3aba898f3b5fb65262d3f957c467a38aadc2176a7b2c2ce61",
+  "rw1_core.py": "d3e1e21ee8f09d65be5522e1038313c6c712641f10ffd37c54a5a99ec2c85789",
+  "rw1_data.py": "71841bb85eba281eeddab9d1418e68706249f133d1955acdd4917b1557eedd9c",
+  "rw1_fake.py": "1b22fa7bbb25a92b41fe0b72a7ea4cd642bca5b4f6a43564704edc432ca88622",
+  "rw1_probe.py": "f7af69cdac27f1e49158dd0b14bf7391633a475dc23b9507d6100838767a6531",
+  "rw1_sum.py": "36787e7f66ec8982ee92288560e685c20ee0c1ec3de494afcae4bbff982ecd47",
+  "rw1_window.py": "a5ece62febcba8390136d0f9e448cbefa79265e5ccf78519dad4144396153020"
+ },
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "may": "Tesla T4",
+ "dtype": "float16",
+ "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+ "ghi_hong": false,
+ "model": {
+  "model.safetensors": "b5c8749f1a7c1631b5fffc7551efd0fbb785db1698f05dab86c50b0c65e7b6f0"
+ },
+ "adapter": "113e2a3e6a0781fd5121acda99962d1b",
+ "data": {
+  "runs/sa_spice_v3/split/train_v3.jsonl": "aa56b209ac7e486b45f4556752384b2c040a558aae8a3b52a92b871bf31503aa",
+  "ocr.jsonl": "86122a969ba63f177b3970b794d08ba2ae8f18377b97cc0315435e5c02b33b97"
+ },
+ "limit": 0,
+ "small": true,
+ "python": "3.13.16",
+ "khoa": [
+  [
+   7078,
+   2
+  ],
+  [
+   1083,
+   1
+  ],
+  [
+   15524,
+   3
+  ],
+  [
+   13200,
+   4
+  ],
+  [
+   15992,
+   1
+  ],
+  [
+   11847,
+   1
+  ],
+  [
+   3178,
+   1
+  ],
+  [
+   17530,
+   2
+  ],
+  [
+   8357,
+   1
+  ]
+ ],
+ "khoa_teacher": []
+}
