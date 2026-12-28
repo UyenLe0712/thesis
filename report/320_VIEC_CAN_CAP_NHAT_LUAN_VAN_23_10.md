@@ -1793,3 +1793,23 @@ Nguồn: `report/OUTPUT_AR_MATCH_B_2X2_DEV.md` (bảng đầy đủ) · `report/
 - Giới hạn: một seed; hai lượt MATCH cùng công thức (T4 và L4) lệch 8,04 điểm F1 Back và 1,05 điểm exec; bộ nhận loại thao tác chưa kiểm bằng người. KTC chứa 0
   không có nghĩa là ngang nhau.
 - Chưa chấm test. Chưa có gì để đưa vào luận văn; nếu nhắc tới thì chỉ nêu là hướng đã thử, không kèm số DEV.
+
+## 45. Lỗi câu chữ trong luận văn và slide, bắt được khi viết truyện tranh (28/12/2026)
+
+Chưa sửa `thesis/` hay `slides/`. Không số kết quả nào thay đổi. Cột cuối ghi ai đã kiểm.
+
+| chỗ | đang ghi | đúng ra | kiểm |
+|---|---|---|---|
+| Bảng 5.2, `ch5_thuocdo.tex:127` | hộp AitW "nới rộng 1,4 lần" | nới **thêm** 1,4 lần, tức 2,4 lần bề rộng và bề cao gốc (`harness/luat_aitw_day_du.py:36`) | đã mở mã |
+| `ch5_thuocdo.tex:176` | cả bảy độ đo văn bản gộp thống kê toàn tập | chỉ BLEU-4, METEOR, chrF gộp; ROUGE-L, CIDEr-D, SPICE, BERTScore là trung bình theo bước | đã mở mã phần chrF và BERTScore; phần COCO theo agent đọc mã |
+| `ch7_ketluan.tex:58` | AndroidControl giấy phép CC0 | Apache 2.0, như `ch2_tongquan.tex:54` | hai chỗ mâu thuẫn: đã mở; giấy phép trên GitHub: agent đọc |
+| Bảng 6.3 và đoạn sau (`ch6_thucnghiem.tex:114`) | CIDEr-D 59,96 (lượt cũ, 2.000 câu nhắc), "GRPO-SPICE đạt kết quả tốt nhất" | Chương 1 và 7 lại dùng CIDEr-D 60,27 của lưới; đưa đủ phần thưởng vào bảng, đổi thành "nhóm dẫn đầu" | đã mở |
+| `ch1:97`, `ch7:14`, trang thông tin | GRPO-SPICE cao nhất trong bảy cấu hình | lưới nay 17 cấu hình; nêu kèm lượt A/A 59,74 | đã mở |
+| công thức 2.2 và mục 4.5 | thiếu ε, chưa nói chia G − 1, chưa nói kẹp không kích hoạt (mỗi lô chỉ cập nhật một lần, `clip_ratio` = 0 ở 262 bước có log) | bổ sung | agent đọc mã và log |
+| mục 3.2 | mọi ảnh đều có văn bản OCR | mọi ảnh đã chạy OCR; 4 ảnh kiểm và 68 ảnh dạy không ra chữ | agent đếm |
+| mục 3.3 | 3.991 bước là số bước đủ ảnh | 4.000 bước trừ 9 bước câu trống | agent đọc mã |
+| mục 4.6 | bốn biến thể điều kiện ACE xây dựng từ trước | điều kiện cùng loại thao tác thêm sau khi thấy điểm test 60,54 của điều kiện cũ (`report/304` §5) | agent đọc |
+| slide "Ví dụ: SPICE thưởng câu gọi đúng phần tử" (`slides/build/build_thuyet_trinh.js`, mục 10c) | bảng bộ vẽ tay, nói câu "Not Now" được SPICE cao hơn | SPICE của bước ep18239_s3 là 0 cho cả hai câu; thay bằng ep19410_s2 (0,833 so với 0,143) | slide: đã mở; điểm: hai agent kiểm riêng, số ep19410 một agent |
+
+Đếm thêm, chưa có trong luận văn: 126/1.432 tác vụ kiểm có mục tiêu trùng một tác vụ dạy (không phân biệt hoa thường; khớp từng ký tự 118); 3.595/6.958 câu kiểm
+có mặt trong tập dạy (khớp từng ký tự 3.046). Đã đếm lại độc lập 28/12. Chưa đo ảnh hưởng tới điểm.
