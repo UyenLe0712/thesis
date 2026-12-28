@@ -133,6 +133,8 @@ Cách đọc: *ý tưởng → cách làm → số → vì sao dừng → muốn
 | RAFT từ ck500 (best-of-8, SFT tiếp) | test exec −0,43 p=0,046, 0/7 thước hơn | | report/314 |
 | GA-DPO (ngoại tuyến, cùng action) | lr 5e-6 margin ≈0; lr 5e-5 acc 0,544 < 0,6 ⇒ không có số test | mẫu "trội greedy" không có tín hiệu chung (cặp cải thiện acc 0,46) | report/314 GADPO |
 | **xao101** (SPICE ghép ngẫu nhiên giữa các mẫu, kiểm soát) | = S1 (59,11); ck500 − xao101 +1,55 | là nhánh kiểm soát, giữ | report/320 |
+| **RW1** (27/12, `region_word_v1`; hai đầu nhỏ trên SFT-cont đóng băng: chọn vùng đích rồi hiệu chỉnh từ lúc sinh) | [TRAIN-v3], chỉ đo trần, chưa train đầu nào: 66/622 bước chạm sai có thể đổi, chỉ 13 bước có mẫu đạt đi qua chỗ đổi; 104 bước đang đúng có thể bị hỏng; cặp G/D dùng được 20 (4 cặp đạt biên), 0 cặp thuộc 66 bước sai | rủi ro hỏng lớn hơn phần cứu được; không đủ cặp để học. Muốn thử lại phải có cách chọn vùng đúng hơn hẳn và đủ cặp G/D ở bước sai | report/OUTPUT_HAI_DAU_CHON_DICH_VA_SINH_TU_27_12_2026.md, `runs/rw1/` |
+| **Z1** (28/12; đích ẩn một vùng dùng chung cả câu: phần dư hạng 16 trước LM head của SFT-cont, vùng cho sẵn, học CE câu chuẩn, 5 fold) | [TRAIN-v3], 142 cặp G/D: PairHit **0/142** ở cả BASE, XY, VIS, SHUFFLE; ép D thì câu vẫn trỏ G 125/142, trúng D 2/142 = câu nền; CE giữ lại ép G 0,533 so với ép D 0,531, không có đầu 0,528 | câu không đi theo vùng dù vùng cho sẵn. Chưa loại được "học chưa đủ" (chỉ học với G; XY gần như không học). Muốn thử lại phải học với cả vùng khác G kèm câu đúng cho vùng đó, không chỉ đổi lr/epoch; và vẫn còn vướng bộ chọn vùng | report/OUTPUT_DICH_AN_CA_CAU_THU_MOT_VUNG_27_12_2026.md, `runs/z1/` |
 
 ### 2d. Lưới RL và trục thưởng (tháng 11; từ S1, hạt 101, 500 bước, cùng câu nhắc ck500)
 

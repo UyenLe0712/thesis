@@ -1,0 +1,28 @@
+PASS    §4.1 audit khớp mọi số và dấu kiểm; fold không trùng package/episode/khoá · 3.9 s
+PASS    §4.1 trace trùng khoá, mất khoá, sai lưới, lệch hash, lệch câu: đều dừng · 22.1 s
+PASS    §4.1 rò package giữa học và giữ lại thì dừng; không ghi vào REPO · 0.0 s
+PASS    §4.2 ánh xạ hộp → ô: chạm biên, nhiều ô, chung ô, resize, đảo x/y, đối chiếu quét từng ô · 0.0 s
+PASS    §4.2 ô của 610 hộp G và 142 hộp D thật trùng patch_target của harness/pata_model.py · 3.8 s
+PASS    §4.2 thứ tự raster: a_z, m_z ở góc/cạnh/giữa so tính tay trên ảnh có giá trị ô phân biệt; mặt nạ rỗng dừng · 0.0 s
+PASS    §4.2 SHUFFLE: hoán vị xác định theo SHA-256, cặp (V, m) đi cùng nhau, a_z giữ nguyên, trung bình toàn màn không đổi · 0.0 s
+PASS    §4.3 U=0: logits trùng nền ≤ 1e-5 và greedy trùng ID; bias LM head chỉ cộng một lần · 0.1 s
+PASS    §4.3 gradient: bước đầu chỉ U nhận, sau khi U đổi cả Wv và Wh nhận; XY chỉ nhận ở hai cột toạ độ; nền không đổi · 1.2 s
+PASS    §4.3 công thức trực tiếp từng ô = tính từ hai vector gộp; mọi f_z bằng nhau thì phần dư bằng 0 · 0.0 s
+PASS    §4.3 chiều dịch token với trọng số đặt tay: vùng trái đẩy token A, vùng phải đẩy token B · 0.0 s
+PASS    §4.3 CE: trung bình token của từng câu rồi trung bình câu, gồm EOS; NaN thì dừng · 0.0 s
+PASS    §4.4 thay câu chuẩn, mã log, tên thật và cờ G/D bằng bẫy: câu sinh không đổi · 0.1 s
+PASS    §4.4 tráo G/D rồi chạy lại từ đầu: kết quả hoán đổi tương ứng · 0.2 s
+PASS    §4.4 trạng thái sinh mới cho mỗi hướng/câu; đổi token đầu thì phần đuôi đổi theo; không trùng teacher forcing giả · 0.4 s
+PASS    §4.5 bộ đếm §5 so tổng thủ công: trúng cả hai, chỉ G, chỉ D, đảo ngược, ngoài cả hai, câu rỗng, không có điểm · 0.0 s
+PASS    §4.5 KTC theo cụm package: điểm = tổng/tổng, đúng seed, một cụm thì suy biến; quy tắc đọc kết quả · 0.0 s
+PASS    §4.5 nối tiếp: chạy nốt đúng phần thiếu; sai manifest, checkpoint, fold, tệp dở dang đều bị từ chối · 0.4 s
+PASS    §4.5 chấm: chỉ gọi cặp duy nhất; điểm cũ chỉ dùng lại khi gọi lại trùng hết; quy toạ độ ảnh → hộp · 0.0 s
+PASS    §4.5 lệnh thật thiếu cờ duyệt thì dừng trước khi nạp bất cứ gì · 0.1 s
+PASS    §4.6 SEQ/RESET hai vùng: 0,41/0,25 khi cùng hướng; 0,09/0,25 khi ngược hướng · 0.0 s
+PASS    §4.6 SEQ cập nhật theo tiền tố = cộng trực tiếp trên mô hình giả có trạng thái nền ∅ và EOS; tổng xác suất mọi chuỗi bằng 1 (FP64 ≤ 1e-10) · 0.0 s
+PASS    §4.7 Qwen tí hon: số ô, thứ tự raster sau hoàn nguyên cửa sổ, hidden = đầu vào LM head, đầu tắt trùng ID, gỡ sạch hook · 7.3 s
+PASS    §4.7 Qwen tí hon: có phần dư, sinh dùng cache = tính lại đầy đủ từng bước, repetition penalty chạy sau phần dư đúng một lần · 2.4 s
+PASS    §4.7 Qwen tí hon: chạy trọn hàm probe B1 với trace tự tạo; trace lệch một ID, lệch lưới hay đổi repetition penalty thì dừng · 2.3 s
+PASS    §4.7 Qwen tí hon: học được bằng cùng hàm train/extract, trọng số nền không đổi · 2.4 s
+[selftest] {'PASS': 26, 'FAIL': 0, 'BLOCKED': 0}
+ma 0
