@@ -1813,3 +1813,21 @@ Chưa sửa `thesis/` hay `slides/`. Không số kết quả nào thay đổi. C
 
 Đếm thêm, chưa có trong luận văn: 126/1.432 tác vụ kiểm có mục tiêu trùng một tác vụ dạy (không phân biệt hoa thường; khớp từng ký tự 118); 3.595/6.958 câu kiểm
 có mặt trong tập dạy (khớp từng ký tự 3.046). Đã đếm lại độc lập 28/12. Chưa đo ảnh hưởng tới điểm.
+
+## 46. Trung bình ba lượt GRPO-SPICE so với SFT tiếp (tính 28/12/2026 từ tệp thô, 0 GPU)
+
+Ba lượt: ck500 60,65 · ck500/202 59,94 · A/A 59,74, trung bình **60,11** (độ lệch chuẩn 0,48). Bootstrap theo cụm ứng dụng, 10.000 lần, khoảng phần trăm.
+
+| phép so executability | chênh [KTC 95%] |
+|---|---|
+| **trung bình ba lượt − SFT tiếp (60,16)** | **−0,05 [−0,57; +0,46]** |
+| ck500/202 − SFT tiếp | −0,22 [−0,87; +0,43] |
+| A/A − SFT tiếp | −0,43 [−0,98; +0,14] |
+| trung bình ba lượt − S1/101 | +1,00 [+0,28; +1,72] |
+| trung bình ba lượt − S1/202 | +0,49 [−0,28; +1,25] |
+| trung bình ba lượt − trung bình hai hạt S1 | +0,74 [+0,09; +1,37] |
+
+- Khi viết "GRPO-SPICE hơn SFT tiếp +0,49" phải kèm dòng trung bình ba lượt. Không kết luận học tăng cường hơn học tiếp có giám sát.
+- Giới hạn: SFT tiếp mới có một lượt; hạt 202 dùng bộ 1.000 câu nhắc khác; KTC không gồm dao động khi huấn luyện lại.
+- Khoảng BCa gần trùng khoảng phần trăm: ck500 − S1/101 cùng [+0,79; +2,31]; ck500 − SFT tiếp [−0,08; +1,06] so với [−0,07; +1,06].
+- Việc nên làm nếu còn máy: SFT tiếp thêm hai hạt giống, để hai bên cùng ba lượt.
