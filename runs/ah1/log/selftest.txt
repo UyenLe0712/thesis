@@ -1,0 +1,23 @@
+[selftest] phần 0/1 · torch 2.11.0+cu130 · transformers 5.20.2
+PASS §4.1 ví dụ số λ=1: C, OWN, COMMON, tổng ô, đầu ra 0,26 và 0,14 · 0.1 s
+PASS §4.2 1.000 ca FP64 + FP32 seed 2812: GQA, khoá chữ, padding, suy biến; hai bất biến, phần chữ, công thức cộng chênh O · lệch lớn nhất FP64 1.3e-15, FP32 8.9e-07 · ca suy biến {'m0': 286, 'hang0': 96, 'nguon0': 200, 'het_nguon': 20, 'pad': 390} · 2.8 s
+PASS §4.2 d = 0 khi mọi P giống nhau, mọi hàng W giống nhau, hoặc B giống nhau theo đầu; Σ_r M = 0; đổi thứ tự đầu/ô nhất quán · 0.2 s
+PASS §4.2 bản cố ý sai (C lấy trung bình đều theo đầu) bị bất biến tổng ô bắt; NaN/Inf thì dừng, không thành 0 · 0.0 s
+PASS §4.3 M so với autograd theo λ và sai phân trung tâm trên mạng phi tuyến (hai đường không dùng hàm tính M) · lệch lớn nhất 5.6e-11, |d| nhỏ nhất 1.3e-04 · 0.3 s
+PASS §4.3 Qwen tí hon FP64 qua toàn bộ móc: d từ gradient ở o_proj = sai phân trung tâm của J_OWN − J_COMMON; tham số không có grad · lệch lớn nhất 1.0e-10, |d| nhỏ nhất 1.2e-02 · 0.7 s
+PASS §4.4 A tính lại = attention thật (eager) ở ba tầng, có và không có padding trái, sdpa lẫn eager; phần O tái tạo khớp · lệch lớn nhất 1.9e-06 · 0.6 s
+PASS §4.4 y₁ không đổi, y₂ đổi; thay hậu tố không đổi P hay logits hàng trước; mỗi hàng teacher = forward đúng tiền tố, cả khi có can thiệp · 0.2 s
+PASS §4.4 sinh có bộ nhớ đệm KV dưới OWN/COMMON khớp teacher forcing trên chính chuỗi đó; token đầu không đổi · 8/12 chuỗi khác nền · 1.0 s
+PASS §4.4 tháo móc sau lượt thường và sau ngoại lệ; hai ảnh liên tiếp trên cùng một móc không lẫn P · 0.2 s
+PASS §4.4 sai số ô ảnh, padding phải, cửa sổ trượt, N quá nhỏ: đều dừng · 0.0 s
+PASS §4.5 đổi M và nhãn của fold giữ lại: W của fold đó bất biến, W fold khác đổi; mỗi khoá đúng một lần ngoài fold · 0.1 s
+PASS §4.5 nhiễu thuần: trong tập chọn dương rõ nhưng ngoài fold không; tín hiệu cài sẵn: REVIEW_ONLY · nhiễu thuần: trong tập chọn nhỏ nhất +0.52, ngoài fold trung bình -0.002 · 1.0 s
+PASS §4.5 hoán vị: đúng seed 2812+1000f+j, giữ trong tầng, tái lập được; W mọi hàng cùng nguồn thì mọi hoán vị cho 0 · 0.1 s
+PASS §4.5 quy tắc đọc §5: từng nhánh nhãn; KTC theo package khớp cách tính trực tiếp · 0.0 s
+PASS §4.5 nhật ký: trùng khoá, dòng cụt, sai manifest, dòng hỏng; resume khác cấu hình; thiếu khoá ⇒ INCOMPLETE; W sửa tay ⇒ INVALID · 0.0 s
+PASS §4.5 CLI: không đối số chỉ in trợ giúp; lệnh B thật không có cờ duyệt thì từ chối; nhầm giả với thật thì dừng; không ghi vào REPO · 0.0 s
+PASS §4.5 audit thật 17/17; sửa một byte, trùng khoá, mất khoá, đổi package đều bị bắt · 2.3 s
+PASS §4.6 OFF và λ=0 trùng tuyệt đối đường không móc (FP32, sdpa và eager); W mọi hàng giống nhau ⇒ OWN = COMMON; nguồn tắt hết ⇒ về nền · 0.3 s
+PASS §4.6 hoán vị query head trong nhóm KV ở tầng nguồn và tầng nhận: logits không đổi, M hoán vị theo, OWN với W hoán vị theo cũng không đổi · 0.1 s
+PASS §4.6 đường B1→B2→B3→tổng kết trên mô hình giả: chia hai shard, cắt giữa chừng rồi resume cho đúng số của lượt liền mạch · 2.8 s
+[selftest] phần 0/1: PASS 21 · FAIL 0 · BLOCKED 0
