@@ -343,3 +343,107 @@ User duyệt: sửa mã trước, chạy Kaggle sau.
 **16/12 20:34 — `luoi-test-gv-t2` và `luoi-nt-gv-t` COMPLETE**, tải `runs/gv/test/`, `runs/gv/nontap/`. Kiểm bộ chấm 10/10, kiểm hoà 16/20, 4.463 + 2.495 câu. Exec GV **59,74**: − SFT tiếp −0,43*, − ck500 −0,92*, phần tử − ck500 −31 ⇒ KHÔNG ĐẠT luật A4 (report/320 §42). Không chạm 85,69. Gen bước chạm 3,63 h + chấm 0,20 h; không chạm 1,90 h.
 
 **16/12 20:50 — đẩy `trangphngngc/chu-gv-16-12-cpu`** (CPU): độ đo văn bản GV so ck500, A/A, S1, SFT tiếp. Dataset `trangphngngc/chu-gv-16-12` (bundle `_bundles/chu_gv_16_12/`, `ds/` gitignore; cache 4 nhánh cũ lấy từ `chu_cache.zip` của chu-lo128-10-12-cpu; tự kiểm mức kho nhánh cũ trùng số đã lưu). [suy] ~30–60 phút.
+
+## 24. 29/12: SA-SPICE-v3 từ S1 (một hàng thêm cho bảng so phần thưởng, user duyệt "cứ làm đi, từ S1")
+
+- **17:42 đẩy `uyenle0712/luoi-sa-u-1`**: lượt `grpo:sa_v3:101`, GPU thứ hai để trống, trần 11 h, giữ 3 điểm lưu. Mọi thứ như ck500 (S1 hoà + LoRA mới, cùng 1.000 câu nhắc, hạt 101, G 8, 500 bước), chỉ đổi phần thưởng. Mã `harness/thuong_sa.py`; công thức và bộ kiểm loại thao tác lấy nguyên từ lượt SA-SPICE-v3 cũ.
+- Kiểm trước khi đẩy: selftest với SPICE thật đạt (SPICE bản `-detailed` trùng `spice_batch` của ck500 trên 3 câu); 1.000/1.000 câu nhắc có loại thao tác, 861 tin được (chạm 592/630, wait 0/69 nên A = 0,5).
+- Hai điểm khác mã so với ck500, phải khai: `remove_invalid_values=True` lúc sinh; phần thưởng ghi thêm số lần SPICE NaN (tính 0, như ck500).
+- [suy] ~140 đến 160 s/bước, tức 20 đến 22 h, cần hai phiên. Phiên 2: `GIU_CK=3 CAT_H=11 python3 make_nb.py uyenle0712 luoi-sa-u-2 train grpo:sa_v3:101 - uyenle0712/luoi-sa-u-1`; log phải có `[tiếp từ] …/checkpoint-N` và `[nạp default] … → x>0`.
+- Cách đọc, chốt trước khi có số: chấm test **ck500** một lần (như mọi lượt thưởng từ S1, không chọn điểm lưu); phép so chính là với ck500 và A/A. So với SA-SPICE-v3 từ SFT tiếp chỉ để mô tả vì khác câu nhắc, điểm xuất phát và điểm lưu. Phải chấm cả bước không chạm (back).
+- **30/12:** phiên 1 COMPLETE, dừng đúng trần 11 h ở bước ~262, điểm lưu cuối checkpoint-250, 150 s/bước, thưởng 0,671, KL 0,0256, không lỗi. **08:11 đẩy phiên 2 `uyenle0712/luoi-sa-u-2`** (nối từ checkpoint-250), RUNNING. [suy] ~10,5 h, xong khoảng 19 h. Hạn mức uyenle trước khi đẩy còn 18,99 h.
+
+## 25. 29/12: GRPO + SPICE đi thẳng từ Qwen gốc, bỏ bước SFT (user yêu cầu)
+
+- Câu hỏi: không qua SFT mà GRPO + SPICE luôn từ Base thì có hơn S1 không.
+- **20:52 đẩy `trangphngngc/luoi-base-t-1`**: lượt `grpo:spice:101:tu=base,tag=base`, GPU thứ hai để trống, trần 11 h, giữ 3 điểm lưu. Như ck500 (1.000 câu nhắc, hạt 101, G 8, 500 bước, lr 1e-5, β 0,04), chỉ đổi điểm xuất phát; tham chiếu KL cũng là Base. Mã `harness/grpo_tu_base.py`, đã kiểm trên mô hình thật 7/11 (report/320 §19), trước đó chưa train lần nào.
+- Phiên 2: `GIU_CK=3 CAT_H=11 python3 make_nb.py trangphngngc luoi-base-t-2 train grpo:spice:101:tu=base,tag=base - trangphngngc/luoi-base-t-1`; log phải có `[xuất phát] Base …`, `[tiếp từ] …/checkpoint-N`, `[nạp default] … → x>0`.
+- Cách đọc, chốt trước khi có số: chấm test bước 500 một lần, so ghép cặp với Base (47,59), S1/101 (59,11) và ck500 (60,65). Phải khai: S1 học 63.000 bước có câu chuẩn, lượt này chỉ 1.000 câu nhắc, nên kết quả thua S1 **không** chứng minh RL kém SFT ở cùng lượng dữ liệu. Thiếu nhánh SFT từ Base trên đúng 1.000 câu nhắc.
+- Khi chấm test phải gắn adapter vào Qwen gốc, **không** gắn vào S1 hoà.
+- **Phiên 1 xong (30/12, 11,02 h, dừng vì hết giờ, không lỗi):** tới bước 278, điểm lưu cuối `checkpoint-275`, khoảng 141 s/bước. Log train: thưởng trung bình 0,054 (bước 1–25) lên 0,292 (226–250) rồi 0,233 (251–275); KL trung bình 0,24–0,55 từ bước 101, cao nhất 2,04; độ dài câu 19,3 xuống khoảng 11 token. Đây là số train, không phải số test.
+- **30/12 09:33 đẩy phiên 2 `trangphngngc/luoi-base-t-2`** (RUNNING lúc 09:34), chạy tiếp từ `checkpoint-275`, còn 225 bước. Đừng đẩy lại.
+
+## 26. 29/12: sinh câu bước không chạm cho 11 lượt còn thiếu (user: "chấm hết đi rồi lưu kết quả")
+
+- **21:06 đẩy `trangphuongngoc/nt-4nhom-t2-a`** (A/A, SCST, REINFORCE, RLOO, ROUGE-L, METEOR) và **`-t2-b`** (PPO λ=1, PPO λ=0,95, CIDEr-D, ck500 hạt 202, xao101); chế độ `nontap`, 2.495 bước mỗi lượt, trần 11 h. Trạng thái lúc 21:13: QUEUED. [suy] ~1,9 h mỗi lượt trên một GPU, tức ~6 h mỗi kernel.
+- Dataset mới trên trang2: `thesis-nontap-images` (2.495 ảnh), `nt-ck-29-12` (11 adapter, notebook kiểm md5). Adapter SCST, CIDEr-D tải từ output `uyenle0712/luoi-u-3`; ROUGE-L, METEOR từ `trangphngngc/luoi-t-2` (checkpoint-500 trùng md5 với final). Bản chép ở `_bundles/luoi/ds_nt_29_12/` (gitignore).
+- **`trangphngngc/chu-a2-29-12-cpu`** (CPU): BERTScore còn thiếu của A2; đối chiếu A2_500 phải ra 67,26 và các cột cũ ở report/299 §3. **COMPLETE 29/12**, đối chiếu khớp hết; A2_1000 BERTScore 67,14, tải về `runs/a2_test299/chu_29_12/`.
+- Xong thì: tải `pred_<mã>_test_nontap.jsonl` và `noharm_<mã>.json` vào `runs/rl_4_nhom/nontap/`, chạy `~/.venvs/thesis/bin/python harness/rl_4_nhom.py`, thêm số không chạm vào `NONTAP` của `harness/bang_tong_hop.py`, cập nhật report/320 §47.
+- **30/12 XONG:** cả hai COMPLETE, 11 tệp đủ 2.495 câu, kiểm hoà 16/20. `RL_4_NHOM_DAY_DU.md` và `report/334` đã sinh lại; số ở report/320 §47. ⚠️ Dataset mã trên trang2 (`thesis-score`/`sft-colab-kit`) còn `noharm` luật cũ, không có `strict_back`: số `noharm_*.json` của kernel chạy ở trang2 không dùng được, phải chấm lại câu ở máy (`harness/doc_nontap_30_12.py`).
+
+## 27. 30/12: dựng tập train AitZ (CPU), chuẩn bị nhánh SFT-v3 và baseline ngoài
+
+- **`trangphuongngoc/aitz-train-build-cpu`** (CPU, user duyệt "Cứ thử đi"): v1 ERROR vì một tệp json hỏng trong phần train của AitZ; v2 đẩy 17:20, lúc 17:23 vẫn RUNNING. Dựng `train.jsonl` + OCR + kiểm trùng train/test, trần 10,5 h. Xong thì tải về `runs/aitz/build_train_30_12/`, đọc `tom_tat.txt` và `thong_ke.json` trước khi bàn phần GPU (phải hỏi user). Đừng đẩy lại.
+- **SFT-v3** và **baseline ngoài** (Aguvis-7B, GUI-Owl-7B): thiết kế ở `report/ACTION_SFT_V3_VA_BASELINE_NGOAI_30_12_2026.md`. Đẩy 30/12: `trangphuongngoc/sft-v3-t2-1` (17:34) và `trangphuongngoc/bl-thu-t2-1` (~17:40, lượt thử 60 bước train). Đừng đẩy lại.
+
+## 28. HÀNG ĐỢI sau khi hạn mức GPU làm mới (07:00 giờ VN, thứ Bảy 2/1/2027)
+
+User 30/12: việc nào chưa chạy thì ghi lại, có hạn mức mới thì chạy. Giờ dưới đây là ước tính [suy], T4×2, miễn phí, 30 h mỗi tài khoản mỗi tuần.
+
+**Trước khi đẩy bất cứ dòng nào:** kiểm `kg <tài khoản> quota`, kiểm kernel trùng tên chưa có, đọc kết quả lượt đứng trước.
+
+### A. Đã được duyệt, tới giờ thì chạy
+
+| # | việc | tài khoản | giờ | cần có trước | cách chạy |
+|---|---|---|---|---|---|
+| 1 | **Aguvis-7B trên tập test**, chế độ `self`: 4.463 bước chạm + chấm UGround | trang2 | ~6,5 | xong (`bl-thu-t2-1` COMPLETE 30/12) | `kg trang2 kernels push -p _bundles/baseline/k_bl-test-aguvis-t2-1 --accelerator NvidiaTeslaT4` |
+| 2 | **GUI-Owl-7B trên tập test**, chế độ `exec` | trang2 | ~10 | như trên | `kg trang2 kernels push -p _bundles/baseline/k_bl-test-owl-t2-1 --accelerator NvidiaTeslaT4`; hết giờ thì thêm chính kernel này vào `kernel_sources` của lượt sau |
+| 2b | **GUIOdyssey, chấm thẳng; hỏi lại user trước khi đẩy GPU** (bộ này từng bị loại 26/10, report/320 §6.6) (S1, SFT tiếp, SA-SPICE-v3; ~1.500 bước chạm) | tài khoản còn nhiều giờ nhất | ~1 cổng câu chuẩn + 5–7 | G1–G4 **xong 30/12** (`report/ACTION_GUIODYSSEY_30_12_2026.md` §3.1); còn phải up tập test thành dataset | theo G5–G8 của tệp đó; cổng câu chuẩn dưới 50% thì dừng |
+
+Báo cả phần 670 bước thuộc split test chính thức. Thiết kế và luật đọc: `report/ACTION_SFT_V3_VA_BASELINE_NGOAI_30_12_2026.md`.
+
+### B. Bước nối của các lượt đang chạy (user đã duyệt lượt train; báo user trước khi đẩy phần chấm)
+
+| # | việc | tài khoản | giờ | cần có trước |
+|---|---|---|---|---|
+| 3 | Chấm test **SA-SPICE-v3 từ S1**, ck500, cả bước không chạm | uyenle | ~5 | `luoi-sa-u-2` COMPLETE, đủ 500 bước (§24) |
+| 4 | Chấm test **GRPO + SPICE từ Base**, bước 500; gắn adapter vào Qwen gốc, không vào S1 hoà | trang | ~5 | `luoi-base-t-2` COMPLETE, đủ 500 bước (§25) |
+| 5 | Độ đo văn bản cho SFT-v3, Aguvis, GUI-Owl và hai lượt trên | CPU, không tốn hạn mức | | có câu test |
+
+### C. Chưa được duyệt, phải hỏi kèm chi phí
+
+| # | việc | giờ |
+|---|---|---|
+| 6 | **AitZ**: SFT từ Qwen gốc, rồi SFT tiếp và GRPO + SA-SPICE-v3 trên cùng 1.000 câu nhắc, rồi chấm ba mô hình | SFT chưa đo trên T4; GRPO ~21–22 h, hai phiên; chấm ~7 h. Cần tập train từ `aitz-train-build-cpu` |
+| 7 | SA-SPICE-v3 thêm hai hạt giống (user 30/12: để sau) | ~20 h mỗi hạt, cộng chấm |
+
+### Đang chạy hoặc xếp hàng lúc 17:38 ngày 30/12, đừng đẩy lại
+
+`trangphuongngoc/sft-v3-t2-1` (v1 LỖI 20:03, v2 đẩy 20:05) · `trangphuongngoc/bl-thu-t2-1` (XONG 18:37) · `trangphuongngoc/ody-test-build-cpu` (CPU, XONG 19:14) · `trangphuongngoc/aitz-train-build-cpu` · `uyenle0712/luoi-sa-u-2` · `trangphngngc/luoi-base-t-2`.
+Nếu một trong hai lượt đang xếp hàng lỗi hoặc hết giờ thì nó lên đầu hàng đợi, trước dòng 1.
+
+**Kiểm khi `aitz-train-build-cpu` xong:** kernel này cài rapidocr không ghim bản, mà Kaggle Python 3.13 chỉ cài được 1.2.3 (lượt ACU: 1/20 ảnh trùng 24 dòng đầu so với bản 1.4.4). Đọc dòng phiên bản trong `tom_tat.txt`. Tập test AitZ (25/10) cũng cài không ghim ⇒ nếu là 1.2.3 thì OCR lại cả hai tập bằng 1.4.4 trên CPU trước khi train; số chấm thẳng AitZ 26/10 khi đó đo với OCR khác bản tập dạy, phải khai.
+
+### Cập nhật 18:48 ngày 30/12: hai lượt GRPO train xong, chưa chấm test
+
+- **`uyenle0712/luoi-sa-u-2` COMPLETE**: `[tiếp từ] …/checkpoint-250`, `[nạp default] |lora_B| 0 → 7,18`, đủ 500 bước. Thưởng train TB 0,587 (1–25) → 0,646 (451–500), KL max phiên train 0,290.
+- **`trangphngngc/luoi-base-t-2` COMPLETE**: `[xuất phát] Base … KHÔNG hoà S1`, `[tiếp từ] …/checkpoint-275`, `[nạp default] |lora_B| 0 → 8,90`, đủ 500 bước. Thưởng train TB 0,054 (1–25) → 0,321 (451–500), KL max 2,27, độ dài câu 19,3 → 11,2 token.
+- Đây là số train, không phải test. Việc kế: dòng 3 và 4 của §28 B, user duyệt 30/12 ("chấm test đi"), đã đẩy, xem dưới. Hạn mức lúc 18:06: uyenle 9,08 h, trang 10,43 h (khi hai lượt còn đang chạy).
+
+### 19:08 ngày 30/12: đẩy chấm test hai lượt trên (đừng đẩy lại)
+
+- **`uyenle0712/luoi-test-sa-u`** (adapter md5 `40c8a1ba…`, gắn trên S1 hoà, trần 8 h) và **`trangphngngc/luoi-test-base-t`** (md5 `f1c0812f…`, gắn thẳng vào Qwen gốc, trần 9,3 h). T4×2. Mỗi kernel làm đủ hai phần: 4.463 bước chạm (sinh + UGround) và 2.495 bước không chạm (chỉ sinh câu).
+- Dựng bằng `_bundles/luoi/make_test_nb3.py`; đã chạy thử phần điều phối ở máy với chương trình giả, đạt cả hai nhánh. Kiểm trong kernel: kiểm hoà ≥ 16/20, kiểm bộ chấm 9/10, 40 bước chấm lại mỗi khúc, câu của lượt từ Base phải khác câu Qwen gốc.
+- Xếp hàng tới khoảng 19:28–19:39 mới bắt đầu chạy; 19:54 cả hai RUNNING, chưa lỗi. [suy] ~5 h và ~5,5 h, xong khoảng 0h30 đến 1h15 ngày 31/12.
+- Xong thì: tải `score_<lượt>_test_raw.jsonl`, `pred_<lượt>_test.jsonl`, `pred_<lượt>_test_nontap.jsonl`; bước không chạm chấm lại ở máy bằng `strict_back=True` (`harness/doc_nontap_30_12.py`); bootstrap ghép cặp như các lượt khác; rồi đẩy kernel CPU độ đo văn bản.
+- Adapter ck500, trainer_state và log train của hai lượt đã tải về `runs/luoi/30_12/` (điểm lưu bị gitignore).
+
+**`sft-v3-t2-1` v1 lỗi (30/12):** train đủ 500 bước (1,88 h), kiểm hoà 19/20, kiểm bộ chấm 10/10, rồi dừng ở ô đọc nhật ký vì `grad_norm: nan` không đọc được bằng JSON. Adapter chưa kịp chép khỏi `/tmp` nên **mất, phải train lại**. Ba bước có `nan` (10, 18, 69) là bước mà bộ co giãn FP16 bỏ qua; loss không có `nan`. v2: chép adapter ra ngay khi train xong, đọc loss bằng biểu thức chính quy; phần sau train đã chạy thử trọn vẹn bằng dữ liệu giả trên máy. Ước ~9 h. Nhật ký v1 ở `runs/sft_v3/loi_v1_30_12/`.
+
+### 21:30–22:00 ngày 30/12: user duyệt AitZ và GUIOdyssey ("Làm việc 1 với 2 luôn nha")
+
+Đừng đẩy lại các kernel sau:
+- **`trangphngngc/ody-cham-t-1`** (21:32, T4×2, trần 3,4 h, dataset mới `trangphngngc/ody-test-30-12`): câu chuẩn trước, dưới 50% thì tự dừng; đạt thì sinh và chấm SFT tiếp, SA-SPICE-v3 ck400, S1. Chạy bằng giờ còn thừa của tuần này. Chưa xong thì `CAT_H=8 PREV=trangphngngc/ody-cham-t-1 python3 _bundles/guiodyssey/cham/make_k.py ody-cham-t-2`.
+- **`trangphuongngoc/aitz-train-build-cpu` XONG** (4,2 h): 13.915 bước, OCR 1.2.3 ⇒ OCR lại.
+- **`trangphuongngoc/aitz-ocr144-0`, `-1`, `-2`** (CPU, v2 21:36; v1 lỗi vì đọc nhật ký gdown bị cắt giữa ký tự): OCR 1.4.4 cho cả train và test AitZ.
+- Thiết kế AitZ: `report/ACTION_AITZ_TRAIN_30_12_2026.md`. Mã: `harness/sft_aitz.py`, `_bundles/aitz_train/sft/make_k.py`.
+
+### 07:55 ngày 31/12: đọc kết quả đêm, đẩy tiếp
+
+XONG, đừng đẩy lại: `sft-v3-t2-1` v2 (59,91) · `luoi-test-sa-u` (60,36) · `luoi-test-base-t` (48,71) (số ở `report/320` §49) · `aitz-ocr144-0/1/2` (đủ 18.639 ảnh, gộp ở `runs/aitz/ocr144_30_12/`) · `ody-cham-t-1` (câu chuẩn 69,04 ≥ 50, qua cổng; đủ câu của ba mô hình, còn thiếu một phần điểm).
+
+- **`aitz-sft-pb` LỖI, không tốn giờ train:** dataset `uyenle0712/aitz-train-v1` hỏng (API trả 403, kernel không thấy tệp). [suy] do tên ảnh dài tới 271 ký tự. Thay bằng cách gắn thẳng output của các kernel CPU trên trang2.
+- **`trangphuongngoc/aitz-sft-t2-1`** (đẩy 07:51, T4×2, trần 7,4 h): Z1, tự đo tốc độ trước rồi train, lưu mỗi 50 bước. Chưa đủ thì `PREV=trangphuongngoc/aitz-sft-t2-1 python3 _bundles/aitz_train/sft/make_k.py aitz-sft-t2-2 train <giờ>`, truyền `GC` đúng như dòng `[chon]`.
+- **`uyenle0712/ody-cham-u-2`** (T4×2, trần 2,5 h): chấm nốt GUIOdyssey, dataset `uyenle0712/ody-test-30-12`, `uyenle0712/ody-cham2-kit`. Mã `_bundles/guiodyssey/cham2/make_k.py`.
+- **`trangphngngc/chu-31-12-cpu`** (CPU): độ đo văn bản của ba lượt trên và Base.
+- Hạn mức lúc 07:51: uyenle 4,50 h · trang 0,34 h · trang2 8,00 h.

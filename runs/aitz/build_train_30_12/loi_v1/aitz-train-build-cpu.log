@@ -1,0 +1,39 @@
+[{"stream_name":"stdout","time":1.346210514,"data":"[ 0.00 h] $ pip install -q gdown rapidocr_onnxruntime 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":10.186274978,"data":"[ 0.00 h] \n"}
+,{"stream_name":"stdout","time":10.186306327,"data":"[ 0.00 h] $ pip list 2\u003e/dev/null | grep -iE 'rapidocr|onnxruntime|pillow'\n"}
+,{"stream_name":"stdout","time":12.268151928,"data":"[ 0.00 h] onnxruntime                           1.32.0\n"}
+,{"stream_name":"stdout","time":12.268178479,"data":"pillow                                13.0.0\n"}
+,{"stream_name":"stdout","time":12.268183591,"data":"rapidocr-onnxruntime                  1.2.3\n"}
+,{"stream_name":"stdout","time":12.268187287,"data":"\n"}
+,{"stream_name":"stdout","time":12.268267416,"data":"[ 0.00 h] $ gdown --fuzzy 'https://drive.google.com/file/d/12xOV2m62fBUFLhMcWIsFiC6zwV7a2RhI/view' -O /kaggle/temp/aitz.zip 2\u003e\u00261 | tail -c 300\n"}
+,{"stream_name":"stdout","time":38.96222832,"data":"[ 0.01 h] .7MB/s]\n"}
+,{"stream_name":"stdout","time":38.962263741,"data":" 99%|█████████▊| 2.61G/2.65G [00:23\u003c00:00, 63.4MB/s]\n"}
+,{"stream_name":"stdout","time":38.962271875,"data":" 99%|█████████▉| 2.62G/2.65G [00:23\u003c00:00, 71.9MB/s]\n"}
+,{"stream_name":"stdout","time":38.96227735,"data":"100%|█████████▉| 2.64G/2.65G [00:23\u003c00:00, 89.8MB/s]\n"}
+,{"stream_name":"stdout","time":38.962282223,"data":"100%|██████████| 2.65G/2.65G [00:23\u003c00:00, 112MB/s] \n"}
+,{"stream_name":"stdout","time":38.962287372,"data":"\n"}
+,{"stream_name":"stdout","time":39.237588061,"data":"[ 0.01 h] zip 2.464 GiB · số tệp 24121\n"}
+,{"stream_name":"stdout","time":43.743310519,"data":"[ 0.01 h] test: tác vụ 506 · mục tiêu khác nhau 506 · ảnh khác nhau 4765\n"}
+,{"stream_name":"stdout","time":43.763751884,"data":"[ 0.01 h] ảnh train 14220 · tên tệp bị trùng 0\n"}
+,{"stream_name":"stderr","time":43.971837918,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":43.972829199,"data":"  File \"/kaggle/src/script.py\", line 50, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":43.972854759,"data":"    for n, ep in doc_json(\"train\"):\n"}
+,{"stream_name":"stderr","time":43.972860971,"data":"                 ~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":43.972866133,"data":"  File \"/kaggle/src/script.py\", line 30, in doc_json\n"}
+,{"stream_name":"stderr","time":43.97287103,"data":"    ep = json.loads(zf.read(n))\n"}
+,{"stream_name":"stderr","time":43.972875836,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 352, in loads\n"}
+,{"stream_name":"stderr","time":43.972880722,"data":"    return _default_decoder.decode(s)\n"}
+,{"stream_name":"stderr","time":43.972885365,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stderr","time":43.972890205,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 345, in decode\n"}
+,{"stream_name":"stderr","time":43.97289506,"data":"    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n"}
+,{"stream_name":"stderr","time":43.97289901,"data":"               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":43.972902065,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 363, in raw_decode\n"}
+,{"stream_name":"stderr","time":43.972905113,"data":"    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\n"}
+,{"stream_name":"stderr","time":43.972908478,"data":"json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"}
+,{"stream_name":"stderr","time":46.532694095,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":46.532751163,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":46.955765724,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":46.955791812,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":48.375895686,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":49.957429403,"data":"[NbConvertApp] Writing 338547 bytes to __results__.html\n"}
+]

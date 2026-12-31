@@ -1,0 +1,104 @@
+[ 0.00 h] $ /usr/bin/python3 -m pip install -q uv
+[ 0.00 h] 
+[ 0.00 h] $ uv venv -q -p 3.12 /kaggle/temp/v312
+[ 0.00 h] 
+[ 0.00 h] $ uv pip install -q -p /kaggle/temp/v312/bin/python 'rapidocr_onnxruntime==1.4.4' pillow numpy
+[ 0.00 h] 
+[ 0.00 h] $ uv pip show -p /kaggle/temp/v312/bin/python rapidocr_onnxruntime onnxruntime | grep -E 'Name|Version'
+[ 0.00 h] Name: onnxruntime
+Version: 1.32.0
+Name: rapidocr-onnxruntime
+Version: 1.4.4
+warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.
+Using Python 3.12.3 environment at: /kaggle/temp/v312
+
+[ 0.00 h] kiểm OCR trên /kaggle/input/datasets/trangphuongngoc/aitz-gen-kit/kiem_ac 20 ảnh
+[ 0.00 h] $ /kaggle/temp/v312/bin/python /kaggle/temp/ocr_one.py /kaggle/input/datasets/trangphuongngoc/aitz-gen-kit/kiem_ac /kaggle/temp/kiem.json /kaggle/working/kiem_ocr.jsonl 1798666860.2733827
+[ 0.02 h] 
+[ 0.02 h] [kiểm OCR] 20/20 ảnh trùng tuyệt đối
+[ 0.02 h] tác vụ đã duyệt 219 · chọn 146 · bỏ theo máy {'Pixel Fold': 39, 'Pixel Tablet': 34} · bước chạm 1502
+[ 0.02 h] mục lục zip 127894 / 127894
+[ 0.02 h] ảnh 200 / 2292
+[ 0.03 h] ảnh 400 / 2292
+[ 0.03 h] ảnh 600 / 2292
+[ 0.03 h] ảnh 800 / 2292
+[ 0.03 h] ảnh 1000 / 2292
+[ 0.04 h] ảnh 1200 / 2292
+[ 0.04 h] ảnh 1400 / 2292
+[ 0.04 h] ảnh 1600 / 2292
+[ 0.04 h] ảnh 1800 / 2292
+[ 0.05 h] ảnh 2000 / 2292
+[ 0.05 h] ảnh 2200 / 2292
+[ 0.05 h] ảnh lấy được 2292 / 2292 · lỗi []
+[ 0.05 h] rev 61632d0f3f4d51d7e9561ce4f84347dd06b2019d
+[ 0.05 h] hat 101
+[ 0.05 h] tac_vu 146
+[ 0.05 h] buoc 2292
+[ 0.05 h] buoc_cham 1502
+[ 0.05 h] cham_co_hop 1502
+[ 0.05 h] loai {'click': 1492, 'input_text': 230, 'navigate_home': 175, 'status_complete': 142, 'scroll': 222, 'status_impossible': 4, 'navigate_back': 14, 'app_switch': 3, 'long_press': 10}
+[ 0.05 h] may {'Pixel 8 Pro': 393, 'Small Phone': 304, 'Pixel 7 Pro': 434, 'Medium Phone': 371}
+[ 0.05 h] nhom {'Social_Sharing': 199, 'General_Tool': 268, 'Web_Shopping': 184, 'Multi_Apps': 470, 'Media_Entertainment': 137, 'Information_Management': 244}
+[ 0.05 h] bo_theo_may {'Pixel Fold': 39, 'Pixel Tablet': 34}
+[ 0.05 h] van_de {}
+[ 0.05 h] loi_anh []
+[ 0.05 h] diem_trong_hop 1333
+[ 0.05 h] hop_qua_nua_man 13
+[ 0.05 h] hop_qua_20pt_man 39
+[ 0.05 h] dien_tich_hop_trung_vi 0.00146
+[ 0.05 h] tu_tb 7.86
+[ 0.05 h] app_khac_nhau 100
+[ 0.05 h] cau_lap_nhieu [('execute the search query.', 29), ('go back to the previous screen.', 16), ('clear the search bar.', 16), ('open the settings app.', 15), ('tap on the search bar to enter a query.', 12), ('open the opera browser.', 12), ('create a new document.', 12), ('open the youtube app.', 12), ('open the clock app.', 12), ('open the chrome browser.', 11), ('create a new note.', 11), ('open the firefox browser.', 10)]
+[ 0.05 h] OCR 2292 ảnh · 4 tiến trình
+[ 0.08 h] OCR 77 / 2292
+[ 0.12 h] OCR 156 / 2292
+[ 0.15 h] OCR 240 / 2292
+[ 0.18 h] OCR 318 / 2292
+[ 0.22 h] OCR 397 / 2292
+[ 0.25 h] OCR 483 / 2292
+[ 0.28 h] OCR 563 / 2292
+[ 0.32 h] OCR 642 / 2292
+[ 0.35 h] OCR 725 / 2292
+[ 0.38 h] OCR 802 / 2292
+[ 0.42 h] OCR 883 / 2292
+[ 0.45 h] OCR 966 / 2292
+[ 0.48 h] OCR 1044 / 2292
+[ 0.52 h] OCR 1130 / 2292
+[ 0.55 h] OCR 1213 / 2292
+[ 0.58 h] OCR 1303 / 2292
+[ 0.62 h] OCR 1382 / 2292
+[ 0.65 h] OCR 1474 / 2292
+[ 0.68 h] OCR 1554 / 2292
+[ 0.72 h] OCR 1632 / 2292
+[ 0.75 h] OCR 1699 / 2292
+[ 0.78 h] OCR 1766 / 2292
+[ 0.82 h] OCR 1841 / 2292
+[ 0.85 h] OCR 1911 / 2292
+[ 0.88 h] OCR 1979 / 2292
+[ 0.92 h] OCR 2059 / 2292
+[ 0.95 h] OCR 2133 / 2292
+[ 0.98 h] OCR 2208 / 2292
+[ 1.02 h] OCR 2284 / 2292
+[ 1.02 h] OCR có 2292 / 2292 · bước chạm thiếu 0 · ĐỦ
+[ 1.02 h] $ cd /kaggle/working && zip -0 -qr ody_test.zip ody_test && rm -rf ody_test && ls -la /kaggle/working
+[ 1.03 h] total 1547248
+drwxr-xr-x 2 root root       4096 Dec 30 12:12 .
+drwxr-xr-x 9 root root       4096 Dec 30 11:11 ..
+-rw-r--r-- 1 root root      37843 Dec 30 11:12 kiem_ocr.jsonl
+-rw-r--r-- 1 root root          0 Dec 30 11:14 ocr0.log
+-rw-r--r-- 1 root root          0 Dec 30 11:14 ocr1.log
+-rw-r--r-- 1 root root          0 Dec 30 11:14 ocr2.log
+-rw-r--r-- 1 root root          0 Dec 30 11:14 ocr3.log
+-rw-r--r-- 1 root root    5710807 Dec 30 12:12 ocr.jsonl
+-rw-r--r-- 1 root root 1575267567 Dec 30 12:12 ody_test.zip
+-rw-r--r-- 1 root root      38088 Dec 30 12:12 only_tap.json
+-rw-r--r-- 1 root root       2920 Dec 30 11:12 tac_vu_da_chon.json
+-rw-r--r-- 1 root root    2317291 Dec 30 12:12 test.jsonl
+-rw-r--r-- 1 root root       1438 Dec 30 11:14 thong_ke.json
+-rw-r--r-- 1 root root       3822 Dec 30 12:12 tom_tat.txt
+-rw-r--r-- 1 root root     345712 Dec 30 11:14 xem_1.jpg
+-rw-r--r-- 1 root root     274561 Dec 30 11:14 xem_2.jpg
+-rw-r--r-- 1 root root      33738 Dec 30 11:14 xem_30.json
+-rw-r--r-- 1 root root     314370 Dec 30 11:14 xem_3.jpg
+
+[ 1.03 h] KẾT THÚC

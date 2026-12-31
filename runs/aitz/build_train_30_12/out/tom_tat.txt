@@ -1,0 +1,111 @@
+[ 0.00 h] $ pip install -q gdown rapidocr_onnxruntime 2>&1 | tail -2
+[ 0.00 h] 
+[ 0.00 h] $ pip list 2>/dev/null | grep -iE 'rapidocr|onnxruntime|pillow'
+[ 0.00 h] onnxruntime                           1.32.0
+pillow                                13.0.0
+rapidocr-onnxruntime                  1.2.3
+
+[ 0.00 h] $ gdown --fuzzy 'https://drive.google.com/file/d/12xOV2m62fBUFLhMcWIsFiC6zwV7a2RhI/view' -O /kaggle/temp/aitz.zip 2>&1 | tail -c 300
+[ 0.02 h] .8MB/s]
+ 99%|█████████▉| 2.62G/2.65G [00:54<00:00, 50.4MB/s]
+100%|█████████▉| 2.63G/2.65G [00:55<00:00, 55.9MB/s]
+100%|█████████▉| 2.64G/2.65G [00:55<00:00, 41.6MB/s]
+100%|██████████| 2.65G/2.65G [00:55<00:00, 47.6MB/s]
+
+[ 0.02 h] zip 2.464 GiB · số tệp 24121
+[ 0.02 h] json test 506
+[ 0.02 h] test: tác vụ 506 · mục tiêu khác nhau 506 · ảnh khác nhau 4765
+[ 0.02 h] ảnh train 14220 · tên tệp bị trùng 0
+[ 0.02 h] json train 1999
+[ 0.02 h]   ⚠️ bỏ tác vụ __MACOSX/android_in_the_zoo/train/general/GENERAL-1527862544917527501/._GENERAL-1527862544917527501.json 176 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') b'\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X        \x00\x02\x00\x00\x00\t\x00\x00\x002\x00\x00\x00~\x00\x00\x00\x02\x00\x00\x00\xb0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+[ 0.02 h]   ⚠️ bỏ tác vụ android_in_the_zoo/train/single/SINGLE-17652164182256576003.1270-1287.1488/SINGLE-17652164182256576003.1270-1287.1488.json 3591 FileNotFoundError(2, 'No such file or directory') b'[{"episode_id": "17652164182256576003.1270-1287.Uncheck Lots/Land", "episode_len'
+[ 0.02 h]   ⚠️ bỏ tác vụ android_in_the_zoo/train/single/SINGLE-4541053311304250787.308-333.1131/SINGLE-4541053311304250787.308-333.1131.json 3917 FileNotFoundError(2, 'No such file or directory') b'[{"episode_id": "4541053311304250787.308-333.select Laptop / Notebooks from sear'
+[ 0.03 h] train: đọc được 1998 tệp json · bỏ 3
+[ 0.03 h] tac_vu 1996
+[ 0.03 h] buoc 13915
+[ 0.03 h] buoc_cham 7727
+[ 0.03 h] loai {'click': 7727, 'input_text': 1459, 'status_complete': 1996, 'navigate_home': 551, 'scroll': 1723, 'enter': 370, 'navigate_back': 89}
+[ 0.03 h] nhom {'general': 2405, 'google_apps': 1268, 'install': 2519, 'single': 2590, 'web_shopping': 5133}
+[ 0.03 h] van_de {}
+[ 0.03 h] tac_vu_bo [['__MACOSX/android_in_the_zoo/train/general/GENERAL-1527862544917527501/._GENERAL-1527862544917527501.json', 176, "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')", "b'\\x00\\x05\\x16\\x07\\x00\\x02\\x00\\x00Mac OS X        \\x00\\x02\\x00\\x00\\x00\\t\\x00\\x00\\x002\\x00\\x00\\x00~\\x00\\x00\\x00\\x02\\x00\\x00\\x00\\xb0\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"], ['android_in_the_zoo/train/single/SINGLE-17652164182256576003.1270-1287.1488/SINGLE-17652164182256576003.1270-1287.1488.json', 3591, "FileNotFoundError(2, 'No such file or directory')", 'b\'[{"episode_id": "17652164182256576003.1270-1287.Uncheck Lots/Land", "episode_len\''], ['android_in_the_zoo/train/single/SINGLE-4541053311304250787.308-333.1131/SINGLE-4541053311304250787.308-333.1131.json', 3917, "FileNotFoundError(2, 'No such file or directory')", 'b\'[{"episode_id": "4541053311304250787.308-333.select Laptop / Notebooks from sear\'']]
+[ 0.03 h] co_anh [('412x732', 2177), ('540x1140', 1898), ('540x1170', 1858), ('540x1080', 1829), ('720x1520', 1736), ('270x600', 1681), ('720x1440', 1425), ('720x1480', 1311)]
+[ 0.03 h] trung_test_buoc {'episode': 0, 'muc_tieu': 0, 'anh': 4}
+[ 0.03 h] trung_test_tac_vu {'episode': 0, 'muc_tieu': 0, 'anh': 4}
+[ 0.03 h] cham_trong_khung 4402
+[ 0.03 h] do_dai_cau_tb 9.83
+[ 0.03 h]   ví dụ click | click on the search bar located at the bottom middle.
+[ 0.03 h]   ví dụ click | click on the first search suggestion '... reviews 2022' located just below the search bar
+[ 0.03 h]   ví dụ click | click on the Google app located at the right and upper-middle part of the screen.
+[ 0.03 h]   ví dụ click | click on the Google search bar microphone icon located at the upper right.
+[ 0.03 h]   ví dụ click | click on the delete icon located at the top right corner of the search bar
+[ 0.03 h]   ví dụ click | click on the search bar located at the top middle.
+[ 0.03 h]   ví dụ click | click on the first search suggestion just below the search bar
+[ 0.03 h]   ví dụ click | click on the advertisement for Amazon's Vizio 32 Smart TV lodated at the upper part of the screen
+[ 0.03 h]   ví dụ input_text | type in the content: "What's the latest video from GameSpot Reviews?"
+[ 0.03 h]   ví dụ input_text | type in the content: "How much does the Vizio TV cost? "
+[ 0.03 h]   ví dụ input_text | type in the content: "calculater"
+[ 0.03 h]   ví dụ input_text | type in the content: "What is the price of a 12' ladder at Home Depot"
+[ 0.03 h]   ví dụ input_text | type in the content: "time in San Francisco"
+[ 0.03 h]   ví dụ input_text | type in the content: "What's the weather like in Singapore"
+[ 0.03 h]   ví dụ input_text | type in the content: "How big is the moon?"
+[ 0.03 h]   ví dụ input_text | type in the content: "news in the Bahamas"
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ status_complete | stop and set the query as completed
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ navigate_home | press the home button
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll down
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ scroll | scroll up
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ enter | press enter
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h]   ví dụ navigate_back | press the back button
+[ 0.03 h] $ cp /kaggle/temp/aitz_train/train.jsonl /kaggle/working/out/
+[ 0.03 h] 
+[ 0.03 h] thử OCR 12 ảnh, số dòng chữ: [2, 21, 13, 32, 24, 6, 19, 18, 8, 3, 20, 18]
+[ 0.03 h] OCR 13915 ảnh · 4 tiến trình
+[ 4.19 h] mảnh (2, 0, 'xong')
+[ 4.19 h] mảnh (0, 0, 'xong')
+[ 4.20 h] mảnh (3, 0, 'xong')
+[ 4.20 h] mảnh (1, 0, 'xong')
+[ 4.20 h] OCR có 13915 / 13915 ảnh · không ra chữ 3 · ĐỦ
+[ 4.20 h] $ cp /kaggle/temp/aitz_train/ocr.jsonl /kaggle/working/out/ && cd /kaggle/temp && zip -0 -qr /kaggle/working/out/aitz_train.zip aitz_train && ls -la /kaggle/working/out
+[ 4.20 h] total 2041288
+drwxr-xr-x 2 root root       4096 Dec 30 14:32 .
+drwxr-xr-x 3 root root       4096 Dec 30 10:20 ..
+-rw-r--r-- 1 root root 2034690324 Dec 30 14:32 aitz_train.zip
+-rw-r--r-- 1 root root   22948726 Dec 30 14:32 ocr.jsonl
+-rw-r--r-- 1 root root       1946 Dec 30 10:21 thong_ke.json
+-rw-r--r-- 1 root root       8207 Dec 30 14:32 tom_tat.txt
+-rw-r--r-- 1 root root   32610608 Dec 30 10:22 train.jsonl
+
+[ 4.20 h] KẾT THÚC

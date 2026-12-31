@@ -24,6 +24,7 @@ B2 = ("seqgan", "mixer", "rlce", "quark", "es")                                 
 B3 = ("spice_cong", "ten_loai", "loai")                                                     # thuong_moi.py
 B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                          # grpo_moi_b4.py
 T6 = ("spice_kp", "phat_dai")                                                             # thuong_t6.py
+SA = ("sa_v3",)                                                                           # thuong_sa.py (29/12): SA-SPICE-v3 từ S1
 B5 = ("grpo_lon", "rpp")                                                                  # grpo_moi_b5.py (20/11)
 DS = ("dapo_ds",)                                                                         # grpo_dapo_ds.py (20/11)
 GV = ("grpo_vang",)                                                                       # grpo_vang.py (13/12): câu chuẩn trong nhóm
@@ -51,7 +52,8 @@ for r in RUNS:
     assert al in CU + CD + B1 + B2 + B4 + B5 + DS + GV + ("ppo", "a2c", "sft") and int(sd) > 0
     assert al not in GV or (rw == "spice" and not set(opt) - {"tag"}), f"GV giữ nguyên cấu hình ck500: {r}"
     assert "b5p" not in opt or al in B5, f"b5p chỉ đi với grpo_lon/rpp: {r}"
-    assert rw in ("spice", "cider", "bleu4", "rougel", "chrf", "meteor", "bertscore", "spider", "bcmr") + B3 + T6
+    assert rw in ("spice", "cider", "bleu4", "rougel", "chrf", "meteor", "bertscore", "spider", "bcmr") + B3 + T6 + SA
+    assert rw not in SA or (al == "grpo" and not set(opt) - {"tag"}), f"thưởng SA chỉ đi với grpo mặc định: {r}"
     assert rw not in T6 or (al == "grpo" and not set(opt) - {"tag"}), f"thưởng T6 chỉ đi với grpo mặc định: {r}"
     assert opt.get("tu", "base") == "base" and ("tu" not in opt or (al in CU and set(opt) <= {"tag", "tu"})), \
         f"tu=base chỉ đi với thuật toán của grpo_luoi, không cờ khác: {r}"
@@ -66,6 +68,7 @@ for r in RUNS:
               or (["grpo_tu_base.py"] if opt.get("tu") == "base" else [])
               or (["grpo_codien.py", "grpo_moi_b1.py", "grpo_moi_b4.py"] if al in B4 else [])
               or (["thuong_t6.py"] if rw in T6 else [])
+              or (["thuong_sa.py", "sa3_reward_screen.py", "sa3_action_verify.py", "h4_spice_tuple_7_11.py"] if rw in SA else [])
               or (["grpo_codien.py", "grpo_moi_b1.py"] if al in B1 else [])
               or (["grpo_codien.py", "grpo_moi_b2.py"] if al in B2 or rw == "bcmr" else [])
               or (["thuong_moi.py", "metric_exec.py", "descriptors_ten.jsonl"] if rw in B3 else [])
@@ -163,6 +166,8 @@ if os.path.exists(f"{W}/grpo_moi_b4.py"):
     assert py("grpo_moi_b4.py", "--selftest-algo") == 0, "DUNG: selftest B4"
 if os.path.exists(f"{W}/thuong_t6.py"):
     assert py("thuong_t6.py", "--selftest-t6", "--bundle", BUNDLE) == 0, "DUNG: selftest thuong T6"
+if os.path.exists(f"{W}/thuong_sa.py"):
+    assert py("thuong_sa.py", "--selftest-sa") == 0, "DUNG: selftest thuong SA"
 if os.path.exists(f"{W}/grpo_moi_b5.py"):
     assert py("grpo_moi_b5.py", "--selftest-algo") == 0, "DUNG: selftest B5 (grpo_lon/rpp)"
 if os.path.exists(f"{W}/grpo_vang.py"):
@@ -171,7 +176,7 @@ if os.path.exists(f"{W}/grpo_dapo_ds.py"):
     assert py("grpo_dapo_ds.py", "--selftest-algo") == 0, "DUNG: selftest DAPO dynamic sampling"
 if os.path.exists(f"{W}/grpo_tu_base.py"):
     assert py("grpo_tu_base.py", "--selftest-base") == 0, "DUNG: selftest xuat phat Base"
-rws0 = [x for x in rws if x not in ("bcmr", "spice_cong", "ten_loai", "loai", "spice_kp", "phat_dai")] or ["spice"]
+rws0 = [x for x in rws if x not in ("bcmr", "spice_cong", "ten_loai", "loai", "spice_kp", "phat_dai", "sa_v3")] or ["spice"]
 assert py("grpo_luoi.py", "--selftest-thuong", "--bundle", BUNDLE, "--rewards", ",".join(rws0)) == 0, "DUNG: selftest thuong"
 assert py("grpo_spice.py", "--merge", "--bundle", BUNDLE, "--merged", MERGED) == 0, "DUNG: hoa loi"
 '''
@@ -184,6 +189,7 @@ B2 = ("seqgan", "mixer", "rlce", "quark", "es")                                 
 B3 = ("spice_cong", "ten_loai", "loai")                                                     # thuong_moi.py
 B4 = ("orpo_on", "orpo_off", "dpo_semi", "gpg")                                          # grpo_moi_b4.py
 T6 = ("spice_kp", "phat_dai")                                                             # thuong_t6.py
+SA = ("sa_v3",)                                                                           # thuong_sa.py (29/12): SA-SPICE-v3 từ S1
 B5 = ("grpo_lon", "rpp")                                                                  # grpo_moi_b5.py (20/11)
 DS = ("dapo_ds",)                                                                         # grpo_dapo_ds.py (20/11)
 GV = ("grpo_vang",)                                                                       # grpo_vang.py (13/12): câu chuẩn trong nhóm
@@ -205,6 +211,7 @@ def tep_cua(r):
     if ok.get("tu") == "base": return "grpo_tu_base.py"
     if al in B4: return "grpo_moi_b4.py"
     if rw in T6: return "thuong_t6.py"
+    if rw in SA: return "thuong_sa.py"
     if al in B1: return "grpo_moi_b1.py"
     if al in B2 or rw == "bcmr": return "grpo_moi_b2.py"
     if rw in B3: return "thuong_moi.py"
@@ -246,7 +253,7 @@ def tinh_trang(r, o):
         x = D[-10:]
         msg += (f" · {st.mean(d.get('step_time', 0) for d in x):.0f} s/buoc · thuong {st.mean(d['reward'] for d in x if 'reward' in d) if any('reward' in d for d in x) else float('nan'):.3f}"
                 f" · kl {st.mean(d.get('kl', 0) for d in x):.4f} · |A| {st.mean(d['luoi/adv_abs_mean'] for d in x if 'luoi/adv_abs_mean' in d) if any('luoi/adv_abs_mean' in d for d in x) else float('nan'):.3f}")
-    for k in ("[xong]", "[nạp default]", "[câu nhắc] trùng", "[xuất phát]", "[moi_b4]", "[b5]", "[dapo_ds]", "[vang] mỗi nhóm", "[đè cấu hình]"):
+    for k in ("[xong]", "[nạp default]", "[câu nhắc] trùng", "[xuất phát]", "[moi_b4]", "[b5]", "[dapo_ds]", "[vang] mỗi nhóm", "[chặn NaN]", "[đè cấu hình]"):
         y = [l for l in L if l.startswith(k)]
         if y: msg += "\\n      " + y[-1][:150]
     if any("Traceback" in l or "OutOfMemory" in l or "Killed" in l for l in L[-80:]): msg += "\\n      ⚠️ Traceback/OOM o cuoi log"

@@ -63,6 +63,9 @@ TEST = [
     ("xao101 (SPICE ghép ngẫu nhiên)", "xao101/test/score_ck500_xao101_test_raw.jsonl", "lưới RL"),
     ("SA-SPICE-v3 ck400", "sa_spice_v3/test/score_sa_ck400_test_raw.jsonl", "lưới RL"),   # chờ kernel sa3-test-ck400
     ("SPICE-MATCH ck400", "sa_spice_v3/test/match/score_match_ck400_test_raw.jsonl", "lưới RL"),   # kernel sa3-test-match 17/11, Colab L4
+    ("SFT-v3 ck400", "sft_v3/test_30_12/score_sft_v3_ck400_test_raw.jsonl", "lưới RL"),   # SFT trên đúng 1.000 câu nhắc của SA-SPICE-v3, kernel sft-v3-t2-1 v2 30/12
+    ("SA-SPICE-v3 từ S1", "luoi/30_12/test_sa_u/score_grpo_sa_v3_101_test_raw.jsonl", "lưới RL"),   # kernel luoi-test-sa-u 30/12
+    ("GRPO + SPICE từ Base", "luoi/30_12/test_base_t/score_grpo_spice_101_base_test_raw.jsonl", "lưới RL"),   # không qua SFT, kernel luoi-test-base-t 30/12
     ("L1 lọc bằng người nghe + SFT tiếp", "l1_loc/test/score_l1_nghe_test_raw.jsonl", "hướng đã thử"),   # kernel l1-test-t2 12/12; KHÔNG ĐẠT
     ("L1 lọc bằng SPICE + SFT tiếp", "l1_loc/test/score_l1_spice_test_raw.jsonl", "hướng đã thử"),
     ("GV: GRPO + SPICE có câu chuẩn trong nhóm", "gv/test/score_grpo_vang_spice_101_test_raw.jsonl", "hướng đã thử"),   # kernel luoi-test-gv-t2 16/12, ck500; KHÔNG ĐẠT
@@ -137,9 +140,11 @@ TRUC_TH = dict(
           ("GRPO + CIDEr-D (A2, 500 bước)", "CIDEr-D (mã CTG, 500 update)", 500, ""),
           ("GRPO + CIDEr-D (A2, 1000 bước)", "CIDEr-D (mã CTG, 1000 update)", 1000, ""),
           ("SA-SPICE-v3 ck400", "SA-SPICE-v3 + thưởng khớp thao tác", 400, "b"),
+          ("SA-SPICE-v3 từ S1", "SA-SPICE-v3, từ S1 và 1.000 câu nhắc của lưới", 500, ""),
           ("SPICE-MATCH ck400", "SPICE thuần (ablation của SA-SPICE-v3)", 400, "b,c"),
           ("xao101 (SPICE ghép ngẫu nhiên)", "SPICE ghép ngẫu nhiên giữa các mẫu (kiểm soát)", 500, "")],
     moc=[("SFT tiếp (= SFT-cont)", "không thưởng (SFT tiếp)", 125, ""),
+         ("SFT-v3 ck400", "không thưởng (SFT từ SFT-cont trên câu nhắc TRAIN-v3)", 400, ""),
          ("S1/101", "điểm xuất phát", 0, "")],
     chu_thich="b: xuất phát từ SFT-cont (= SFT tiếp), 1.000 câu nhắc TRAIN-v3, chọn ck400 theo tiêu chí khả thi trên DEV-v3 (report/333 §13). "
               "Không chấm test các nhánh chrF (trượt tiêu chí khả thi DEV), BLEU-4, SPIDEr. "
@@ -158,8 +163,8 @@ CHU = {
     "SCST + SPICE": (51.97, 38.15, 68.70, 430.89, 45.93, 63.31, 67.25, "chu_luoi_8_11b.json"),
     "GRPO + METEOR": (50.76, 38.63, 69.14, 426.61, 45.13, 64.19, 67.35, "chu_luoi_8_11b.json"),
     "GRPO + CIDEr-D": (51.59, 37.78, 68.47, 424.52, 44.43, 62.90, 67.03, "chu_luoi_8_11b.json"),
-    "GRPO + CIDEr-D (A2, 500 bước)": (52.38, 37.24, 68.59, 428.27, 45.27, 61.76, None, "report/299 §3"),
-    "GRPO + CIDEr-D (A2, 1000 bước)": (52.82, 37.37, 68.46, 427.98, 44.45, 61.92, None, "report/299 §3"),
+    "GRPO + CIDEr-D (A2, 500 bước)": (52.38, 37.24, 68.59, 428.27, 45.27, 61.76, 67.26, "report/299 §3; BERTScore chu_a2_29_12.json (29/12)"),
+    "GRPO + CIDEr-D (A2, 1000 bước)": (52.82, 37.37, 68.46, 427.98, 44.45, 61.92, 67.14, "report/299 §3; BERTScore chu_a2_29_12.json (29/12)"),
     "SFT tiếp (= SFT-cont)": (52.07, 37.75, 68.55, 425.79, 45.33, 62.64, 67.05, "chu_luoi_8_11b.json"),
     "PPO λ=1 (1000 bước)": (50.70, 37.86, 68.25, 420.72, 44.98, 63.00, 66.78, "chu_ppo_du (14/11)"),
     "PPO λ=0,95 (1000 bước)": (50.67, 37.89, 67.96, 419.53, 44.81, 62.85, 66.54, "chu_ppo_du (14/11)"),
@@ -180,6 +185,7 @@ CHU = {
     "SAPO + SPICE (1000 bước)": (51.12, 37.19, 67.54, 415.61, 43.85, 61.88, 66.08, "chu_cispo_1_12.json (1/12)"),
     "GRPO lô 128 + SPICE": (51.90, 37.27, 67.89, 423.15, 44.86, 61.95, 66.68, "chu_lo128_10_12.json (10/12)"),
     "REINFORCE++ lô 128 + SPICE": (51.71, 37.33, 67.89, 423.92, 44.90, 62.02, 66.65, "chu_lo128_10_12.json (10/12)"),
+    "GV: GRPO + SPICE có câu chuẩn trong nhóm": (51.72, 37.65, 68.11, 424.73, 45.38, 62.58, 66.78, "chu_gv_16_12.json (16/12)"),
     "SA-SPICE-v3 ck400": (51.24, 38.90, 69.31, 429.12, 45.76, 64.40, 67.59, "chu_sa3_test_15_11.json"),
     "SPICE-MATCH ck400": (52.59, 38.74, 69.51, 436.26, 46.41, 64.07, 67.96, "chu_match_17_11.json"),   # kernel chu-match-17-11-cpu
     "xao101 (SPICE ghép ngẫu nhiên)": (51.32, 36.95, 67.36, 418.13, 44.40, 61.52, 66.40, "ktc_chu_27_10.json"),
@@ -229,6 +235,22 @@ NONTAP = {   # report/279 §4g (ctg_nontap_doc.json)
     "L1 spice": (84.33, 78.15, 95.05, 78.54, 96.80, 70.37),
     # GV (kernel trangphngngc/luoi-nt-gv-t 16/12, KTC: harness/doc_gv_test.py → runs/gv/doc_test_gv.json)
     "GV": (85.69, 81.06, 94.26, 81.17, 97.44, 70.37),
+    # 11 lượt còn thiếu (kernel trangphuongngoc/nt-4nhom-t2-a, -b 30/12; chấm lại ở máy với strict_back=True vì bản mã trên trang2 còn luật cũ)
+    "GRPO + SPICE A/A": (84.65, 77.75, 95.45, 80.77, 97.23, 68.89),
+    "REINFORCE + SPICE": (84.61, 77.09, 95.25, 80.77, 97.44, 70.37),
+    "SCST + SPICE": (84.25, 76.16, 95.05, 79.96, 97.01, 72.22),
+    "RLOO + SPICE": (85.97, 79.87, 94.65, 80.77, 96.59, 77.78),
+    "PPO λ=1": (82.85, 70.73, 95.64, 80.97, 98.08, 69.63),
+    "PPO λ=0,95": (84.37, 77.75, 95.45, 78.95, 97.87, 68.52),
+    "GRPO + ROUGE-L": (82.61, 74.04, 95.25, 76.11, 97.65, 68.52),
+    "GRPO + METEOR": (83.65, 75.36, 94.65, 81.78, 98.08, 64.44),
+    "GRPO + CIDEr-D": (84.17, 77.48, 94.06, 78.74, 97.65, 70.74),
+    "ck500 hạt 202": (83.93, 77.62, 95.05, 78.54, 98.29, 65.56),
+    "SPICE ghép ngẫu nhiên (xao101)": (86.05, 84.50, 90.30, 82.19, 95.31, 73.33),
+    # ba lượt 30/12 (KTC: harness/doc_nontap_31_12.py)
+    "SFT-v3 ck400": (85.89, 82.78, 93.66, 80.36, 97.01, 70.74),
+    "SA-SPICE-v3 từ S1": (83.21, 73.38, 94.85, 80.36, 98.08, 68.15),
+    "GRPO + SPICE từ Base": (69.22, 54.70, 90.30, 68.42, 94.03, 28.52),
 }
 
 # ---------------- 4. DEV-v3 ----------------

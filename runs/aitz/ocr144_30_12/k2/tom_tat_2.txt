@@ -1,0 +1,45 @@
+[ 0.00 h] $ /usr/bin/python3 -m pip install -q uv gdown
+[ 0.00 h] 
+[ 0.00 h] $ uv venv -q -p 3.12 /kaggle/temp/v312
+[ 0.00 h] 
+[ 0.00 h] $ uv pip install -q -p /kaggle/temp/v312/bin/python 'rapidocr_onnxruntime==1.4.4' pillow numpy
+[ 0.00 h] 
+[ 0.00 h] $ uv pip show -p /kaggle/temp/v312/bin/python rapidocr_onnxruntime onnxruntime | grep -E 'Name|Version'
+[ 0.00 h] Name: onnxruntime
+Version: 1.32.0
+Name: rapidocr-onnxruntime
+Version: 1.4.4
+warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.
+Using Python 3.12.3 environment at: /kaggle/temp/v312
+
+[ 0.00 h] $ /kaggle/temp/v312/bin/python /kaggle/temp/ocr_one.py /kaggle/input/datasets/trangphuongngoc/aitz-gen-kit/kiem_ac /kaggle/temp/kiem.json /kaggle/temp/kiem_ocr.jsonl 1798679446.5216918
+[ 0.01 h] 
+[ 0.01 h] [kiểm OCR] 20/20 ảnh trùng tuyệt đối
+[ 0.01 h] $ gdown -q --fuzzy 'https://drive.google.com/file/d/12xOV2m62fBUFLhMcWIsFiC6zwV7a2RhI/view' -O /kaggle/temp/aitz.zip
+[ 0.02 h] 
+[ 0.02 h] bỏ vì mã có dấu / 4
+[ 0.02 h] bước có ảnh Counter({'train': 13915, 'test': 4724}) · json hỏng [] · thiếu ảnh 0
+[ 0.02 h] mảnh 2/3: 6213 ảnh
+[ 0.07 h] OCR 289 / 6213
+[ 0.12 h] OCR 582 / 6213
+[ 0.17 h] OCR 879 / 6213
+[ 0.22 h] OCR 1195 / 6213
+[ 0.27 h] OCR 1497 / 6213
+[ 0.32 h] OCR 1789 / 6213
+[ 0.37 h] OCR 2083 / 6213
+[ 0.42 h] OCR 2386 / 6213
+[ 0.47 h] OCR 2689 / 6213
+[ 0.52 h] OCR 2982 / 6213
+[ 0.57 h] OCR 3291 / 6213
+[ 0.62 h] OCR 3596 / 6213
+[ 0.67 h] OCR 3908 / 6213
+[ 0.72 h] OCR 4217 / 6213
+[ 0.77 h] OCR 4521 / 6213
+[ 0.82 h] OCR 4823 / 6213
+[ 0.87 h] OCR 5130 / 6213
+[ 0.92 h] OCR 5435 / 6213
+[ 0.97 h] OCR 5727 / 6213
+[ 1.02 h] OCR 5997 / 6213
+[ 1.07 h] OCR 6164 / 6213
+[ 1.09 h] mã thoát [0, 0, 0, 0] · có 6213 / 6213 · không ra chữ 2 · ĐỦ
+[ 1.09 h] KẾT THÚC

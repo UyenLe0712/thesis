@@ -79,6 +79,8 @@ và giải thích vì sao. Mục tiêu user (13–14/9, vẫn hiệu lực): *t�
 |---|---|---|
 | câu chuẩn (mốc dụng cụ) | 75,73 | D.3 83,8 · AitW đầy đủ 92,1 |
 | SA-SPICE-v3 ck400 (từ SFT-cont) | 61,21 | − ck500 +0,56 p=0,069 · back không chạm 71,1 → 58,5 (phải khai) |
+| SFT-v3 ck400 (đối chiếu của SA: SFT trên đúng câu nhắc đó) | 59,91 | SA − SFT-v3 **+1,30 [+0,74; +1,88]** ⇒ phần tăng ở bước chạm do RL, một hạt; không chạm SA kém −1,84* (report/320 §49) |
+| SA-SPICE-v3 từ S1 · GRPO-SPICE từ Base | 60,36 · 48,71 | từ S1 SA không hơn SPICE thuần; bỏ SFT thì kém S1 −10,4 |
 | SPICE-MATCH ck400 | 60,88 | ablation của SA, ≈ SA |
 | ACE / R3 | 60,68 | 7/7 độ đo văn bản hơn ck500; exec ≈ ck500 |
 | **ck500** (hạt 101) | **60,65** | − S1/101 **+1,55 [+0,80; +2,33]**; hạt 202: 59,94 (− S1/202 +0,31) |

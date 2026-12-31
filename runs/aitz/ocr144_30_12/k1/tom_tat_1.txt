@@ -1,0 +1,68 @@
+[ 0.00 h] $ /usr/bin/python3 -m pip install -q uv gdown
+[ 0.00 h] 
+[ 0.00 h] $ uv venv -q -p 3.12 /kaggle/temp/v312
+[ 0.00 h] 
+[ 0.00 h] $ uv pip install -q -p /kaggle/temp/v312/bin/python 'rapidocr_onnxruntime==1.4.4' pillow numpy
+[ 0.00 h] 
+[ 0.00 h] $ uv pip show -p /kaggle/temp/v312/bin/python rapidocr_onnxruntime onnxruntime | grep -E 'Name|Version'
+[ 0.00 h] Name: onnxruntime
+Version: 1.32.0
+Name: rapidocr-onnxruntime
+Version: 1.4.4
+warning: The `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.
+Using Python 3.12.3 environment at: /kaggle/temp/v312
+
+[ 0.00 h] $ /kaggle/temp/v312/bin/python /kaggle/temp/ocr_one.py /kaggle/input/datasets/trangphuongngoc/aitz-gen-kit/kiem_ac /kaggle/temp/kiem.json /kaggle/temp/kiem_ocr.jsonl 1798679445.7129157
+[ 0.03 h] 
+[ 0.03 h] [kiểm OCR] 20/20 ảnh trùng tuyệt đối
+[ 0.03 h] $ gdown -q --fuzzy 'https://drive.google.com/file/d/12xOV2m62fBUFLhMcWIsFiC6zwV7a2RhI/view' -O /kaggle/temp/aitz.zip
+[ 0.03 h] 
+[ 0.03 h] bỏ vì mã có dấu / 4
+[ 0.03 h] bước có ảnh Counter({'train': 13915, 'test': 4724}) · json hỏng [] · thiếu ảnh 0
+[ 0.03 h] mảnh 1/3: 6213 ảnh
+[ 0.08 h] OCR 146 / 6213
+[ 0.13 h] OCR 291 / 6213
+[ 0.18 h] OCR 434 / 6213
+[ 0.23 h] OCR 578 / 6213
+[ 0.28 h] OCR 728 / 6213
+[ 0.33 h] OCR 894 / 6213
+[ 0.38 h] OCR 1039 / 6213
+[ 0.43 h] OCR 1171 / 6213
+[ 0.48 h] OCR 1299 / 6213
+[ 0.53 h] OCR 1435 / 6213
+[ 0.58 h] OCR 1566 / 6213
+[ 0.63 h] OCR 1695 / 6213
+[ 0.68 h] OCR 1822 / 6213
+[ 0.73 h] OCR 1944 / 6213
+[ 0.78 h] OCR 2068 / 6213
+[ 0.83 h] OCR 2189 / 6213
+[ 0.88 h] OCR 2312 / 6213
+[ 0.93 h] OCR 2431 / 6213
+[ 0.98 h] OCR 2556 / 6213
+[ 1.03 h] OCR 2688 / 6213
+[ 1.08 h] OCR 2821 / 6213
+[ 1.13 h] OCR 2927 / 6213
+[ 1.18 h] OCR 3055 / 6213
+[ 1.23 h] OCR 3170 / 6213
+[ 1.28 h] OCR 3304 / 6213
+[ 1.33 h] OCR 3450 / 6213
+[ 1.38 h] OCR 3598 / 6213
+[ 1.43 h] OCR 3746 / 6213
+[ 1.48 h] OCR 3897 / 6213
+[ 1.53 h] OCR 4053 / 6213
+[ 1.58 h] OCR 4213 / 6213
+[ 1.63 h] OCR 4360 / 6213
+[ 1.68 h] OCR 4505 / 6213
+[ 1.73 h] OCR 4651 / 6213
+[ 1.78 h] OCR 4802 / 6213
+[ 1.83 h] OCR 4955 / 6213
+[ 1.88 h] OCR 5101 / 6213
+[ 1.93 h] OCR 5268 / 6213
+[ 1.98 h] OCR 5417 / 6213
+[ 2.03 h] OCR 5568 / 6213
+[ 2.08 h] OCR 5725 / 6213
+[ 2.13 h] OCR 5872 / 6213
+[ 2.18 h] OCR 6025 / 6213
+[ 2.23 h] OCR 6161 / 6213
+[ 2.26 h] mã thoát [0, 0, 0, 0] · có 6213 / 6213 · không ra chữ 1 · ĐỦ
+[ 2.26 h] KẾT THÚC

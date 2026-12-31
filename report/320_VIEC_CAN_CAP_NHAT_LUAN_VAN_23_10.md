@@ -343,6 +343,8 @@ Với Phi-4, ACE − ck500 có p = 0,85 nếu tính bằng `som_doc.py` và p = 
 | UGIF (arXiv 2211.07615) | một câu gồm nhiều thao tác, không gióng theo màn; không tìm thấy bản phát hành |
 | AITW tập Single | câu do người viết nhưng chính là mục tiêu của tác vụ ngắn, nên bài toán thành viết lại mục tiêu |
 
+**Sửa 30/12:** dòng MoTIF ở trên sai. Bản `cjfcsjt/MoTIF-automation` có câu từng bước (cột `instr`) kèm ảnh và hộp, nhưng câu mơ hồ kiểu "press the item at the top left corner"; bài gốc nói các câu này có được khi hậu xử lý dữ liệu [suy: không phải người viết từng câu, cần đọc kỹ bài trước khi viết]. GUIOdyssey đang được dựng tập test để đo thử độ tin cậy của câu chuẩn (`report/ACTION_GUIODYSSEY_30_12_2026.md`).
+
 Cách viết: ngoài AndroidControl không có bộ công khai nào có câu từng bước do người viết kèm ảnh. Vì vậy kiểm tổng quát hoá bằng hai đường: ACU (cùng văn phong, mục 8) và AitZ (khác văn phong, câu GPT-4V có người kiểm). Không chạy GUI-Odyssey vì nó chỉ lặp lại loại thông tin của AitZ, với câu chuẩn kém tin cậy hơn.
 
 ---
@@ -1749,7 +1751,8 @@ Nguồn: `report/ACTION_GV_GRPO_CAU_VANG_13_12_2026.md` §3.A4 (luật ghi trư�
   +1,40 [+0,66; +2,15] (scroll +3,31*, back +3,33*) và hơn SFT tiếp +1,20 [+0,61; +1,83] (scroll +4,50*). Câu chuẩn trong nhóm giữ bước không chạm
   tốt hơn ck500, nhưng không mua được exec ở bước chạm.
 - `report/334` (bang_tong_hop.py) ra GV − SFT tiếp −0,43 [−0,78; −0,07] và đúng loại 95,16 (gom cụm và cách tính đúng loại khác chút); kết luận không đổi.
-- Độ đo văn bản: kernel CPU `trangphngngc/chu-gv-16-12-cpu` (đẩy 16/12 20:50), chưa có số.
+- Độ đo văn bản (`trangphngngc/chu-gv-16-12-cpu`, tải về 29/12, `runs/gv/chu/`): BLEU-4 51,72 · METEOR 37,65 · ROUGE-L 68,11 · CIDEr-D 424,73 · SPICE 45,38 · chrF 62,58 · BERTScore 66,78.
+  So ck500: thua BLEU-4 −0,64 [−1,11; −0,17] và CIDEr-D −5,32 [−9,88; −0,92], bốn cột còn lại ngang. So A/A: thua BLEU-4 −1,25*, CIDEr-D −6,18*, SPICE −0,62*. So S1: hơn 5/6 cột (BLEU-4 ngang). So SFT tiếp: thua ROUGE-L −0,44*, còn lại ngang. METEOR không có KTC.
 - Viết được (nếu đưa vào phần hướng đã thử): *"Thêm câu chuẩn vào mỗi nhóm 8 mẫu của GRPO (thưởng 1,0) cho exec 59,74, thấp hơn ck500 0,92 điểm
   [−1,46; −0,40] và thấp hơn SFT tiếp 0,43 điểm [−0,78; −0,09]; bước không chạm được giữ gần mức S1."* Không viết "câu chuẩn giúp giữ bước không
   chạm" như phát hiện chung khi chỉ có một hạt.
@@ -1831,3 +1834,92 @@ Ba lượt: ck500 60,65 · ck500/202 59,94 · A/A 59,74, trung bình **60,11** (
 - Giới hạn: SFT tiếp mới có một lượt; hạt 202 dùng bộ 1.000 câu nhắc khác; KTC không gồm dao động khi huấn luyện lại.
 - Khoảng BCa gần trùng khoảng phần trăm: ck500 − S1/101 cùng [+0,79; +2,31]; ck500 − SFT tiếp [−0,08; +1,06] so với [−0,07; +1,06].
 - Việc nên làm nếu còn máy: SFT tiếp thêm hai hạt giống, để hai bên cùng ba lượt.
+
+## 47. Mọi lượt RL chấm theo 4 nhóm metric (29–30/12/2026, đủ 35 hàng)
+
+Bảng đầy đủ: `report/RL_4_NHOM_DAY_DU.md`, sinh bằng `harness/rl_4_nhom.py` (B = 10.000, gom cụm theo ứng dụng); số máy đọc `runs/rl_4_nhom/diem.json`.
+Mở rộng §43 từ 17 cấu hình lên 30 lượt RL (kèm năm mốc) và tính precision, recall, F1 từng loại thao tác trên đủ 6.958 bước thay vì chỉ 4.463 bước chạm.
+
+| nhóm | trạng thái |
+|---|---|
+| 1. GA · 4. Exec-Voronoi, Exec-Box | đủ 35 hàng; 5 số neo của `report/RL_4_METRIC.md` khớp |
+| 3. lời văn | đủ 35 hàng; BERTScore của GRPO + CIDEr-D đợt đầu bổ sung 29/12: A2 500 bước 67,26, 1.000 bước 67,14 (− ck500 +0,07 [−0,35; +0,49]), nguồn `runs/a2_test299/chu_29_12/` |
+| 2. F1 thao tác | đủ 35 hàng (30/12); 11 lượt cuối sinh câu ở `trangphuongngoc/nt-4nhom-t2-a`, `-b`, mỗi lượt đúng 2.495 câu, kiểm hoà sinh lại 16/20 (phải khai) |
+
+Đọc được đến lúc này:
+- **Exec-Voronoi so với A/A, sau Holm trên 29 phép so:** còn GRPO lượt gốc +0,92, SCST +0,81, GRPO + ROUGE-L +0,90, SA-SPICE-v3 từ SFT tiếp +1,48, SPICE từ SFT tiếp +1,14. Hai lượt cuối đi từ SFT tiếp, khác điểm xuất phát và khác câu nhắc, nên không phải phép so thuần về phần thưởng.
+- **GA sau Holm:** chỉ SA-SPICE-v3 +1,10. **Exec-Box sau Holm:** SA-SPICE-v3 +1,14 và SPICE từ SFT tiếp +0,96. Holm nay chia cho 29 phép so, nên SAPO (GA −1,05) không còn như ở §43.
+- **F1 thao tác:** 30 lượt RL (kể cả A/A) nằm trong khoảng hẹp, Macro-F1 80,57 (PPO λ=1) đến 81,87 (GRPO + BERTScore), so với S1 81,49, S1 hạt 202 82,06 và SFT tiếp 81,72; câu chuẩn 94,87, Base 44,52. So với GRPO lượt gốc, khoảng tin cậy loại 0 ở hai lượt: GRPO + BERTScore +0,69 [+0,02; +1,40] và PPO λ=1 −0,61 [−1,21; −0,03]. So với A/A là bốn lượt: BERTScore +0,57, GRPO μ=2 −0,71, PPO λ=1 −0,73, GSPO −0,58. Các khoảng này chưa chỉnh cho nhiều phép so (Holm chỉ tính cho ba tiêu chí vị trí), nên không dùng để xếp hạng. RL không làm Macro-F1 thao tác cao hơn S1.
+- **Đánh đổi ở Back:** SA-SPICE-v3 và SPICE từ SFT tiếp có precision Back 82,6 và 83,2 nhưng recall 54,4 và 51,5 (S1 64,5 và 71,5): nói Back ít hơn và đúng hơn khi nói. F1 Back so với GRPO lượt gốc không khác có ý nghĩa.
+
+**Bước không chạm của 11 lượt cuối** (2.495 bước, đúng loại thao tác, nối tiếp §37; `harness/doc_nontap_30_12.py`, `runs/rl_4_nhom/nontap/doc_nontap.json`; `*` = KTC 95% không chứa 0, chưa chỉnh nhiều phép so):
+
+| lượt | toàn bộ | − S1 | − ck500 | scroll − S1 | back − S1 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| A/A | 84,65 | −1,32* | +0,36 | −6,23* | −4,07* |
+| ck500 hạt 202 (đi từ S1/202) | 83,93 | −2,04* | −0,36 | −6,36* | −7,41* |
+| REINFORCE | 84,61 | −1,36* | +0,32 | −6,89* | −2,59 |
+| SCST | 84,25 | −1,72* | −0,04 | −7,81* | −0,74 |
+| RLOO | 85,97 | 0,00 | +1,68* | −4,11* | +4,81* |
+| PPO λ=1 | 82,85 | −3,13* | −1,44* | −13,25* | −3,33 |
+| PPO λ=0,95 | 84,37 | −1,60* | +0,08 | −6,23* | −4,44* |
+| GRPO + ROUGE-L | 82,61 | −3,37* | −1,68* | −9,93* | −4,44* |
+| GRPO + METEOR | 83,65 | −2,32* | −0,64 | −8,61* | −8,52* |
+| GRPO + CIDEr-D | 84,17 | −1,80* | −0,12 | −6,49* | −2,22 |
+| SPICE ghép ngẫu nhiên | 86,05 | +0,08 | +1,76* | +0,53* | +0,37 |
+
+- Tác hại ở bước cuộn xuất hiện lại ở lượt A/A và ở hạt 202, nên không phải riêng của ck500.
+- **Sửa cách giải thích ở §37 ("hại scroll do train thêm"):** lượt SPICE ghép ngẫu nhiên train cùng số bước mà không hại scroll. Phần hại đi kèm với việc học theo nội dung câu chuẩn (SFT tiếp hay phần thưởng thật), không phải cứ train thêm là hại.
+- Hai lượt có Exec-Voronoi thuộc nhóm dẫn đầu lại trả giá ở bước không chạm: GRPO + ROUGE-L thấp hơn ck500 1,68 điểm. RLOO thì ngược lại: exec thấp, bước không chạm bằng S1.
+- Số `noharm` do hai kernel in ra (84 đến 88) **không dùng được**: bản mã trên dataset của trang2 còn luật cũ, tính "go back" là chạm. Số trong bảng đã chấm lại ở máy với `strict_back=True`; S1 và ck500 tái lập đúng 85,97 và 84,29.
+
+Phải khai khi dùng: nhóm 1 và nhóm 2 được thêm sau khi đã thấy kết quả; bộ phân loại thao tác `eval_action_v1` là từ khoá, chưa có người kiểm định; 505 bước wait không nhận ra được từ câu nên không có lớp wait; mỗi lượt một hạt giống.
+
+## 48. Sửa cách trình bày đóng góp, rút ra khi so với hai luận văn đã bảo vệ (30/12/2026; user sẽ sửa sau)
+
+Đọc bản hoàn chỉnh luận văn của My (InfoPathRAG) và luận văn của Bảo (CoQLLM). Hai bài đều có một phương pháp mang tên riêng, đi thẳng từ vấn đề tới phương pháp rồi tới so sánh với baseline. Bài của mình có nhiều thí nghiệm hơn nhưng khó thấy đâu là đóng góp chính. **Chưa sửa gì trong `thesis/`.**
+
+**A. Bố cục**
+1. Chọn một phương pháp chính và đặt tên. Đề nghị: SFT → SFT tiếp → GRPO với phần thưởng SA-SPICE-v3. GRPO-SPICE và SPICE-MATCH thành ablation, ACE thành phần mở rộng, các hướng đã dừng để ở phụ lục. **Chỉ chốt sau khi có số của nhánh SFT-v3** (`report/ACTION_SFT_V3_VA_BASELINE_NGOAI_30_12_2026.md`).
+2. Mạch viết: vấn đề → phương pháp → so với baseline → ablation → lỗi còn lại.
+3. Không viết "ba giai đoạn huấn luyện" như một điểm mới; quy trình SFT rồi RL đã phổ biến. Điểm riêng là phần thưởng và cách kiểm chứng câu sinh ra.
+
+**B. Chỗ đang sai hoặc thiếu**
+1. **SA-SPICE-v3 chỉ có ở `03_trangthongtin.tex`, `ch1` (dòng 99) và `ch7` (dòng 20).** `ch4` chưa có thiết kế, `ch6` chưa có bảng kết quả. Số lấy ở §29.
+2. **`ch6` chưa có hàng SFT tiếp** (60,16). Phải kèm trung bình ba lượt GRPO-SPICE 60,11, chênh −0,05 [−0,57; +0,46] (§46), và kết quả ACU: SFT tiếp đã được 3,50 trong 4,58 điểm (§41).
+3. **Câu "SPICE đứng đầu nhóm phần thưởng" đã cũ:** GRPO + chrF đạt 60,68 (§33). Nằm ở `03_trangthongtin.tex:27` (và bản tiếng Anh dòng 82), `ch1:97`, `ch7:14`. Sửa thành "thuộc nhóm dẫn đầu".
+4. **Câu "GRPO cao nhất trong bảy cấu hình"** (cùng các dòng trên) chưa tính các thuật toán đợt B5 và lượt A/A 59,74. Cập nhật theo §30 đến §38 và nói rõ hai lượt cùng công thức lệch 0,9 điểm.
+5. **Tác dụng phụ của SA-SPICE-v3:** bước quay lại giảm từ 71,11 xuống 58,52 (so với SFT tiếp), mới có một hạt giống. Phải đi cùng số 61,21 ở mọi chỗ.
+6. Lỗi câu chữ khác: §45.
+
+**C. Chờ kết quả rồi thêm vào `ch6`:** bảng baseline bên ngoài (Aguvis-7B, GUI-Owl-7B cạnh Qwen2.5-VL-7B 51,51) và hàng SFT-v3.
+
+**D. Để sau theo ý user:** SA-SPICE-v3 thêm hạt giống.
+
+## 49. SFT-v3, SA-SPICE-v3 từ S1 và GRPO-SPICE từ Base (chấm test đêm 30/12, đọc 31/12/2026)
+
+Mã đọc: `harness/doc_31_12.py` (bước chạm), `harness/doc_nontap_31_12.py` (bước không chạm, chấm ở máy với `strict_back=True`). Bảng: `report/334`, `report/RL_4_NHOM_DAY_DU.md`. Mỗi lượt một hạt giống. 4.463 bước chạm, bootstrap ghép cặp theo cụm ứng dụng, B = 10.000.
+
+| lượt | exec | D.3 | không chạm | cuộn | quay lại |
+|---|:---:|:---:|:---:|:---:|:---:|
+| SA-SPICE-v3 ck400 (từ SFT tiếp) | **61,21** | 67,56 | 84,05 | 80,00 | 58,52 |
+| **SFT-v3 ck400** (từ SFT tiếp, cùng câu nhắc với hàng trên, học câu chuẩn thay vì GRPO) | **59,91** | 66,32 | 85,89 | 82,78 | 70,74 |
+| SFT tiếp | 60,16 | 66,64 | 84,61 | 76,82 | 71,11 |
+| **SA-SPICE-v3 từ S1** (cùng câu nhắc và số bước với lưới) | **60,36** | 66,70 | 83,21 | 73,38 | 68,15 |
+| **GRPO + SPICE từ Qwen gốc**, không qua SFT | **48,71** | 54,43 | 69,22 | 54,70 | 28,52 |
+
+**A. Phần tăng của SA-SPICE-v3 có phải do RL không: có, ở một hạt giống.**
+- Phép so chính, chốt trước khi có số: SA-SPICE-v3 − SFT-v3 = **+1,30 [+0,74; +1,88]**, p = 1e−5, hơn 114 bước, kém 56 bước. Phân rã: 43 bước do trỏ đúng phần tử hơn, 15 bước do đúng loại thao tác hơn.
+- SPICE thuần (SPICE-MATCH) − SFT-v3 = +0,96 [+0,50; +1,43]. SFT-v3 − SFT tiếp = −0,25 [−0,61; +0,11]: thêm 400 bước SFT trên dữ liệu mới không làm exec tăng.
+- Câu được viết: *"Với cùng điểm xuất phát, cùng tập câu nhắc và cùng số bước, học tăng cường với SA-SPICE-v3 cao hơn học theo câu chuẩn 1,30 điểm."*
+- Phải khai: một hạt giống; thứ tự câu nhắc hai bên khác nhau; ck400 của SA-SPICE-v3 được chọn trên DEV-v3 còn của SFT-v3 thì chốt sẵn; mức chênh dưới MDE khoảng 2,1.
+- **Cái giá:** ở bước không chạm SA-SPICE-v3 kém SFT-v3 1,84 điểm [−2,71; −0,99], riêng quay lại kém 12,22 [−16,49; −8,17], cuộn kém 2,78 [−4,53; −1,22]. SFT-v3 ngang S1 ở toàn bộ bước không chạm (−0,08 [−0,76; +0,62]). Câu ở trên chỉ đúng cho bước chạm.
+
+**B. Kết quả phụ thuộc điểm xuất phát và tập câu nhắc.**
+- SA-SPICE-v3 từ S1 − S1 = +1,25 [+0,50; +2,03]; − GRPO-SPICE lượt gốc = −0,29 [−0,81; +0,23]; − A/A = +0,63 [+0,08; +1,19], không còn ý nghĩa sau Holm; − SFT tiếp = +0,20 [−0,36; +0,77].
+- Trên lưới từ S1, SA-SPICE-v3 không hơn SPICE thuần. **Không được viết SA-SPICE-v3 là phần thưởng tốt hơn.** 61,21 đi với quy trình đầy đủ (S1 → SFT tiếp → GRPO trên TRAIN-v3); lượt này đổi cả điểm xuất phát lẫn tập câu nhắc nên không tách được phần của từng cái.
+- Bước không chạm của lượt này kém S1 2,77 [−3,95; −1,58], cuộn kém 10,60.
+
+**C. Vai trò của SFT.** GRPO-SPICE đi thẳng từ Qwen gốc: 48,71, hơn Base 1,12 [+0,02; +2,27] (McNemar p = 0,046, sát ngưỡng), kém S1 10,40 [−11,84; −8,92]. Phần tăng ở bước không chạm lớn hơn: +13,23 [+11,19; +15,31]. Cùng ngân sách 1.000 câu nhắc và 500 bước, GRPO không thay được bước SFT trên khoảng 64.000 bước; không suy ra điều gì về GRPO với ngân sách lớn hơn.
+
+Kiểm trong ba lượt: kiểm bộ chấm 10/10 cả ba; kiểm hoà 19/20 (SFT-v3) và 16/20 (hai lượt kia, phải khai); điểm dùng lại trùng tuyệt đối ở mọi khúc. Độ đo văn bản đang chấm (`trangphngngc/chu-31-12-cpu`), ghi thêm ở §49a khi xong.

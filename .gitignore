@@ -426,3 +426,23 @@ runs/gv/**/tokenizer*
 
 # 28/12: truyện tranh giải thích luận văn, chỉ giữ trên máy (repo public)
 /truyen_tranh/
+
+# 29/12: 11 adapter chép lại để sinh câu bước không chạm (bản gốc ở kernel train / kit)
+_bundles/luoi/ds_nt_29_12/
+_bundles/chu_a2_29_12/ds/runs/
+
+# Ảnh tập test GUIOdyssey (1,6 GB), dựng lại bằng _bundles/guiodyssey/k/ody_build.py
+runs/guiodyssey/zip_30_12/
+
+# Ảnh tập train AitZ (2 GB), dựng lại bằng _bundles/aitz_train/k/aitz_build_train.py
+runs/aitz/zip_30_12/
+
+# 31/12: bản lớn dựng lại được, còn trên máy và ở output kernel Kaggle (aitz-train-build-cpu, aitz-ocr144-0/1/2, sft-v3-t2-1)
+runs/aitz/build_train_30_12/out/train.jsonl
+runs/aitz/build_train_30_12/out/ocr.jsonl
+runs/aitz/ocr144_30_12/**/*.jsonl
+runs/sft_v3/**/*.safetensors
+# bản chép để up dataset Kaggle, bản gốc ở runs/
+_bundles/chu_31_12/ds/runs/
+_bundles/guiodyssey/cham2/ds/*.json*
+_bundles/guiodyssey/cham2/ds/harness/
